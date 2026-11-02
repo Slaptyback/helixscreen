@@ -23,6 +23,7 @@ expander bring-up, the GT911 address, scan-out at 30MHz and the boot heap gates.
 | `firmware/helixscreen-esp32/main/io_expander_ch32v003.h` | The CH32V003 driver, free of ESP-IDF (GPL-3.0-or-later AND Apache-2.0: ported Apache-2.0 material, `main/NOTICE`) |
 | `firmware/helixscreen-esp32/main/board_io.c` | The shared I2C bus, the expander, the panel power-on and the GT911 reset |
 | `scripts/esp32_board.py` | Reads a board header for the asset scripts |
+| `firmware/helixscreen-esp32/sdkconfig.local.example` | The bench seeds (network, password, printer URL) a repeatedly flashed board starts from |
 | `tests/unit/test_esp32_board_*.cpp`, `tests/unit/test_esp32_io_expander_ch32v003.cpp`, `tests/python/test_esp32_board.py` | The host tests |
 
 ## Selecting the board
@@ -34,6 +35,22 @@ since the cache keeps the choice:
 
 ```bash
 idf.py -B build-waveshare_7b -DSDKCONFIG=build-waveshare_7b/sdkconfig -DHELIX_BOARD=waveshare_7b build
+```
+
+Built in the `espressif/idf:v5.5.5` container from the firmware directory, as
+`ESP32_PORT.md` builds the K-Touch, with the board name on every step (in a
+`setup-worktree.sh` tree, also mount the main tree read-only for the symlinked `lib/`, as
+`scripts/esp32_build_debug_heap.sh` does):
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/../..:$PWD/../.." -w "$PWD" espressif/idf:v5.5.5 bash -c '
+  . /opt/esp/idf/export.sh >/dev/null && B=build-waveshare_7b
+  idf.py -B $B -DSDKCONFIG=$B/sdkconfig -DHELIX_BOARD=waveshare_7b reconfigure || true
+  python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet Pillow==13.0.0 PyYAML==6.0.3
+  /tmp/v/bin/python ../../scripts/esp32_stage_assets.py --board waveshare_7b --out $B/littlefs_staging
+  /tmp/v/bin/python ../../scripts/esp32_pack_assets.py --staging-dir $B/littlefs_staging --out $B/storage_frogfs.bin
+  idf.py -B $B -DSDKCONFIG=$B/sdkconfig -DHELIX_BOARD=waveshare_7b build
+  python3 ../../scripts/check_esp32_size.py $B/helixscreen_esp32.bin size_budget.json $B/helixscreen_esp32.map'
 ```
 
 The asset scripts take the same name: `esp32_printer_images.py --board`,
@@ -105,10 +122,8 @@ The risk is scan-out bandwidth, not memory: at 30MHz a line lasts 46.2us against
 K-Touch's 56.5us, so the bounce refill ISR reads PSRAM at about 44MB/s instead of 28MB/s, on
 the same 80MHz octal PSRAM. Each refill's window is 693us. Whether that holds under a panel
 build or WiFi bring-up is the first thing to read on the board: `[scanout] underruns` and
-`[present] late blit` in the log (chapter 17, Crash recovery and diagnostics). If they show,
-the knobs are a lower pclk (Waveshare's 7-inch 800x480 runs 16MHz), more bounce lines (at the
-cost of the internal bytes above), or 120MHz PSRAM, which Waveshare's factory firmware uses
-and this IDF build does not.
+`[present] late blit` in the log (chapter 17, Crash recovery and diagnostics). What to do if
+they show is under "On the board: what to measure" below.
 
 ### Layout and fonts
 
@@ -124,6 +139,52 @@ Printer pictures are sized from the board header: the K-Touch's 200px box scaled
 narrow axis, 250px on the 7B, rendered into `build/esp32_printer_images-waveshare_7b/` so the
 two boards' pictures never mix. The board header is an input of both the renditions'
 freshness and the build's asset-staleness check.
+
+## On the board: what to measure
+
+### Scan-out at 30MHz, and the pixel clock to fall back to
+
+30MHz is Waveshare's pixel clock for this panel, and the lite board firmware brought the panel
+up at it on the same 80MHz octal PSRAM, so it stays the default. The check is the log over a
+first session of about ten minutes: two minutes idle on the home screen, then every panel
+opened once, a WiFi association (first boot) and a print file list with thumbnails. The
+`[scanout] vsync=... underruns=N (+k/10s)` line prints only in a 10s window that saw new
+underruns; idle must print none, and bursts no more often than the K-Touch's measured few per
+boot (the bounce-buffer comment in `main/board_display.c`).
+
+If idle underruns, or bursts glitch the picture visibly, the knob is `BOARD_LCD_PCLK_HZ` in
+`boards/waveshare_7b.h`, and the fallback value is **25000000**: a 27.3Hz frame, scan-out at
+about 37MB/s instead of 44, and an 831us refill window instead of 693. Only `main/` rebuilds;
+the presenter's beam model (`firmware/helixscreen-esp32/main/lvgl_glue.c#LINE_US_X100`) follows the clock, and the board
+test's 25-60Hz frame check still holds. Below 25MHz the frame drops under 25Hz and the panel
+may flicker; that, more bounce lines (internal SRAM the boot gates need) or 120MHz PSRAM
+(Waveshare's factory firmware runs it; this IDF build does not) are each a decision of their
+own, not a fallback.
+
+### Backlight dimming through the expander's PWM
+
+The backlight switches on the expander's DISP line (EXIO2). The expander also has a PWM output
+(register 0x05, duty 0-255), which Waveshare's demos call the backlight's dimming and cap at
+97 percent "to prevent the screen from completely turning off". That cap suggests a high duty
+is dark, but nothing here shows it, so `board_display_backlight()` switches only, and the
+driver's `ch32v003_set_pwm()` is ported and unused.
+
+The measurement:
+
+1. **What the board needs:** a build of this branch with two serial-console commands added,
+   `pwm <0-100>` (calls `ch32v003_set_pwm()`) and `disp <0|1>` (the DISP line), each echoing what
+   it wrote. They are small additions to `main/console_command.h` (which has a host test) and
+   its handler; not written yet.
+2. **On the board, about ten minutes:** the console open once; with HelixScreen on its home
+   screen, `pwm 0`, then up in steps of 10 to `pwm 100` (the driver caps it at 97), about five
+   seconds each, then back down; then `disp 0` and `disp 1` at a mid duty. For each step: the
+   brightness by eye (or a phone light meter held at one spot), any flicker or hum, and the duty
+   where the picture is gone. The owner sees the home screen step brighter and darker, and dark
+   at one end of the range; nothing else on the board changes.
+3. **What it decides:** the direction of the duty, the lowest duty that still shows a picture,
+   and whether DISP must stay high while dimming. `board_display_backlight()` then maps the 0-100
+   brightness setting onto that range, and the 7B gets the brightness slider and screen dimming
+   the K-Touch has.
 
 ## Measured
 
@@ -179,13 +240,26 @@ clears whatever the previous firmware left in the regions `flash_args` does not 
 `cfg`); HelixScreen's own reflashes never need it. 460800 baud is what the lite board round
 flashed this board at; esptool 5 spells its commands with hyphens.
 
-**First boot.** With no network stored, the panel opens its own hotspot, `HelixScreen-XXXX`
-(no password), and shows its name and a web address. Join it from a phone or computer, open
-the address (normally `http://192.168.4.1`), and fill in the network, its password, the
-Moonraker host and port 7125: the password is typed into that form on the owner's own device
-and goes to the panel's flash, nowhere else. Or tap **Use Settings Instead** and enter both on
-the panel. For Rosetta Hub the Moonraker host is the printer the Pi's HelixScreen points at.
-Never put a WiFi password in `sdkconfig.local` for a shared tree.
+**First boot, with a bench configuration.** For a board that is flashed again and again,
+`firmware/helixscreen-esp32/sdkconfig.local.example` is the template for `sdkconfig.local`
+(git-ignored): the network name, its password and the printer's Moonraker URL. Each seeds the
+board once, on its first boot, so the board joins the network and connects without the portal;
+a later `write-flash @flash_args` keeps what it stored, and an `erase-flash` makes it seed again.
+The values are compiled into the image, so the filled file, the build directory's `sdkconfig`
+and the image all carry the password: none of them is committed, copied into a bundle or
+shared, and a report names the image by its hash only. `sdkconfig.local` applies to every
+board built in that directory, and only to a build directory whose `sdkconfig` is created after
+it: delete `build-<board>/sdkconfig` after editing it.
+
+**First boot, without one.** With no network stored, the panel opens its own hotspot,
+`HelixScreen-XXXX` (no password), and shows its name and a web address. Join it from a phone or
+computer, open the address (normally `http://192.168.4.1`), and fill in the network, its
+password, the Moonraker host and port 7125: the password is typed on the owner's own device and
+goes to the panel's flash, nowhere else. Or tap **Use Settings Instead** and enter both on the
+panel.
+
+For Rosetta Hub's tests the 7B is the printer's only screen: it talks to the printer's own
+Moonraker, as the Pi's HelixScreen did, and has no connection to the Pi.
 
 **Serial console.** One open per capture, as `ESP32_PORT.md` says; never a reader that reopens
 on disconnect. The CH343 is not the K-Touch's CH340: the lite board round reports a reset on

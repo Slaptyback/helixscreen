@@ -1,0 +1,12 @@
+# Bench seeds for one board. Copy to sdkconfig.local in this directory (git-ignored,
+# layered over sdkconfig.defaults by CMakeLists.txt) and fill in the values there; never
+# here, and never commit or share sdkconfig.local, the build directory's sdkconfig, or an
+# image built with it: all three carry the password.
+#
+# Each value seeds the board once, on its first boot (empty NVS / settings partition): the
+# WiFi pair skips the hotspot portal, the URL becomes the printer host in Settings. Leave a
+# value empty to keep the portal / Settings for it. A later flash with `write-flash
+# @flash_args` keeps what the board already stored; after `erase-flash` it seeds again.
+CONFIG_HELIX_HIL_WIFI_SSID=""
+CONFIG_HELIX_HIL_WIFI_PASS=""
+CONFIG_HELIX_HIL_MOONRAKER_URL=""

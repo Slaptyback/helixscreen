@@ -230,7 +230,7 @@ def test_stage_printer_images_reuses_fresh_renditions(tmp_path, monkeypatch):
     for name in esp32_printer_images.ESP32_PRINTERS:
         (renditions / f"{name}.png").write_bytes(b"png")
     monkeypatch.setattr(esp32_printer_images, "generate",
-                        lambda out: pytest.fail("fresh renditions were regenerated"))
+                        lambda out, box=None: pytest.fail("fresh renditions were regenerated"))
 
     stage_printer_images(tmp_path / "out", renditions)
 
@@ -242,7 +242,8 @@ def test_stage_printer_images_regenerates_when_a_rendition_is_missing(tmp_path, 
     renditions.mkdir()
     (renditions / "generic-corexy.png").write_bytes(b"png")
     calls = []
-    monkeypatch.setattr(esp32_printer_images, "generate", lambda out: calls.append(out) or 1)
+    monkeypatch.setattr(esp32_printer_images, "generate",
+                        lambda out, box=None: calls.append(out) or 1)
 
     with pytest.raises(SystemExit):
         stage_printer_images(tmp_path / "out", renditions)

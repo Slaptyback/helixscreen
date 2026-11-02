@@ -1,14 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "touch_input.h"
 
+#include "board.h"
+#include "board_io.h"
 #include "driver/i2c_master.h"
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_touch_gt911.h"
 #include "esp_log.h"
-#include "ktouch.h"
 #include "lvgl.h"
 
 static const char* TAG = "touch";
+
+// On a board with an I/O expander the bus is shared with it (board_io.c owns it),
+// so a failed probe leaves it up; otherwise the bus is the touch controller's own.
+#if BOARD_IO_EXPANDER
+#define TOUCH_RELEASE_BUS(bus) ((void)(bus))
+#else
+#define TOUCH_RELEASE_BUS(bus) i2c_del_master_bus(bus)
+#endif
 static esp_lcd_touch_handle_t s_touch;
 static bool s_available;
 
@@ -47,6 +56,21 @@ static void indev_read(lv_indev_t* indev, lv_indev_data_t* data) {
 
 bool touch_input_init(void) {
     s_available = false;
+#if BOARD_IO_EXPANDER
+    i2c_master_bus_handle_t bus = board_io_i2c_bus();
+    if (!bus) {
+        ESP_LOGE(TAG, "no i2c bus for the GT911");
+        return false;
+    }
+    // The GT911's reset is an expander line, so esp_lcd_touch cannot pulse it
+    // (rst_gpio_num is -1): reset it here, IRQ held low, which leaves it at 0x5D.
+    esp_err_t err = board_io_touch_reset();
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "GT911 reset through the I/O expander failed: %s - continuing without touch",
+                 esp_err_to_name(err));
+        return false;
+    }
+#else
     i2c_master_bus_config_t bus_cfg = {
         .clk_source = I2C_CLK_SRC_DEFAULT,
         .i2c_port = 0,
@@ -60,13 +84,14 @@ bool touch_input_init(void) {
         ESP_LOGE(TAG, "i2c master bus init failed: %s", esp_err_to_name(err));
         return false;
     }
+#endif
 
     esp_lcd_panel_io_handle_t io = NULL;
     esp_lcd_panel_io_i2c_config_t io_cfg = ESP_LCD_TOUCH_IO_I2C_GT911_CONFIG();
     err = esp_lcd_new_panel_io_i2c(bus, &io_cfg, &io);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "GT911 panel io init failed: %s", esp_err_to_name(err));
-        i2c_del_master_bus(bus);
+        TOUCH_RELEASE_BUS(bus);
         return false;
     }
 
@@ -85,7 +110,7 @@ bool touch_input_init(void) {
         ESP_LOGE(TAG, "GT911 probe failed: %s - continuing without touch", esp_err_to_name(err));
         s_touch = NULL;
         esp_lcd_panel_io_del(io);
-        i2c_del_master_bus(bus);
+        TOUCH_RELEASE_BUS(bus);
         return false;
     }
 

@@ -10,9 +10,12 @@ machines an add-on panel like the K-Touch drives, which are the DIY and
 Klipper-converted printers without a stock screen, ranked by hardware_profile
 telemetry, plus the FlashForge Adventurer 5M and 5M Pro, which a K-Touch drives
 over the network. A printer not in the set shows generic-corexy, the widget's fallback.
-Renditions fit a 200x200 box: the home widget's image cell is about 230x210
-on the 800x480 panel, and the firmware decodes the PNG and scales it at draw
-time, so a larger rendition costs flash and decode time and shows nothing more.
+Renditions fit a 200x200 box on the K-Touch: the home widget's image cell is
+about 230x210 on its 800x480 panel, and the firmware decodes the PNG and scales
+it at draw time, so a larger rendition costs flash and decode time and shows
+nothing more. Another board's box scales with its panel's narrow axis, read from
+its board header (`--board`, esp32_board.py), and its renditions go to a
+directory of their own so two boards' pictures never mix.
 A fixed width would not do: the source art is cropped to its content, so a tall
 printer at a fixed width comes out taller, and bigger, than the cell can show.
 
@@ -27,7 +30,7 @@ alone (rare, but happens on some near-flat/low-color source art).
 Usage:
     python3 -m venv /tmp/esp32imgs-venv && . /tmp/esp32imgs-venv/bin/activate
     pip install Pillow
-    python3 scripts/esp32_printer_images.py [--out DIR]
+    python3 scripts/esp32_printer_images.py [--board NAME] [--out DIR]
 
 If an image in the set is missing or fails to process, or Pillow is not
 installed, this script exits non-zero rather than shipping a partial set.
@@ -39,11 +42,15 @@ import argparse
 import sys
 from pathlib import Path
 
+import esp32_board
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = REPO_ROOT / "assets" / "images" / "printers"
 DEFAULT_OUT = REPO_ROOT / "build" / "esp32_printer_images"
 
+# The K-Touch's box, at the 480-line narrow axis it was sized for.
 TARGET_BOX = 200
+REFERENCE_NARROW_AXIS = 480
 
 # generic-corexy first: it is the fallback every other printer resolves to.
 ESP32_PRINTERS = (
@@ -62,14 +69,29 @@ def format_bytes(n: int) -> str:
     return f"{n:,} B ({n / 1024:.1f} KiB)"
 
 
-def render_one(src: Path, dest: Path) -> tuple[int, int]:
+def target_box(board: dict) -> int:
+    """The rendition box for a board: TARGET_BOX scaled by the panel's narrow
+    axis, which is also the axis the layout tier follows."""
+    narrow = min(board["BOARD_LCD_H_RES"], board["BOARD_LCD_V_RES"])
+    return round(TARGET_BOX * narrow / REFERENCE_NARROW_AXIS)
+
+
+def renditions_dir(board_name: str) -> Path:
+    """Where a board's renditions live: DEFAULT_OUT for the default board, a
+    sibling named after the board otherwise."""
+    if board_name == esp32_board.DEFAULT_BOARD:
+        return DEFAULT_OUT
+    return DEFAULT_OUT.with_name(f"{DEFAULT_OUT.name}-{board_name}")
+
+
+def render_one(src: Path, dest: Path, box: int = TARGET_BOX) -> tuple[int, int]:
     """Downscale + quantize a single PNG. Returns (orig_bytes, out_bytes)."""
     from PIL import Image
 
     orig_bytes = src.stat().st_size
 
     im = Image.open(src).convert("RGBA")
-    scale = TARGET_BOX / max(im.width, im.height)
+    scale = box / max(im.width, im.height)
     target = (round(im.width * scale), round(im.height * scale))
     resized = im.resize(target, Image.LANCZOS) if target != im.size else im
 
@@ -101,20 +123,23 @@ def render_one(src: Path, dest: Path) -> tuple[int, int]:
     return orig_bytes, len(best)
 
 
-def is_fresh(out_dir: Path) -> bool:
+def is_fresh(out_dir: Path, extra_inputs: tuple = ()) -> bool:
     """True when out_dir holds exactly the ESP32_PRINTERS renditions, each newer
-    than its source picture and than this script."""
+    than its source picture, this script and every path in extra_inputs (the
+    board header the box came from)."""
     expected = {f"{name}.png" for name in ESP32_PRINTERS}
     if not out_dir.is_dir() or {f.name for f in out_dir.iterdir()} != expected:
         return False
     oldest_output = min((out_dir / name).stat().st_mtime for name in expected)
     newest_input = max([(SOURCE_DIR / name).stat().st_mtime for name in expected
-                        if (SOURCE_DIR / name).exists()] + [Path(__file__).stat().st_mtime])
+                        if (SOURCE_DIR / name).exists()] + [Path(__file__).stat().st_mtime]
+                       + [Path(p).stat().st_mtime for p in extra_inputs])
     return oldest_output >= newest_input
 
 
-def generate(out_dir: Path = DEFAULT_OUT) -> int:
-    """Render ESP32_PRINTERS into out_dir. Returns 0, or 1 after printing why."""
+def generate(out_dir: Path = DEFAULT_OUT, box: int = TARGET_BOX) -> int:
+    """Render ESP32_PRINTERS into out_dir, each fitted to box. Returns 0, or 1
+    after printing why."""
     try:
         import PIL  # noqa: F401
     except ImportError:
@@ -142,7 +167,7 @@ def generate(out_dir: Path = DEFAULT_OUT) -> int:
     for src in sources:
         dest = out_dir / src.name
         try:
-            orig_bytes, out_bytes = render_one(src, dest)
+            orig_bytes, out_bytes = render_one(src, dest, box)
         except Exception as exc:  # noqa: BLE001 - report and keep going, but fail the run
             failures.append((src.name, str(exc)))
             continue
@@ -151,7 +176,7 @@ def generate(out_dir: Path = DEFAULT_OUT) -> int:
         total_out += out_bytes
 
     print(f"ESP32 printer image pipeline: {SOURCE_DIR} -> {out_dir}")
-    print(f"  Target box: {TARGET_BOX}x{TARGET_BOX}px, {len(ESP32_PRINTERS)} printers")
+    print(f"  Target box: {box}x{box}px, {len(ESP32_PRINTERS)} printers")
     print()
     print(f"  {'file':<38} {'orig':>14} {'packed':>14} {'ratio':>8}")
     for name, orig_bytes, out_bytes in rows:
@@ -178,10 +203,16 @@ def generate(out_dir: Path = DEFAULT_OUT) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT,
-                        help=f"output directory (default: {DEFAULT_OUT})")
+    parser.add_argument("--board", default=esp32_board.DEFAULT_BOARD,
+                        help="board header in firmware/helixscreen-esp32/boards/ "
+                             f"(default: {esp32_board.DEFAULT_BOARD})")
+    parser.add_argument("--out", type=Path, default=None,
+                        help=f"output directory (default: {DEFAULT_OUT}, or a "
+                             "sibling named after a non-default board)")
     args = parser.parse_args()
-    return generate(args.out)
+    board = esp32_board.read_board(args.board)
+    out = args.out or renditions_dir(args.board)
+    return generate(out, target_box(board))
 
 
 if __name__ == "__main__":

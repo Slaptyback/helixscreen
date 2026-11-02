@@ -1,0 +1,23 @@
+The firmware in this directory is GPL-3.0-or-later (SPDX headers). One file carries
+Apache-2.0 material as well:
+
+  io_expander_ch32v003.h
+    GPL-3.0-or-later AND Apache-2.0 (the Apache-2.0 text is LICENSE-Apache-2.0 beside this
+    file; Apache-2.0 material may be distributed in a GPL-3.0 work, with its notices kept).
+    Copyright (C) 2026 Slaptyback.
+    The driver for the I/O expander of the Waveshare ESP32-S3-Touch-LCD-7B, a CH32V003
+    microcontroller running Waveshare's expander firmware at I2C 0x24. Its registers and
+    what each access does are ported from Waveshare's io_extension.c and io_extension.h
+    (github.com/waveshareteam/ESP32-S3-Touch-LCD-7B, commit
+    c652c902db607f7ffb376257393cfd7657aa6428, examples/ESP-IDF/*/components/io_extension,
+    Apache-2.0), by way of Rosetta Hub's lite board firmware
+    (edge/esp32/lite_budget/esp_io_expander_ch32v003.c in the mmuhub repository, also
+    Apache-2.0), whose driver shape is Espressif's esp_io_expander_ch422g.c from
+    ESP32_IO_Expander 1.0.1 (Apache-2.0, Copyright 2024 Espressif Systems (Shanghai)
+    CO LTD).
+
+The 7B's panel timing and pins in ../boards/waveshare_7b.h are facts taken from the same
+Waveshare repository (examples/Arduino/examples/16_LVGL_V9_DEMO/rgb_lcd_port.h) and from
+the lite board firmware's esp_panel_board_custom_conf_7b.h; the bring-up order in
+board_io.c (panel power, panel reset, GT911 reset with its interrupt line held low)
+follows that configuration's pre- and post-begin hooks.

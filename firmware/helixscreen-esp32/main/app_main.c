@@ -12,7 +12,6 @@
 #include "app_boot.h"
 #include "esp_log.h"
 #include "esp_ota_ops.h"
-#include "ktouch.h"
 #include "lvgl_glue.h"
 #include "sdkconfig.h"
 #include "storage_mount.h"

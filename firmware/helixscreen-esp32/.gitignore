@@ -10,3 +10,5 @@ dependencies.lock
 sdkconfig.local
 build_mock/
 build-debug-heap/
+# One build directory per board other than the default (-B build-<board>).
+build-*/

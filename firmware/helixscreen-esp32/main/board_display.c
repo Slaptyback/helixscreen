@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "board_display.h"
 
+#include "board.h"
+#include "board_io.h"
 #include "driver/gpio.h"
 #include "driver/ledc.h"
 #include "esp_heap_caps.h"
@@ -8,18 +10,26 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "ktouch.h"
 
 static const char* TAG = "board_display";
 static bool s_backlight_ok;
 
 esp_lcd_panel_handle_t board_display_init(void) {
+#if BOARD_IO_EXPANDER
+    // Panel power and reset are expander lines. Not fatal: without the expander the
+    // panel stays dark, but the RGB driver, the UI and the serial console still come
+    // up, which is what diagnoses it (a boot loop would hide the log).
+    if (board_io_panel_power_on() != ESP_OK) {
+        ESP_LOGE(TAG, "panel power-on through the I/O expander failed - display dark");
+    }
+#else
     gpio_config_t rst = {.pin_bit_mask = 1ULL << BOARD_LCD_PIN_RESET, .mode = GPIO_MODE_OUTPUT};
     ESP_ERROR_CHECK(gpio_config(&rst));
     gpio_set_level(BOARD_LCD_PIN_RESET, 0);
     vTaskDelay(pdMS_TO_TICKS(100));
     gpio_set_level(BOARD_LCD_PIN_RESET, 1);
     vTaskDelay(pdMS_TO_TICKS(10));
+#endif
 
     esp_lcd_rgb_panel_config_t cfg = {
         .clk_src = LCD_CLK_SRC_DEFAULT,
@@ -34,7 +44,7 @@ esp_lcd_panel_handle_t board_display_init(void) {
                 .vsync_pulse_width = BOARD_LCD_VSYNC_PW,
                 .vsync_back_porch = BOARD_LCD_VSYNC_BP,
                 .vsync_front_porch = BOARD_LCD_VSYNC_FP,
-                .flags = {.pclk_active_neg = 1},
+                .flags = {.pclk_active_neg = BOARD_LCD_PCLK_ACTIVE_NEG},
             },
         .data_width = 16,
         .bits_per_pixel = 16,
@@ -51,7 +61,8 @@ esp_lcd_panel_handle_t board_display_init(void) {
         // trap below). So double-FB is closed on this hardware; tearing is handled
         // in software instead (per-refresh-cycle vsync-gated flush, lvgl_glue.c).
         .num_fbs = 1,
-        // 20-line bounce buffers (two 32KB internal buffers). Sizing is
+        // BOARD_LCD_BOUNCE_LINES-line bounce buffers. On the K-Touch, 20 lines (two
+        // 32KB internal buffers). Sizing is
         // measured, not guessed — A/B'd on-device with the [scanout] underrun
         // tripwire (lvgl_glue.c) at verified 80MHz octal PSRAM:
         //   10 lines: PSRAM-heavy bursts (deferred panel builds, WiFi bring-up)
@@ -66,9 +77,11 @@ esp_lcd_panel_handle_t board_display_init(void) {
         // itself exceeds any window and bigger buffers make it WORSE (measured:
         // continuous idle underruns). Verify "esp_psram: Speed: 80MHz" in the
         // boot log before trusting any scan-out measurement.
-        .bounce_buffer_size_px = 20 * BOARD_LCD_H_RES,
-        .hsync_gpio_num = -1,
-        .vsync_gpio_num = -1,
+        // The window scales with the line time: a board with a faster pclk per line
+        // (the 7B: 46us a line against the K-Touch's 56us) gets less of it per line.
+        .bounce_buffer_size_px = BOARD_LCD_BOUNCE_LINES * BOARD_LCD_H_RES,
+        .hsync_gpio_num = BOARD_LCD_PIN_HSYNC,
+        .vsync_gpio_num = BOARD_LCD_PIN_VSYNC,
         .de_gpio_num = BOARD_LCD_PIN_DE,
         .pclk_gpio_num = BOARD_LCD_PIN_PCLK,
         .disp_gpio_num = -1,
@@ -88,6 +101,12 @@ esp_lcd_panel_handle_t board_display_init(void) {
     ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));
     ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
 
+#if BOARD_IO_EXPANDER
+    // The backlight is the expander's DISP line, on since board_io_panel_power_on(),
+    // and only switches: dimming is not wired up on this board yet.
+    s_backlight_ok = true;
+    return panel;
+#else
     ledc_timer_config_t timer = {
         .speed_mode = LEDC_LOW_SPEED_MODE,
         .duty_resolution = LEDC_TIMER_11_BIT,
@@ -122,14 +141,19 @@ esp_lcd_panel_handle_t board_display_init(void) {
     }
     s_backlight_ok = true;
     return panel;
+#endif
 }
 
 void board_display_backlight(uint8_t percent) {
     if (!s_backlight_ok)
         return;
+#if BOARD_IO_EXPANDER
+    board_io_set(BOARD_EXIO_LCD_DISP, percent > 0);
+#else
     if (percent > 100)
         percent = 100;
     uint32_t duty = ((uint32_t)percent * ((1 << 11) - 1)) / 100;
     ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, duty);
     ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0);
+#endif
 }

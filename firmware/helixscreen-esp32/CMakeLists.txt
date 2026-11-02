@@ -14,6 +14,15 @@ if(DEFINED ENV{HELIX_SDKCONFIG_OVERLAY})
     list(APPEND SDKCONFIG_DEFAULTS "$ENV{HELIX_SDKCONFIG_OVERLAY}")
 endif()
 
+# The board table the image is built for, boards/<HELIX_BOARD>.h:
+# `idf.py -DHELIX_BOARD=waveshare_7b`. One build directory per board
+# (`-B build-<board> -DSDKCONFIG=build-<board>/sdkconfig`), since the
+# CMake cache keeps the choice.
+set(HELIX_BOARD "ktouch" CACHE STRING "Board header in boards/ (boards/<name>.h)")
+if(NOT EXISTS "${CMAKE_CURRENT_LIST_DIR}/boards/${HELIX_BOARD}.h")
+    message(FATAL_ERROR "No board header boards/${HELIX_BOARD}.h for HELIX_BOARD=${HELIX_BOARD}")
+endif()
+
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 # fmt's locale support references std::locale from every object that formats a
 # float, and one reference links all of libstdc++'s facets. No format string here

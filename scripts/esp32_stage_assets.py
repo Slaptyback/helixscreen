@@ -9,7 +9,12 @@ absent or stale, which needs Pillow) into a staging directory, then prints a
 per-class raw-byte size table.
 
 Usage:
-    python3 scripts/esp32_stage_assets.py [--out DIR]
+    python3 scripts/esp32_stage_assets.py [--board NAME] [--out DIR]
+
+--board names the board header the firmware is built with
+(firmware/helixscreen-esp32/boards/<name>.h, default ktouch, the same name
+`idf.py -DHELIX_BOARD=<name>` takes); the printer pictures are sized for its
+panel.
 
 This script only assembles the staging tree — it does not gate on partition
 size and does not pack or flash anything. `scripts/esp32_pack_assets.py`
@@ -34,6 +39,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import esp32_board
 import esp32_printer_images
 from translation_packs import MERGED_CATALOGUE, UNLOADED_TRANSLATION_FILES
 
@@ -288,17 +294,21 @@ def stage_filaments(assets_dir: Path, out_dir: Path) -> int:
     return src.stat().st_size
 
 
-def stage_printer_images(out_dir: Path, renditions: Path = esp32_printer_images.DEFAULT_OUT) -> int:
+def stage_printer_images(out_dir: Path, renditions: Path = esp32_printer_images.DEFAULT_OUT,
+                         box: int = esp32_printer_images.TARGET_BOX,
+                         board_header: Path | None = None) -> int:
     """Copy the downscaled printer pictures to assets/images/printers/, the path
     PrinterImageWidget's fallback resolution expects relative to the asset root
     (see src/system/prerendered_images.cpp get_prerendered_printer_path /
-    get_best_printer_image callers). Regenerates them first when absent or
-    stale, and raises SystemExit when that fails: an image without pictures
-    shows an empty home widget. Returns raw bytes copied."""
-    if not esp32_printer_images.is_fresh(renditions):
+    get_best_printer_image callers). Regenerates them, fitted to box, first
+    when absent or stale (board_header, when given, counts as an input), and
+    raises SystemExit when that fails: an image without pictures shows an empty
+    home widget. Returns raw bytes copied."""
+    extra = (board_header,) if board_header else ()
+    if not esp32_printer_images.is_fresh(renditions, extra_inputs=extra):
         print(f"Printer pictures absent or stale in {renditions}; regenerating")
         shutil.rmtree(renditions, ignore_errors=True)
-        if esp32_printer_images.generate(renditions) != 0:
+        if esp32_printer_images.generate(renditions, box=box) != 0:
             raise SystemExit("FAIL: cannot stage printer pictures (see above)")
     dest = out_dir / "assets" / "images" / "printers"
     shutil.copytree(renditions, dest, dirs_exist_ok=True)
@@ -360,9 +370,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT,
                         help=f"staging output directory (default: {DEFAULT_OUT})")
+    parser.add_argument("--board", default=esp32_board.DEFAULT_BOARD,
+                        help="board header in firmware/helixscreen-esp32/boards/ "
+                             f"(default: {esp32_board.DEFAULT_BOARD})")
     parser.add_argument("--with-cjk", action="store_true",
                         help="also stage the ja/zh packs (only for a build that ships a CJK font)")
     args = parser.parse_args()
+    board = esp32_board.read_board(args.board)
+    renditions = esp32_printer_images.renditions_dir(args.board)
+    box = esp32_printer_images.target_box(board)
 
     out_dir: Path = args.out
     if out_dir.exists():
@@ -378,21 +394,23 @@ def main() -> int:
                                                             with_cjk=args.with_cjk)
     config_bytes = stage_config(assets_dir, out_dir)
     filaments_bytes = stage_filaments(assets_dir, out_dir)
-    printer_images_bytes = stage_printer_images(out_dir)
+    printer_images_bytes = stage_printer_images(out_dir, renditions, box,
+                                                esp32_board.header_path(args.board))
     images_bytes = stage_images(assets_dir, out_dir)
     fonts_bytes = stage_fonts(out_dir)
 
     total = (ui_xml_bytes + translations_bytes + config_bytes + filaments_bytes
              + printer_images_bytes + images_bytes + fonts_bytes)
 
-    print("ESP32 storage staging tree (raw bytes; packed size is computed by "
-          "esp32_pack_assets.py):")
+    print(f"ESP32 storage staging tree for board {args.board} "
+          f"({board['BOARD_LCD_H_RES']}x{board['BOARD_LCD_V_RES']}; raw bytes, packed size is "
+          "computed by esp32_pack_assets.py):")
     print(f"  ui_xml (minified, excl. micro/ + translations.xml): {format_bytes(ui_xml_bytes)}")
     print(f"  translations ({', '.join(included_langs) if included_langs else 'none'}): "
           f"{format_bytes(translations_bytes)}")
     print(f"  assets/config (printer_database, printing_tips, themes, default print-start profile, default home layout): {format_bytes(config_bytes)}")
     print(f"  assets/filaments.json: {format_bytes(filaments_bytes)}")
-    print(f"  assets/images/printers (build/esp32_printer_images/): "
+    print(f"  assets/images/printers ({renditions.relative_to(REPO_ROOT)}/, {box}px box): "
           f"{format_bytes(printer_images_bytes)}")
     print(f"  assets/images (benchy thumbnail + AMS logos): {format_bytes(images_bytes)}")
     print(f"  assets/fonts (runtime .bin faces): {format_bytes(fonts_bytes)}")

@@ -2,6 +2,7 @@
 #include "lvgl_glue.h"
 
 #include "app_boot.h"
+#include "board.h"
 #include "board_display.h"
 #include "esp_async_memcpy.h"
 #include "esp_attr.h"
@@ -14,7 +15,6 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
-#include "ktouch.h"
 #include "lvgl.h"
 #include "ota_health.h"
 #include "serial_snapshot.h"
@@ -63,21 +63,22 @@ static void (*s_ui_tick)(void);
 // the dirty band. Band-sized (UI_BAND_LINES) to keep the internal buffer small.
 //
 // num_fbs stays 1 (double-FB + bounce desyncs scan-out — see board_display.c
-// DO-NOT-RETRY). Shadow is 768KB PSRAM, and s_shadow_lock gives it one owner at
-// a time: flush_cb holds it from the first chunk of a refresh cycle to the last,
-// the presenter from before its vsync wait to the end of its blit. Without it a
-// blit can copy a band that is half the previous cycle and half the next, which
-// shows as a torn widget on every animation and page change.
+// DO-NOT-RETRY). Shadow is one frame of PSRAM (768KB on the K-Touch), and s_shadow_lock gives it
+// one owner at a time: flush_cb holds it from the first chunk of a refresh cycle to the last, the
+// presenter from before its vsync wait to the end of its blit. Without it a blit can copy a band
+// that is half the previous cycle and half the next, which shows as a torn widget on every
+// animation and page change.
 #define FB_BPP ((size_t)sizeof(lv_color16_t))
 #define FB_STRIDE ((size_t)BOARD_LCD_H_RES * FB_BPP)
 #define SHADOW_BYTES ((size_t)BOARD_LCD_V_RES * FB_STRIDE)
 
-// Two-hop staging band, INTERNAL DRAM. UI_BAND_LINES full-width rows, half the
-// 20-line RGB bounce buffer (board_display.c). Allocated at display init AFTER the two
+// Two-hop staging band, INTERNAL DRAM. UI_BAND_LINES full-width rows (the board
+// header's; 10 on the K-Touch, half its 20-line RGB bounce buffer, board_display.c).
+// Allocated at display init AFTER the two
 // boot heap gates (40KB UI stack, 32KB bounce) have already passed, so it can't
 // threaten them; a failed alloc falls back to the direct PSRAM->PSRAM blit.
 // Drop to 8 lines if internal DRAM proves tight.
-#define UI_BAND_LINES 10
+#define UI_BAND_LINES BOARD_UI_BAND_LINES
 #define UI_BAND_BYTES ((size_t)UI_BAND_LINES * FB_STRIDE)
 
 static uint8_t* s_shadow; // full-frame PSRAM shadow (LVGL chunks land here)
@@ -173,7 +174,9 @@ static bool on_frame_buf_complete(esp_lcd_panel_handle_t panel,
  * the chunks (40 -> 20 full-screen) buys more than double-buffering did: our
  * flush_cb is a fast synchronous memcpy into the PSRAM shadow (~1ms/chunk),
  * so render/stage overlap was worth almost nothing. */
-#define UI_DRAW_BUF_LINES 24
+// The board header's line count; 24 on the K-Touch. A wider panel keeps the bytes,
+// not the lines (boards/waveshare_7b.h).
+#define UI_DRAW_BUF_LINES BOARD_UI_DRAW_BUF_LINES
 #define UI_DRAW_BUF_BYTES (BOARD_LCD_H_RES * UI_DRAW_BUF_LINES * (int)FB_BPP)
 LV_ATTRIBUTE_MEM_ALIGN static uint8_t s_draw_buf1[UI_DRAW_BUF_BYTES];
 
@@ -306,7 +309,7 @@ static void flush_cb(lv_display_t* disp, const lv_area_t* area, uint8_t* px_map)
     ((int64_t)(BOARD_LCD_H_RES + BOARD_LCD_HSYNC_PW + BOARD_LCD_HSYNC_BP + BOARD_LCD_HSYNC_FP) *   \
      100000000LL / BOARD_LCD_PCLK_HZ)
 #define FRAME_LINES (BOARD_LCD_V_RES + BOARD_LCD_VSYNC_PW + BOARD_LCD_VSYNC_BP + BOARD_LCD_VSYNC_FP)
-#define BOUNCE_LINES 20
+#define BOUNCE_LINES BOARD_LCD_BOUNCE_LINES
 #define READ_LEAD_MIN BOUNCE_LINES
 #define READ_LEAD_MAX (2 * BOUNCE_LINES)
 #define TRAIL_GUARD_US 200

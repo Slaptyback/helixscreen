@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "font_registration.h"
 
+#include "board.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "lvgl.h"
@@ -14,6 +15,13 @@ static const char* TAG = "font_registration";
 // Repopulates the alias faces (components/helixapp/font_aliases.cpp) from the
 // now-populated noto_sans_18 shim; they hold montserrat_14 from static init.
 extern void helix_font_aliases_refresh(void);
+
+#if BOARD_UI_LARGE_TIER
+// Alias faces with no .bin of their own (components/helixapp/font_aliases.cpp).
+extern lv_font_t noto_sans_28;
+extern lv_font_t noto_sans_light_18;
+extern lv_font_t noto_sans_light_14;
+#endif
 
 // Font symbols come from LV_FONT_CUSTOM_DECLARE in lv_conf.h (extern
 // lv_font_t declarations), backed by the .c sources compiled into helixcore
@@ -106,6 +114,16 @@ void helix_fonts_register(void) {
     // LVGL their pointers. Whole-struct copy, so this must also precede
     // CjkFontManager's ->fallback writes on those symbols (post-boot).
     helix_font_aliases_refresh();
+
+#if BOARD_UI_LARGE_TIER
+    // A large-tier panel's theme tokens name faces this image does not ship
+    // (ui_xml/globals.xml: heading and jog key noto_sans_28, small noto_sans_light_18,
+    // xs noto_sans_light_14). Each gets the nearest shipped face no larger than it,
+    // in the same weight, instead of the regular noto_sans_18 every alias defaults to.
+    noto_sans_28 = noto_sans_26;
+    noto_sans_light_18 = noto_sans_light_16;
+    noto_sans_light_14 = noto_sans_light_12;
+#endif
 
     lv_xml_register_font(NULL, "noto_sans_26", &noto_sans_26);
     lv_xml_register_font(NULL, "noto_sans_bold_28", &noto_sans_bold_28);

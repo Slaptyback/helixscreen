@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 idf_component_register(SRCS "app_main.c" "board_display.c" "lvgl_glue.c" "touch_input.c" "ota_health.c"
                              "storage_mount.c" "net_hil.cpp" "font_registration.c" "serial_snapshot.c"
+                             "board_io.c"
                        PRIV_REQUIRES esp_timer esp_mm esp_hw_support app_update esp_lcd driver helixcore helixnet helixapp pthread
                                      mbedtls
                                      esp_wifi esp_netif esp_event nvs_flash joltwallet__littlefs
@@ -23,6 +24,9 @@ idf_component_register(SRCS "app_main.c" "board_display.c" "lvgl_glue.c" "touch_
 # and (b) treat that symbol as a GC root so --gc-sections can't then discard
 # it. Task 6 adding the real call site makes this redundant but harmless.
 target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--undefined=helix_fonts_register")
+
+# boards/board.h includes the header HELIX_BOARD names (top-level CMakeLists.txt).
+target_compile_definitions(${COMPONENT_LIB} PRIVATE "HELIX_BOARD_HEADER=\"${HELIX_BOARD}.h\"")
 
 # `storage` partition image: a packed frogfs (jkent/frogfs) compressed
 # container, built from the staging tree scripts/esp32_stage_assets.py
@@ -58,6 +62,13 @@ endif()
 # but forgot to re-pack". No OUTPUT means ninja/make always considers this
 # target out of date and re-runs the check every build.
 idf_build_get_property(python PYTHON)
+# The printer pictures are sized per board (scripts/esp32_printer_images.py
+# renditions_dir), and the board header is what sizes them.
+if(HELIX_BOARD STREQUAL "ktouch")
+    set(HELIX_PRINTER_IMAGES ${REPO_ROOT}/build/esp32_printer_images)
+else()
+    set(HELIX_PRINTER_IMAGES ${REPO_ROOT}/build/esp32_printer_images-${HELIX_BOARD})
+endif()
 add_custom_target(check_storage_asset_staleness ALL
     COMMAND ${python} ${REPO_ROOT}/scripts/esp32_check_asset_staleness.py
             ${STORAGE_IMAGE}
@@ -66,7 +77,8 @@ add_custom_target(check_storage_asset_staleness ALL
             ${REPO_ROOT}/assets/config
             ${REPO_ROOT}/assets/filaments.json
             ${REPO_ROOT}/assets/images/printers
-            ${REPO_ROOT}/build/esp32_printer_images
+            ${HELIX_PRINTER_IMAGES}
+            ${CMAKE_CURRENT_LIST_DIR}/../boards/${HELIX_BOARD}.h
             ${CMAKE_BINARY_DIR}/littlefs_staging
     COMMENT "Checking packed storage asset image is not stale"
     VERBATIM)

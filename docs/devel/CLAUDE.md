@@ -122,6 +122,7 @@ All developer documentation lives here. When working on features, look up the re
 | `LAN_CLIENT_AUTHORIZATION.md` | Firmware-brokered LAN pairing: firmwares that ask the printer's own screen to approve a slicer or phone app (Snapmaker Orca / Snapmaker App on a U1). Protocol, the no-capability-gate design, and the traps |
 | `architecture/17-esp32-firmware.md` | The native ESP32-S3 (BTT K-Touch) firmware's architecture: the curated `app_srcs.txt` subset, components, internal-SRAM memory model, tasks, boot order, vsync presenter, networking, storage, OTA, crash fallback. Read before touching `firmware/helixscreen-esp32/` |
 | `ESP32_PORT.md` | Hands-on K-Touch firmware guide: what a shared `src/` change must respect, build and flash recipe, `sdkconfig.local` options, serial console, debugging table, gates |
+| `ESP32_WAVESHARE_7B.md` | The firmware's second board, the Waveshare ESP32-S3-Touch-LCD-7B (1024x600, CH32V003 I/O expander): board selection (`HELIX_BOARD`), what differs from the K-Touch, the internal-SRAM sizing, flash, first boot and restore |
 | `ESP32_NATIVE_AUDIT.md` | ESP32-S3 native-port feasibility audit: the memory, flash and render measurements behind the port's feature gates |
 | `ENVIRONMENT_VARIABLES.md` | All runtime and build env vars |
 

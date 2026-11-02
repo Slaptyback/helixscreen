@@ -116,6 +116,7 @@ Welcome to the HelixScreen documentation. Choose your path:
 | [**Elegoo Centauri Carbon (Yocto)**](devel/printers/ELEGOO_CENTAURI_CARBON_YOCTO.md) | Centauri Carbon `cc1` / `yocto` targets and the OpenCentauri COSMOS Yocto dev loop |
 | [**ESP32 Firmware Architecture**](devel/architecture/17-esp32-firmware.md) | The BTT K-Touch (ESP32-S3) firmware: source subset, memory model, tasks, boot order, rendering, networking, storage, OTA |
 | [**ESP32 Port**](devel/ESP32_PORT.md) | Building, flashing and debugging the K-Touch firmware, and the rules a shared change must follow |
+| [**ESP32 on the Waveshare 7B**](devel/ESP32_WAVESHARE_7B.md) | The firmware's second board: board selection, what differs from the K-Touch, flashing and restoring |
 | [**ESP32 Native Audit**](devel/ESP32_NATIVE_AUDIT.md) | The feasibility measurements behind the ESP32 port's feature gates |
 
 ---

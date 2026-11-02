@@ -7,7 +7,9 @@
 // at panel coordinates. "notes": every notification since boot as "NOTE:" lines.
 // "stack": the UI thread's stack high-water mark, internal/PSRAM heap and the
 // LVGL image cache's fill as one "STACK:" line, then each FreeRTOS task's
-// stack high-water mark and size on "TASK:" lines.
+// stack high-water mark and size on "TASK:" lines. "pwm N" (0-100) and "disp 0|1": the
+// backlight's raw PWM duty and enable line, for measuring a board whose dimming is not
+// mapped yet (board_display_backlight_pwm/_enable); a board without them logs that.
 // scripts/esp32_serial_snapshot.py drives snap and tap and writes a PNG.
 
 #ifdef __cplusplus

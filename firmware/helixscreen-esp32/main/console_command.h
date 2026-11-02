@@ -17,6 +17,8 @@ typedef enum {
     CONSOLE_CMD_STACK,
     CONSOLE_CMD_SNAPLINE, // a = line number
     CONSOLE_CMD_TAP,      // a = x, b = y, panel coordinates
+    CONSOLE_CMD_PWM,      // a = backlight PWM duty, percent
+    CONSOLE_CMD_DISP,     // a = backlight enable line, 0 or 1
 } console_cmd_kind;
 
 typedef struct {
@@ -28,6 +30,9 @@ typedef struct {
 // Tap coordinates are carried as int16_t into the touch driver.
 #define CONSOLE_TAP_COORD_MAX 32767L
 #define CONSOLE_SNAPLINE_MAX 2147483647L
+// pwm takes a percent, disp a line level.
+#define CONSOLE_PWM_MAX 100L
+#define CONSOLE_DISP_MAX 1L
 
 // Reads one or more spaces then a non-negative decimal no larger than max from *p,
 // and advances *p past it. No sign, no other leading characters.
@@ -73,6 +78,16 @@ static inline console_cmd console_parse_line(const char* line) {
         if (console_parse_number(&p, CONSOLE_TAP_COORD_MAX, &cmd.a) &&
             console_parse_number(&p, CONSOLE_TAP_COORD_MAX, &cmd.b) && *p == '\0') {
             cmd.kind = CONSOLE_CMD_TAP;
+        }
+    } else if (strncmp(line, "pwm", 3) == 0) {
+        const char* p = line + 3;
+        if (console_parse_number(&p, CONSOLE_PWM_MAX, &cmd.a) && *p == '\0') {
+            cmd.kind = CONSOLE_CMD_PWM;
+        }
+    } else if (strncmp(line, "disp", 4) == 0) {
+        const char* p = line + 4;
+        if (console_parse_number(&p, CONSOLE_DISP_MAX, &cmd.a) && *p == '\0') {
+            cmd.kind = CONSOLE_CMD_DISP;
         }
     }
     return cmd;

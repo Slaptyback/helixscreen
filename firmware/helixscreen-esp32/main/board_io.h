@@ -30,6 +30,10 @@ esp_err_t board_io_panel_power_on(void);
 // succeeded.
 esp_err_t board_io_set(unsigned exio, bool high);
 
+// The expander's PWM output, in percent (ch32v003_set_pwm: capped at 97). Measurement
+// only: what the duty does to the backlight is not known yet.
+esp_err_t board_io_set_pwm(uint8_t percent);
+
 // The GT911's reset on the expander with its interrupt line held low through it,
 // which selects address 0x5D; the interrupt line is released to an input after.
 esp_err_t board_io_touch_reset(void);

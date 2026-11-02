@@ -96,9 +96,9 @@ it. A failed touch reset leaves the panel display-only, as a failed GT911 probe 
 K-Touch.
 
 The driver writes the whole output byte on every change, as Waveshare's `IO_EXTENSION_Output`
-does, and keeps the byte the chip last accepted. PWM (`ch32v003_set_pwm`) and the ADC are
-ported but not called: what the expander's PWM does to this board's backlight has not been
-measured, so brightness is on/off.
+does, and keeps the byte the chip last accepted. PWM (`ch32v003_set_pwm`) is called only by
+the serial console's `pwm` command and the ADC not at all: what the expander's PWM does to this
+board's backlight has not been measured, so brightness is on/off.
 
 ### Internal SRAM: the same bytes, not the same lines
 
@@ -167,14 +167,16 @@ The backlight switches on the expander's DISP line (EXIO2). The expander also ha
 (register 0x05, duty 0-255), which Waveshare's demos call the backlight's dimming and cap at
 97 percent "to prevent the screen from completely turning off". That cap suggests a high duty
 is dark, but nothing here shows it, so `board_display_backlight()` switches only, and the
-driver's `ch32v003_set_pwm()` is ported and unused.
+driver's `ch32v003_set_pwm()` is reached only from the serial console, to measure it.
 
 The measurement:
 
-1. **What the board needs:** a build of this branch with two serial-console commands added,
-   `pwm <0-100>` (calls `ch32v003_set_pwm()`) and `disp <0|1>` (the DISP line), each echoing what
-   it wrote. They are small additions to `main/console_command.h` (which has a host test) and
-   its handler; not written yet.
+1. **What the board needs:** this firmware, whose serial console takes `pwm <0-100>` (the
+   expander's PWM duty in percent, through `board_display_backlight_pwm()`; it logs `expander PWM
+   N% (duty D of 255)`) and `disp <0|1>` (the DISP line, `board_display_backlight_enable()`; it
+   logs `backlight enable line high|low`). The console task only records each request; the UI
+   thread writes it, with the panel's other I2C traffic. On a board without them both log
+   `ESP_ERR_NOT_SUPPORTED`.
 2. **On the board, about ten minutes:** the console open once; with HelixScreen on its home
    screen, `pwm 0`, then up in steps of 10 to `pwm 100` (the driver caps it at 97), about five
    seconds each, then back down; then `disp 0` and `disp 1` at a mid duty. For each step: the

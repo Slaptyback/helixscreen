@@ -2,6 +2,7 @@
 #include "serial_snapshot.h"
 
 #include "app_boot.h"
+#include "board_display.h"
 #include "console_command.h"
 #include "driver/uart.h"
 #include "esp_heap_caps.h"
@@ -25,6 +26,9 @@ static atomic_bool s_requested;
 static atomic_bool s_notes_requested;
 static atomic_bool s_stack_requested;
 static atomic_int s_resend_line = -1;
+// Backlight measurement requests, run on the UI thread with the rest of the panel's I2C.
+static atomic_int s_pwm_request = -1;
+static atomic_int s_disp_request = -1;
 
 // Reads the console UART through its driver: without one, nothing delivers
 // received bytes. Log output keeps writing the same UART as before.
@@ -56,6 +60,12 @@ static void reader_task(void* arg) {
                 break;
             case CONSOLE_CMD_TAP:
                 touch_input_inject_tap(cmd.a, cmd.b);
+                break;
+            case CONSOLE_CMD_PWM:
+                atomic_store(&s_pwm_request, cmd.a);
+                break;
+            case CONSOLE_CMD_DISP:
+                atomic_store(&s_disp_request, cmd.a);
                 break;
             case CONSOLE_CMD_NONE:
                 break;
@@ -189,6 +199,18 @@ void serial_snapshot_poll(void) {
     }
     if (atomic_exchange(&s_notes_requested, false)) {
         app_boot_print_notifications();
+    }
+    const int pwm = atomic_exchange(&s_pwm_request, -1);
+    if (pwm >= 0) {
+        esp_err_t err = board_display_backlight_pwm((uint8_t)pwm);
+        if (err != ESP_OK)
+            ESP_LOGW(TAG, "pwm %d: %s", pwm, esp_err_to_name(err));
+    }
+    const int disp = atomic_exchange(&s_disp_request, -1);
+    if (disp >= 0) {
+        esp_err_t err = board_display_backlight_enable(disp != 0);
+        if (err != ESP_OK)
+            ESP_LOGW(TAG, "disp %d: %s", disp, esp_err_to_name(err));
     }
     const int resend = atomic_exchange(&s_resend_line, -1);
     if (resend >= 0 && (size_t)resend < line_count()) {

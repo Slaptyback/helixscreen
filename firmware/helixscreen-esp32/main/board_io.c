@@ -86,6 +86,16 @@ esp_err_t board_io_set(unsigned exio, bool high) {
     return ch32v003_set_level(&s_expander, exio, high) == 0 ? ESP_OK : ESP_FAIL;
 }
 
+esp_err_t board_io_set_pwm(uint8_t percent) {
+    if (!s_expander.ready)
+        return ESP_ERR_INVALID_STATE;
+    if (ch32v003_set_pwm(&s_expander, percent) != 0)
+        return ESP_FAIL;
+    const unsigned capped = percent > CH32V003_PWM_MAX_PERCENT ? CH32V003_PWM_MAX_PERCENT : percent;
+    ESP_LOGI(TAG, "expander PWM %u%% (duty %u of 255)", capped, capped * 255u / 100u);
+    return ESP_OK;
+}
+
 esp_err_t board_io_touch_reset(void) {
     if (!s_expander.ready)
         return ESP_ERR_INVALID_STATE;

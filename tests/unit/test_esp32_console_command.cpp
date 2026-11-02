@@ -8,7 +8,8 @@
 
 /**
  * @file test_esp32_console_command.cpp
- * @brief The K-Touch serial console's command grammar (snap, notes, stack, snapline, tap).
+ * @brief The ESP32 serial console's command grammar (snap, notes, stack, snapline, tap, pwm,
+ *        disp).
  */
 
 #include "firmware/helixscreen-esp32/main/console_command.h"
@@ -59,4 +60,29 @@ TEST_CASE("Console command: out-of-range numbers are no command", "[esp32][conso
     CHECK(console_parse_line("tap 1 32768").kind == CONSOLE_CMD_NONE);
     CHECK(console_parse_line("snapline 2147483648").kind == CONSOLE_CMD_NONE);
     CHECK(console_parse_line("snapline 99999999999999999999").kind == CONSOLE_CMD_NONE);
+}
+
+TEST_CASE("Console command: pwm N, a duty in percent", "[esp32][console]") {
+    const console_cmd cmd = console_parse_line("pwm 50");
+    CHECK(cmd.kind == CONSOLE_CMD_PWM);
+    CHECK(cmd.a == 50);
+    CHECK(console_parse_line("pwm 0").kind == CONSOLE_CMD_PWM);
+    CHECK(console_parse_line("pwm 0").a == 0);
+    CHECK(console_parse_line("pwm 100").a == 100);
+    CHECK(console_parse_line("pwm  7").a == 7);
+}
+
+TEST_CASE("Console command: disp 0 or 1", "[esp32][console]") {
+    CHECK(console_parse_line("disp 0").kind == CONSOLE_CMD_DISP);
+    CHECK(console_parse_line("disp 0").a == 0);
+    CHECK(console_parse_line("disp 1").kind == CONSOLE_CMD_DISP);
+    CHECK(console_parse_line("disp 1").a == 1);
+}
+
+TEST_CASE("Console command: pwm and disp refuse what they cannot write", "[esp32][console]") {
+    for (const char* line : {"pwm", "pwm ", "pwm 101", "pwm -1", "pwm 5 ", "pwm50", "pwm x", "disp",
+                             "disp 2", "disp -1", "disp 1 ", "disp1", "displ 1"}) {
+        INFO(line);
+        CHECK(console_parse_line(line).kind == CONSOLE_CMD_NONE);
+    }
 }

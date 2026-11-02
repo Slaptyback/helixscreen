@@ -157,3 +157,24 @@ void board_display_backlight(uint8_t percent) {
     ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0);
 #endif
 }
+
+esp_err_t board_display_backlight_pwm(uint8_t percent) {
+#if BOARD_IO_EXPANDER
+    return board_io_set_pwm(percent);
+#else
+    (void)percent;
+    return ESP_ERR_NOT_SUPPORTED;
+#endif
+}
+
+esp_err_t board_display_backlight_enable(bool on) {
+#if BOARD_IO_EXPANDER
+    esp_err_t err = board_io_set(BOARD_EXIO_LCD_DISP, on);
+    if (err == ESP_OK)
+        ESP_LOGI(TAG, "backlight enable line %s", on ? "high" : "low");
+    return err;
+#else
+    (void)on;
+    return ESP_ERR_NOT_SUPPORTED;
+#endif
+}

@@ -1038,6 +1038,7 @@
   <translation tag="ETA {}" en="ETA {}"/>
   <translation tag="EXTRAS" en="EXTRAS"/>
   <translation tag="Each fan can only be selected once" en="Each fan can only be selected once"/>
+  <translation tag="Each nozzle, the active one, and the lane loaded in it" en="Each nozzle, the active one, and the lane loaded in it"/>
   <translation tag="Edit" en="Edit"/>
   <translation tag="Edit Filament" en="Edit Filament"/>
   <translation tag="Edit Slot" en="Edit Slot"/>
@@ -2309,6 +2310,7 @@
   <translation tag="Nozzle Min (°C)" en="Nozzle Min (°C)"/>
   <translation tag="Nozzle Moves" en="Nozzle Moves"/>
   <translation tag="Nozzle Priming" en="Nozzle Priming"/>
+  <translation tag="Nozzle Status" en="Nozzle Status"/>
   <translation tag="Nozzle Temp" en="Nozzle Temp"/>
   <translation tag="Nozzle Temperature" en="Nozzle Temperature"/>
   <translation tag="Nozzle Temperatures" en="Nozzle Temperatures"/>

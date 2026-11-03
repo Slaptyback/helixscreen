@@ -1038,6 +1038,7 @@
   <translation tag="ETA {}" es="Fin {}"/>
   <translation tag="EXTRAS" es="EXTRAS"/>
   <translation tag="Each fan can only be selected once" es="Cada ventilador solo se puede seleccionar una vez"/>
+  <translation tag="Each nozzle, the active one, and the lane loaded in it" es="Cada boquilla, la activa y el carril cargado en ella"/>
   <translation tag="Edit" es="Editar"/>
   <translation tag="Edit Filament" es="Editar filamento"/>
   <translation tag="Edit Slot" es="Editar Ranura"/>
@@ -2309,6 +2310,7 @@
   <translation tag="Nozzle Min (°C)" es="Boquilla mín. (°C)"/>
   <translation tag="Nozzle Moves" es="Boquilla se mueve"/>
   <translation tag="Nozzle Priming" es="Cebado de Boquilla"/>
+  <translation tag="Nozzle Status" es="Estado de las boquillas"/>
   <translation tag="Nozzle Temp" es="Temp. Boquilla"/>
   <translation tag="Nozzle Temperature" es="Temperatura de Boquilla"/>
   <translation tag="Nozzle Temperatures" es="Temperaturas de boquilla"/>

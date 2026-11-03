@@ -14,7 +14,14 @@
          own picked-tool subject so the digit names what the card displays. -->
     <prop name="badge_text_subject" type="string" default="tool_badge_text"/>
     <prop name="badge_font" type="string" default="#font_body_bold"/>
+    <!-- Subject that is 1 while this nozzle is the active head: the glyph
+         turns the success colour. Empty by default, so a call site that does
+         not mark a head installs no binding. -->
+    <prop name="active_subject" type="string" default=""/>
   </api>
+  <styles>
+    <style name="nozzle_icon_active" text_color="#success"/>
+  </styles>
   <!--
     Nozzle Icon with Tool Subscript
 
@@ -53,6 +60,7 @@
     <icon name="nozzle_icon_glyph" src="heater" size="$size" variant="secondary" clickable="false" event_bubble="true">
       <!-- The heating pulse animates this glyph, so it never takes the scaled path -->
       <bind_tile_rung ladder="icon" subject="$rung_subject" animated="true"/>
+      <bind_style_if_eq name="nozzle_icon_active" subject="$active_subject" ref_value="1"/>
     </icon>
     <!-- The digit carries hidden="true" as the static default the
          empty-subject contract requires: a call site passing badge_subject=""

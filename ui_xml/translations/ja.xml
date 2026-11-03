@@ -1038,6 +1038,7 @@
   <translation tag="ETA {}" ja="終了予定 {}"/>
   <translation tag="EXTRAS" ja="その他"/>
   <translation tag="Each fan can only be selected once" ja="各ファンは一度のみ選択できます"/>
+  <translation tag="Each nozzle, the active one, and the lane loaded in it" ja="各ノズル、使用中のノズル、各ノズルに装填されたレーン"/>
   <translation tag="Edit" ja="編集"/>
   <translation tag="Edit Filament" ja="フィラメントを編集"/>
   <translation tag="Edit Slot" ja="スロットを編集"/>
@@ -2309,6 +2310,7 @@
   <translation tag="Nozzle Min (°C)" ja="ノズル最低温度 (°C)"/>
   <translation tag="Nozzle Moves" ja="ノズル移動"/>
   <translation tag="Nozzle Priming" ja="ノズルプライミング"/>
+  <translation tag="Nozzle Status" ja="ノズルの状態"/>
   <translation tag="Nozzle Temp" ja="ノズル温度"/>
   <translation tag="Nozzle Temperature" ja="ノズル温度"/>
   <translation tag="Nozzle Temperatures" ja="ノズル温度"/>

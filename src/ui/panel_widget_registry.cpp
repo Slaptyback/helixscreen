@@ -53,6 +53,7 @@ void register_fan_widget();
 void register_temp_graph_widget();
 void register_tool_switcher_widget();
 void register_nozzle_temps_widget();
+void register_nozzle_status_widget();
 void register_speed_flow_widget();
 void register_dryer_widget();
 void register_z_offset_widget();
@@ -115,7 +116,8 @@ static std::vector<PanelWidgetDef> s_widget_defs = {
     {"fan_stack",        TR_NOOP("Fan Speeds"),        "fan",              TR_NOOP("Part, hotend, and auxiliary fan speeds"),       nullptr,              nullptr,                               kCatTemp,     true,  2, 2, 2, 2, 6, 4, true, true, true},
     {"fan",              TR_NOOP("Fan"),               "fan",              TR_NOOP("The speed of one fan you choose"),              nullptr,              nullptr,                               kCatTemp,     false, 2, 2, 1, 1, kBandColspan, kBandColspan, true, true, true},
     {"temperature",      TR_NOOP("Nozzle Temperature"),"thermometer",      TR_NOOP("Set and watch the nozzle temperature"), nullptr,            nullptr,                               kCatTemp,     true,  2, 2, 1, 1, kBandColspan, kBandColspan, false, true, true},
-    {"nozzle_temps",     TR_NOOP("Nozzle Temperatures"),"thermometer",      TR_NOOP("Every extruder's temperature at once"), nullptr,           nullptr,                               kCatTemp,     false, 2, 4, 2, 2, 8, 6, false, true, true, false},
+    {"nozzle_temps",     TR_NOOP("Nozzle Temperatures"),"thermometer",      TR_NOOP("Every extruder's temperature at once"), nullptr,           nullptr,                               kCatTemp,     false, 2, 4, 2, 2, 4, 6, false, true, true, false},
+    {"nozzle_status",    TR_NOOP("Nozzle Status"),     "heater",           TR_NOOP("Each nozzle, the active one, and the lane loaded in it"), nullptr, nullptr,                       kCatTemp,     false, 4, 2, 2, 2, 8, 4, false, true, false},
     {"bed_temperature",  TR_NOOP("Bed Temperature"),   "radiator",         TR_NOOP("Set and watch the bed temperature"),    nullptr,            nullptr,                               kCatTemp,     true, 2, 2, 1, 1, kBandColspan, kBandColspan, false, true, true},
     {"chamber_temperature", TR_NOOP("Chamber Temperature"), "fridge_industrial", TR_NOOP("Set and watch the chamber temperature"), "printer_has_chamber", "No chamber temperature sensor detected", kCatTemp,     false, 2, 2, 1, 1, kBandColspan, kBandColspan, false, true, true},
     {"temp_stack",       TR_NOOP("Temperatures"),      "thermometer",      TR_NOOP("Nozzle, bed, and chamber in one widget"),     nullptr,              nullptr,                               kCatTemp,     false, 2, 2, 2, 2, 6, 4, false, true, true},
@@ -404,6 +406,7 @@ void init_widget_registrations() {
     register_display_message_widget();
     register_tool_switcher_widget();
     register_nozzle_temps_widget();
+    register_nozzle_status_widget();
     register_speed_flow_widget();
     register_dryer_widget();
     register_z_offset_widget();

@@ -598,7 +598,8 @@ the 320x240 micro panel (`micro@8x6`), the two ultratall portrait strips, 320x14
 (`xxlarge@14x32`), whose eight rows past the 14x24 table hold a taller temperature graph and
 a declared empty block. The 1024x600 large panel measures 14x10 when its content box falls
 short of eight cells (the Waveshare 7B), and `large@14x10` lays it out in three bands: every
-nozzle and the bed in one `nozzle_temps` band beside the fans; the AMS tile (the
+head's status in one `nozzle_status` band (its nozzle icon, green while active, over the
+lane seated in it) beside the fans; the AMS tile (the
 `multi_material` slot) beside the temperature graph; print status, the bed mesh, one
 `ENV_FIL` readout and notifications along the bottom.
 

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- Copyright (C) 2026 Slaptyback -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<component>
+  <!-- Every head side by side: its nozzle icon and number, green while it is
+       the active head, over the lane seated in it. NozzleStatusWidget publishes
+       nozzle_status_heads and one cell's subjects per head. Status only: a tap
+       does nothing here. -->
+  <view name="nozzle_status_root"
+        extends="lv_obj" width="100%" height="100%" flex_flow="row" style_flex_main_place="space_evenly"
+        style_flex_cross_place="center" style_flex_track_place="center" style_pad_all="#space_xs" style_pad_gap="0"
+        scrollable="false" style_bg_opa="0" style_border_width="0">
+    <repeat count="nozzle_status_heads">
+      <lv_obj name="nozzle_status_cell_${i}"
+              width="content" height="content" flex_flow="column" style_flex_cross_place="center" style_pad_all="0"
+              style_pad_row="#space_xxs" style_bg_opa="0" style_border_width="0" scrollable="false" clickable="false"
+              event_bubble="true">
+        <nozzle_icon name="nozzle_status_icon_${i}"
+                     badge_subject="nozzle_status_badge" badge_text_subject="nozzle_status_${i}_number"
+                     active_subject="nozzle_status_${i}_active"/>
+        <lv_obj name="nozzle_status_lane_${i}"
+                width="content" height="content" flex_flow="row" style_flex_cross_place="center" style_pad_all="0"
+                style_pad_column="#space_xxs" style_bg_opa="0" style_border_width="0" scrollable="false"
+                clickable="false" event_bubble="true">
+          <color_dot name="nozzle_status_dot_${i}" color_subject="nozzle_status_${i}_color" size="#space_sm">
+            <bind_flag_if_eq subject="nozzle_status_${i}_has_color" flag="hidden" ref_value="0"/>
+          </color_dot>
+          <text_small name="nozzle_status_lane_text_${i}"
+                      width="content" long_mode="dots" bind_text="nozzle_status_${i}_lane"
+                      style_text_color="#text_muted"/>
+        </lv_obj>
+      </lv_obj>
+    </repeat>
+  </view>
+</component>

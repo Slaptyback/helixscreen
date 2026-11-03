@@ -1038,6 +1038,7 @@
   <translation tag="ETA {}" it="Fine {}"/>
   <translation tag="EXTRAS" it="EXTRA"/>
   <translation tag="Each fan can only be selected once" it="Ogni ventola può essere selezionata solo una volta"/>
+  <translation tag="Each nozzle, the active one, and the lane loaded in it" it="Ogni ugello, quello attivo e la corsia caricata in ciascuno"/>
   <translation tag="Edit" it="Modifica"/>
   <translation tag="Edit Filament" it="Modifica filamento"/>
   <translation tag="Edit Slot" it="Modifica Slot"/>
@@ -2309,6 +2310,7 @@
   <translation tag="Nozzle Min (°C)" it="Ugello min (°C)"/>
   <translation tag="Nozzle Moves" it="Ugello si muove"/>
   <translation tag="Nozzle Priming" it="Preparazione ugello"/>
+  <translation tag="Nozzle Status" it="Stato degli ugelli"/>
   <translation tag="Nozzle Temp" it="Temp. ugello"/>
   <translation tag="Nozzle Temperature" it="Temperatura ugello"/>
   <translation tag="Nozzle Temperatures" it="Temperature degli ugelli"/>

@@ -395,7 +395,7 @@
       }
     },
     {
-      "id": "nozzle_temps",
+      "id": "nozzle_status",
       "placements": {
         "large@14x10": {
           "col": 4,

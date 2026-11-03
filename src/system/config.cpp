@@ -1882,6 +1882,10 @@ bool Config::apply_preset_file(const std::string& preset_name) {
         return false;
     }
 
+    // A board that never runs the wizard comes back here on every connect; a save with
+    // nothing to save would cost it a flash write per boot.
+    const json before_apply = data;
+
     // Resolve via find_readable so the writable user dir wins, then fall back
     // to the shipped read-only seed bundle at $HELIX_DATA_DIR/assets/config/presets/.
     // The seed location is where install tarballs land presets — looking only in
@@ -1992,6 +1996,10 @@ bool Config::apply_preset_file(const std::string& preset_name) {
     }
 #endif
 
+    if (data == before_apply) {
+        spdlog::debug("[Config] Preset '{}' already applied: nothing to save", preset_name);
+        return true;
+    }
     spdlog::info("[Config] Applied preset '{}' to active printer", preset_name);
     save();
     return true;

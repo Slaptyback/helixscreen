@@ -985,3 +985,26 @@ TEST_CASE_METHOD(PresetConfigFixture, "snapmaker_u1 preset carries no home panel
 
     TearDown();
 }
+
+TEST_CASE_METHOD(PresetConfigFixture,
+                 "Config::apply_preset_file writes nothing when the preset changes nothing",
+                 "[config][preset]") {
+    SetUp();
+    const json preset = {
+        {"printer",
+         {{"fans", {{"chamber", "fan_generic chamber_fan"}}},
+          {"hardware", {{"expected", {"heater_bed", "extruder", "fan_generic chamber_fan"}}}}}}};
+    write_preset("ad5m_pro", preset);
+    const fs::path settings = fs::path(temp_dir) / "settings.json";
+
+    REQUIRE(config.apply_preset_file("ad5m_pro"));
+    REQUIRE(fs::exists(settings)); // the first apply merged something, so it saved
+
+    // A board that never runs the wizard re-applies its preset on every connect; a
+    // write there with nothing to write costs a flash write per boot.
+    fs::remove(settings);
+    CHECK(config.apply_preset_file("ad5m_pro"));
+    CHECK_FALSE(fs::exists(settings));
+
+    TearDown();
+}

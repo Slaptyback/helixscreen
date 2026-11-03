@@ -103,6 +103,9 @@ static volatile uint32_t s_writer_waits;
 static volatile uint32_t s_writer_wait_ms;
 static volatile uint32_t s_tears;
 static volatile uint32_t s_presents;
+// Running totals for the perf window; wrap freely, read as differences.
+static volatile uint32_t s_presents_total;
+static volatile uint32_t s_present_blit_us_total;
 
 // vsync semaphore: given by the on_vsync ISR every frame, taken by the presenter
 // to align each blit to a fresh frame top.
@@ -204,6 +207,24 @@ static uint64_t s_cyc_px;
 static int64_t s_cyc_t0_us;
 #define CYCLE_LOG_MS 100
 
+// The open perf window (lvgl_glue_perf_begin). UI thread only, except the
+// presenter totals it snapshots.
+static struct {
+    bool open;
+    int64_t t0_us;
+    int64_t report_at_us; // 0 until the drag ends
+    uint32_t cycles;
+    uint32_t cycle_ms_sum;
+    uint32_t cycle_ms_max;
+    uint64_t px;
+    uint32_t handler_ms_max;
+    uint32_t scroll_blits;
+    uint32_t scroll_rows;
+    uint32_t presents0;
+    uint32_t blit_us0;
+    uint32_t late0;
+} s_win;
+
 // Adds shadow rows [y1, y2] to the refresh cycle in progress, which is
 // presented as one band once its last chunk lands. The cycle's first rows take
 // the shadow from the presenter until then.
@@ -234,6 +255,10 @@ static void cycle_add_rows(int32_t y1, int32_t y2) {
 // A scroll blit moves pixels inside the shadow as LVGL starts drawing the
 // strip it exposed, so the move joins that cycle and is presented with it.
 static bool scroll_claim_rows(int32_t y1, int32_t y2) {
+    if (s_win.open) {
+        s_win.scroll_blits++;
+        s_win.scroll_rows += (uint32_t)(y2 - y1 + 1);
+    }
     cycle_add_rows(y1, y2);
     return s_writer_holds;
 }
@@ -282,6 +307,13 @@ static void flush_cb(lv_display_t* disp, const lv_area_t* area, uint8_t* px_map)
         }
 
         int64_t cyc_ms = (esp_timer_get_time() - s_cyc_t0_us) / 1000;
+        if (s_win.open) {
+            s_win.cycles++;
+            s_win.cycle_ms_sum += (uint32_t)cyc_ms;
+            if ((uint32_t)cyc_ms > s_win.cycle_ms_max)
+                s_win.cycle_ms_max = (uint32_t)cyc_ms;
+            s_win.px += s_cyc_px;
+        }
         if (cyc_ms >= CYCLE_LOG_MS) {
             ESP_LOGW(TAG, "slow refresh cycle: %ldms, %lu chunks, %llu px, band y[%ld..%ld]",
                      (long)cyc_ms, (unsigned long)s_cyc_chunks, (unsigned long long)s_cyc_px,
@@ -447,12 +479,49 @@ static void present_task(void* arg) {
         if (y2 > BOARD_LCD_V_RES - 1)
             y2 = BOARD_LCD_V_RES - 1;
         if (y2 >= y1) {
+            const int64_t b0 = esp_timer_get_time();
             present_blit(y1, y2);
+            s_present_blit_us_total += (uint32_t)(esp_timer_get_time() - b0);
             s_presents++;
+            s_presents_total++;
         }
         if (locked)
             xSemaphoreGive(s_shadow_lock);
     }
+}
+
+void lvgl_glue_perf_begin(void) {
+    memset(&s_win, 0, sizeof(s_win));
+    s_win.open = true;
+    s_win.t0_us = esp_timer_get_time();
+    s_win.presents0 = s_presents_total;
+    s_win.blit_us0 = s_present_blit_us_total;
+    s_win.late0 = s_late_presents;
+}
+
+void lvgl_glue_perf_end(uint32_t settle_ms) {
+    if (s_win.open) {
+        s_win.report_at_us = esp_timer_get_time() + (int64_t)settle_ms * 1000;
+    }
+}
+
+// Logs and closes the perf window once its report is due.
+static void perf_report_if_due(int64_t now_us) {
+    if (!s_win.open || s_win.report_at_us == 0 || now_us < s_win.report_at_us) {
+        return;
+    }
+    s_win.open = false;
+    const uint32_t presents = s_presents_total - s_win.presents0;
+    const uint32_t blit_ms = (s_present_blit_us_total - s_win.blit_us0) / 1000;
+    ESP_LOGI(TAG,
+             "[perf] %lldms: %lu refresh cycles (avg %lums, max %lums, %llu px), %lu presents "
+             "(blit %lums, %lu late), longest ui cycle %lums, %lu scroll blits (%lu rows)",
+             (long long)((now_us - s_win.t0_us) / 1000), (unsigned long)s_win.cycles,
+             (unsigned long)(s_win.cycles ? s_win.cycle_ms_sum / s_win.cycles : 0),
+             (unsigned long)s_win.cycle_ms_max, (unsigned long long)s_win.px,
+             (unsigned long)presents, (unsigned long)blit_ms,
+             (unsigned long)(s_late_presents - s_win.late0), (unsigned long)s_win.handler_ms_max,
+             (unsigned long)s_win.scroll_blits, (unsigned long)s_win.scroll_rows);
 }
 
 static uint32_t tick_cb(void) {
@@ -592,6 +661,10 @@ static void* ui_thread_main(void* arg) {
         if (handler_ms >= CYCLE_LOG_MS) {
             ESP_LOGW(TAG, "slow ui cycle: lv_timer_handler %ldms", (long)handler_ms);
         }
+        if (s_win.open && (uint32_t)handler_ms > s_win.handler_ms_max) {
+            s_win.handler_ms_max = (uint32_t)handler_ms;
+        }
+        perf_report_if_due(esp_timer_get_time());
         if (s_ui_tick) {
             s_ui_tick();
         }

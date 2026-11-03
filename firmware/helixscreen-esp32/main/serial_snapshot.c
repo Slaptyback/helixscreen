@@ -67,6 +67,9 @@ static void reader_task(void* arg) {
             case CONSOLE_CMD_DISP:
                 atomic_store(&s_disp_request, cmd.a);
                 break;
+            case CONSOLE_CMD_DRAG:
+                touch_input_inject_drag(cmd.a, cmd.b, cmd.c, cmd.d, cmd.e);
+                break;
             case CONSOLE_CMD_NONE:
                 break;
             }

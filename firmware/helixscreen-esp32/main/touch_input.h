@@ -19,3 +19,9 @@ bool touch_input_available(void);
 /// Press at (x, y) for a few indev reads, then release: a tap as LVGL sees it.
 /// Safe from any task.
 void touch_input_inject_tap(int x, int y);
+
+/// Press at (x1, y1), move in a straight line to (x2, y2) over ms milliseconds,
+/// then release: a drag as LVGL sees it. The touch reads it takes and the longest
+/// gap between them are logged as "[drag]", and lvgl_glue's perf window covers it
+/// and the 1.5s after. Safe from any task.
+void touch_input_inject_drag(int x1, int y1, int x2, int y2, int ms);

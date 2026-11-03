@@ -36,3 +36,11 @@ bool helix_on_ui_task(void);
 
 /// The UI pthread's configured stack size in bytes.
 size_t lvgl_glue_ui_stack_bytes(void);
+
+/// A measurement window for a serial-console drag. begin() opens it on the drag's
+/// first touch read; end(settle_ms) closes it settle_ms after the release, so a
+/// fling's coast is inside it, and the UI loop then logs one "[perf]" line: refresh
+/// cycles and their cost, presents and the time the presenter held the UI thread,
+/// and the scroll blits that moved pixels instead of rendering them. UI thread only.
+void lvgl_glue_perf_begin(void);
+void lvgl_glue_perf_end(uint32_t settle_ms);

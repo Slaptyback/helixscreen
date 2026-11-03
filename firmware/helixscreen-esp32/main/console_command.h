@@ -19,12 +19,16 @@ typedef enum {
     CONSOLE_CMD_TAP,      // a = x, b = y, panel coordinates
     CONSOLE_CMD_PWM,      // a = backlight PWM duty, percent
     CONSOLE_CMD_DISP,     // a = backlight enable line, 0 or 1
+    CONSOLE_CMD_DRAG,     // (a, b) to (c, d), panel coordinates, over e milliseconds
 } console_cmd_kind;
 
 typedef struct {
     console_cmd_kind kind;
     int a;
     int b;
+    int c;
+    int d;
+    int e;
 } console_cmd;
 
 // Tap coordinates are carried as int16_t into the touch driver.
@@ -33,6 +37,8 @@ typedef struct {
 // pwm takes a percent, disp a line level.
 #define CONSOLE_PWM_MAX 100L
 #define CONSOLE_DISP_MAX 1L
+// A drag's duration, in milliseconds.
+#define CONSOLE_DRAG_MS_MAX 10000L
 
 // Reads one or more spaces then a non-negative decimal no larger than max from *p,
 // and advances *p past it. No sign, no other leading characters.
@@ -61,7 +67,7 @@ static inline bool console_parse_number(const char** p, long max, int* out) {
 // A command with trailing characters, a missing or out-of-range number, or an
 // unknown word is CONSOLE_CMD_NONE.
 static inline console_cmd console_parse_line(const char* line) {
-    console_cmd cmd = {CONSOLE_CMD_NONE, 0, 0};
+    console_cmd cmd = {CONSOLE_CMD_NONE, 0, 0, 0, 0, 0};
     if (strcmp(line, "snap") == 0) {
         cmd.kind = CONSOLE_CMD_SNAP;
     } else if (strcmp(line, "notes") == 0) {
@@ -83,6 +89,15 @@ static inline console_cmd console_parse_line(const char* line) {
         const char* p = line + 3;
         if (console_parse_number(&p, CONSOLE_PWM_MAX, &cmd.a) && *p == '\0') {
             cmd.kind = CONSOLE_CMD_PWM;
+        }
+    } else if (strncmp(line, "drag", 4) == 0) {
+        const char* p = line + 4;
+        if (console_parse_number(&p, CONSOLE_TAP_COORD_MAX, &cmd.a) &&
+            console_parse_number(&p, CONSOLE_TAP_COORD_MAX, &cmd.b) &&
+            console_parse_number(&p, CONSOLE_TAP_COORD_MAX, &cmd.c) &&
+            console_parse_number(&p, CONSOLE_TAP_COORD_MAX, &cmd.d) &&
+            console_parse_number(&p, CONSOLE_DRAG_MS_MAX, &cmd.e) && *p == '\0') {
+            cmd.kind = CONSOLE_CMD_DRAG;
         }
     } else if (strncmp(line, "disp", 4) == 0) {
         const char* p = line + 4;

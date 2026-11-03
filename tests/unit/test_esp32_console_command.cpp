@@ -9,7 +9,7 @@
 /**
  * @file test_esp32_console_command.cpp
  * @brief The ESP32 serial console's command grammar (snap, notes, stack, snapline, tap, pwm,
- *        disp).
+ *        disp, drag).
  */
 
 #include "firmware/helixscreen-esp32/main/console_command.h"
@@ -82,6 +82,32 @@ TEST_CASE("Console command: disp 0 or 1", "[esp32][console]") {
 TEST_CASE("Console command: pwm and disp refuse what they cannot write", "[esp32][console]") {
     for (const char* line : {"pwm", "pwm ", "pwm 101", "pwm -1", "pwm 5 ", "pwm50", "pwm x", "disp",
                              "disp 2", "disp -1", "disp 1 ", "disp1", "displ 1"}) {
+        INFO(line);
+        CHECK(console_parse_line(line).kind == CONSOLE_CMD_NONE);
+    }
+}
+
+TEST_CASE("Console command: drag X1 Y1 X2 Y2 MS", "[esp32][console]") {
+    const console_cmd cmd = console_parse_line("drag 500 450 500 150 800");
+    CHECK(cmd.kind == CONSOLE_CMD_DRAG);
+    CHECK(cmd.a == 500);
+    CHECK(cmd.b == 450);
+    CHECK(cmd.c == 500);
+    CHECK(cmd.d == 150);
+    CHECK(cmd.e == 800);
+
+    const console_cmd spaced = console_parse_line("drag  0 32767  1   2 10000");
+    CHECK(spaced.kind == CONSOLE_CMD_DRAG);
+    CHECK(spaced.b == 32767);
+    CHECK(spaced.e == 10000);
+    CHECK(console_parse_line("drag 1 2 3 4 0").kind == CONSOLE_CMD_DRAG);
+}
+
+TEST_CASE("Console command: drag refuses a short, long or out-of-range line", "[esp32][console]") {
+    for (const char* line :
+         {"drag", "drag 1 2 3 4", "drag 1 2 3 4 5 6", "drag 1 2 3 4 5 ", "drag 1 2 3 4 10001",
+          "drag 32768 1 1 1 1", "drag 1 1 1 32768 1", "drag -1 2 3 4 5", "drag1 2 3 4 5",
+          "drags 1 2 3 4 5", "drag 1 2 3 4 x"}) {
         INFO(line);
         CHECK(console_parse_line(line).kind == CONSOLE_CMD_NONE);
     }

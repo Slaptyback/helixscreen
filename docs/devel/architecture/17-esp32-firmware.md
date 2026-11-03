@@ -245,10 +245,12 @@ bandwidth. So tearing is solved in software (`main/lvgl_glue.c`, its header comm
   of one cycle and half of the next.
 
 Scrolling uses the retained shadow: `include/scroll_blit.h` moves pixels already in the shadow and renders only the
-strip that scrolled in. Touch is the GT911 through `esp_lcd_touch`, polled by LVGL; a failed probe leaves the panel
-display-only with a startup toast instead of aborting. The render loop sleeps 5-50ms between `lv_timer_handler()`
-calls and logs `slow ui cycle` and `slow refresh cycle` above 100ms, because a long cycle starves the polled touch
-indev and drops taps.
+strip that scrolled in. Touch is the GT911 through `esp_lcd_touch`, read every 10ms by its own task above the UI
+thread's priority (`main/touch_input.c`). Each press, move and release goes into a lock-free queue
+(`main/touch_ring.h`) that LVGL's read callback drains with `continue_reading`, so a tap made during a long UI cycle
+arrives late but whole instead of being dropped. A failed probe leaves the panel display-only with a startup toast
+instead of aborting. The render loop sleeps 5-50ms between `lv_timer_handler()` calls and logs `slow ui cycle` and
+`slow refresh cycle` above 100ms: a long cycle delays every touch by its length.
 
 The sdkconfig choices that keep rendering alive are measured and commented in place: 80MHz octal PSRAM (at 40MHz
 the bounce refill misses continuously), 64-byte data cache lines, a 32KB instruction cache, QIO flash, and
@@ -348,7 +350,8 @@ connected clears the streak
 
 The serial console is the diagnostic surface (`main/serial_snapshot.h`): `snap` streams the shadow framebuffer as
 deflated, CRC-checked lines that `scripts/esp32_serial_snapshot.py` turns into a PNG, `tap X Y` injects a touch,
-and `notes` prints the notification history. Logs carry the tripwires: `[scanout] underruns` (bounce refills that
+`drag X1 Y1 X2 Y2 MS` injects a straight drag and logs its touch reads (`[drag]`) and what rendering cost over it
+and the 1.5s after (`[perf]`), and `notes` prints the notification history. Logs carry the tripwires: `[scanout] underruns` (bounce refills that
 missed), `[present] late blit` (a frame shown torn), `slow ui cycle`, `rx stall`, the `[heap:*]` milestones and the
 `[stack:steady-60s]` watermarks for the two IDF tasks that run app code. `CONFIG_HELIX_LOG_STRIP_DEBUG` compiles
 `spdlog::debug`/`trace` away by default, so a debug line you add will not print unless you turn it off.

@@ -4,7 +4,9 @@
 // Serial console commands. "snap": the frame the panel shows comes back as raw-deflated
 // RGB565, base64 on numbered, crc32-checked "SNAP:" lines between HELIX-SNAP
 // markers. "snapline N": line N of the last snap again. "tap X Y": a touch
-// at panel coordinates. "notes": every notification since boot as "NOTE:" lines.
+// at panel coordinates. "drag X1 Y1 X2 Y2 MS": a finger moved from one point to the
+// other over MS milliseconds, logged as "[drag]" and "[perf]" lines (touch_input.h,
+// lvgl_glue.h). "notes": every notification since boot as "NOTE:" lines.
 // "stack": the UI thread's stack high-water mark, internal/PSRAM heap and the
 // LVGL image cache's fill as one "STACK:" line, then each FreeRTOS task's
 // stack high-water mark and size on "TASK:" lines. "pwm N" (0-100) and "disp 0|1": the

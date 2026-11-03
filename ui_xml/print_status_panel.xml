@@ -149,9 +149,10 @@
         <lv_obj name="print_status_lanes_row"
                 width="100%" height="content" style_min_height="#button_height_sm" style_pad_left="#space_md"
                 style_pad_right="#space_md" style_pad_top="#space_xs" style_pad_gap="#space_sm" flex_flow="row"
-                style_flex_cross_place="center" scrollable="false">
+                style_flex_cross_place="center" scrollable="false" clickable="true">
+          <event_cb trigger="clicked" callback="on_print_status_lanes"/>
           <bind_flag_if cond="ams_slot_count eq 0 and rosetta_stop_absent eq 1" flag="hidden"/>
-          <ams_mini_status name="print_status_lanes" height="100%" flex_grow="1" card="false"/>
+          <ams_mini_status name="print_status_lanes" height="100%" flex_grow="1" card="false" clickable="false"/>
           <!-- What came of Rosetta's STOP (the header's STOP button sends it). -->
           <text_tiny name="rosetta_stop_line"
                      height="content" flex_grow="2" bind_text="rosetta_stop_line" long_mode="dots" max_lines="2">

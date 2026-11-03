@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!-- Copyright (C) 2026 Slaptyback -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<component>
+  <!-- Every lane while printing: the print status page's tap on its lanes. One row per lane,
+       bound to AmsState's per-slot subjects, so it is built in one pass and opens no panel
+       (the AMS panel's build stalls a slow board's UI for seconds). -->
+  <view name="print_lanes_modal"
+        extends="ui_dialog" width="75%" height="content" align="center" flex_flow="column" style_flex_main_place="start"
+        style_pad_gap="0">
+    <lv_obj width="100%"
+            height="content" style_max_height="#dialog_content_max" style_pad_left="#space_lg"
+            style_pad_right="#space_lg" style_pad_top="#space_lg" style_pad_bottom="#space_md" flex_flow="column"
+            style_pad_gap="#space_sm">
+      <text_heading text="Lanes"/>
+      <lv_obj name="print_lanes_list"
+              width="100%" height="content" style_pad_all="0" style_pad_gap="#space_xs" flex_flow="column"
+              scrollable="false">
+        <repeat count="ams_slot_count">
+          <lv_obj width="100%"
+                  height="#button_height_sm" style_pad_all="0" style_pad_gap="#space_md" flex_flow="row"
+                  style_flex_cross_place="center" scrollable="false">
+            <ams_lane_bar width="#space_lg" height="100%" slot_index="${i}"/>
+            <text_body width="30%" bind_text="ams_slot_${i}_name" long_mode="dots"/>
+            <text_body flex_grow="1" bind_text="ams_slot_${i}_material" long_mode="dots"/>
+            <text_small bind_text="ams_slot_${i}_remaining" style_text_color="#text_muted"/>
+            <icon src="nozzle" size="sm" variant="primary">
+              <bind_flag_if_eq subject="ams_slot_${i}_active_loaded" flag="hidden" ref_value="0"/>
+            </icon>
+          </lv_obj>
+        </repeat>
+      </lv_obj>
+    </lv_obj>
+    <modal_button_row hide_secondary="true"
+                      primary_name="btn_ok" primary_text="Close" primary_callback="on_modal_ok_clicked"/>
+  </view>
+</component>

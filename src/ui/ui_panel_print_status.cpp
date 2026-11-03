@@ -21,6 +21,7 @@
 #include "ui_panel_common.h"
 #include "ui_panel_print_select.h"
 #include "ui_pause_markers.h"
+#include "ui_print_lanes_modal.h"
 #include "ui_print_start_controller.h"
 #include "ui_subject_registry.h"
 #include "ui_temperature_utils.h"
@@ -843,6 +844,8 @@ void PrintStatusPanel::init_subjects() {
     register_xml_callbacks({
         {"on_print_status_tune",
          [](lv_event_t*) { get_global_print_status_panel().handle_tune_button(); }},
+        // The lanes row opens a one-pass list, never the AMS panel's build.
+        {"on_print_status_lanes", [](lv_event_t*) { helix::ui::PrintLanesModal::show_owned(); }},
         {"on_print_status_units_toggle",
          [](lv_event_t*) {
              auto& settings = DisplaySettingsManager::instance();

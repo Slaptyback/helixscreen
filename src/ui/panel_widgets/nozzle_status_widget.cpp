@@ -7,11 +7,13 @@
 
 #include "ams_backend.h"
 #include "ams_state.h"
+#include "app_globals.h"
 #include "display_numbering.h"
 #include "helix/xml/indexed_subject_pool.h"
 #include "helix_psram_attr.h"
 #include "observer_factory.h"
 #include "panel_widget_registry.h"
+#include "printer_state.h"
 #include "tool_state.h"
 #include "widget_subjects.h"
 
@@ -99,15 +101,14 @@ std::optional<helix::NozzleStatusLane> lane_of_tool(int tool) {
 namespace helix {
 
 std::vector<NozzleStatusCell>
-nozzle_status_cells(const std::vector<PhysicalHead>& heads, int active_tool,
+nozzle_status_cells(const std::vector<PhysicalHead>& heads, const std::string& active_extruder,
                     const std::function<std::optional<NozzleStatusLane>(int tool)>& lane_of) {
-    const int active_head = active_tool < 0 ? -1 : head_index_for_tool(heads, active_tool);
     std::vector<NozzleStatusCell> cells;
     cells.reserve(heads.size());
     for (size_t i = 0; i < heads.size(); ++i) {
         NozzleStatusCell cell;
         cell.number = ui::lane_number_text(static_cast<int>(i));
-        cell.active = static_cast<int>(i) == active_head;
+        cell.active = heads[i].extruder_name && *heads[i].extruder_name == active_extruder;
         if (heads[i].seated_tool >= 0) {
             if (const auto lane = lane_of(heads[i].seated_tool)) {
                 cell.has_lane = true;
@@ -125,12 +126,14 @@ nozzle_status_cells(const std::vector<PhysicalHead>& heads, int active_tool,
 }
 
 void register_nozzle_status_widget() {
-    register_widget_factory(
-        "nozzle_status", [](const std::string&) { return std::make_unique<NozzleStatusWidget>(); });
+    register_widget_factory("nozzle_status", [](const std::string&) {
+        return std::make_unique<NozzleStatusWidget>(get_printer_state());
+    });
     register_widget_subjects("nozzle_status", nozzle_status_widget_init_subjects);
 }
 
-NozzleStatusWidget::NozzleStatusWidget() = default;
+NozzleStatusWidget::NozzleStatusWidget(PrinterState& printer_state)
+    : printer_state_(printer_state) {}
 
 NozzleStatusWidget::~NozzleStatusWidget() {
     detach();
@@ -147,8 +150,20 @@ void NozzleStatusWidget::attach(lv_obj_t* widget_obj, lv_obj_t* /*parent_screen*
             return;
         self->publish();
     };
-    active_tool_observer_ = helix::ui::observe<int>(tool_state.get_active_tool_subject(), this,
-                                                    republish, tool_state.get_subjects_lifetime());
+    // A head change notifies the active extruder's temperature even when the
+    // reading is unchanged; every other notification is a temperature tick.
+    auto& temps = printer_state_.temperature_state();
+    active_extruder_observer_ = helix::ui::observe<int>(
+        temps.get_active_extruder_temp_subject(), this,
+        [token](NozzleStatusWidget* self, int /*deci*/) {
+            if (token.expired())
+                return;
+            if (self->printer_state_.temperature_state().active_extruder_name() !=
+                self->published_extruder_) {
+                self->publish();
+            }
+        },
+        temps.get_subjects_lifetime());
     tools_observer_ = helix::ui::observe<int>(tool_state.get_tools_version_subject(), this,
                                               republish, tool_state.get_subjects_lifetime());
     // Which lane a head holds moves with every load and unload without the
@@ -161,7 +176,7 @@ void NozzleStatusWidget::attach(lv_obj_t* widget_obj, lv_obj_t* /*parent_screen*
 
 void NozzleStatusWidget::detach() {
     lifetime_.invalidate();
-    active_tool_observer_.reset();
+    active_extruder_observer_.reset();
     tools_observer_.reset();
     slots_observer_.reset();
     uninstall_delete_hook();
@@ -178,9 +193,9 @@ void NozzleStatusWidget::on_hooked_root_deleted() {
 void NozzleStatusWidget::publish() {
     if (!s_subjects.initialized())
         return;
-    const auto& tool_state = ToolState::instance();
+    published_extruder_ = printer_state_.temperature_state().active_extruder_name();
     const std::vector<NozzleStatusCell> cells = nozzle_status_cells(
-        tool_state.physical_heads(), tool_state.active_tool_index(), lane_of_tool);
+        ToolState::instance().physical_heads(), published_extruder_, lane_of_tool);
     // Every cell gets its slots before a count that reaches them is published.
     for (IndexedSubjectPool* pool : s_pools) {
         pool->ensure_size(cells.size());

@@ -15,6 +15,7 @@
 
 namespace helix {
 
+class PrinterState;
 struct PhysicalHead;
 
 /// The lane seated in a head, as the filament system describes it.
@@ -36,12 +37,13 @@ struct NozzleStatusCell {
     uint32_t color_rgb = 0;
 };
 
-/// One cell per head of @p heads. @p active_tool is ToolState's active tool
-/// (-1 with the carriage empty); the head printing through it is the active
-/// one. @p lane_of answers what the tool seated in a head holds, or nullopt
-/// when the filament system cannot say.
+/// One cell per head of @p heads. The active head is the one heating
+/// @p active_extruder, the extruder Klipper's toolhead reports: on a hub-fed
+/// rig the tool list counts lanes, so the active tool does not name a head.
+/// @p lane_of answers what the tool seated in a head holds, or nullopt when
+/// the filament system cannot say.
 [[nodiscard]] std::vector<NozzleStatusCell>
-nozzle_status_cells(const std::vector<PhysicalHead>& heads, int active_tool,
+nozzle_status_cells(const std::vector<PhysicalHead>& heads, const std::string& active_extruder,
                     const std::function<std::optional<NozzleStatusLane>(int tool)>& lane_of);
 
 /// Read-only home widget: every head as a nozzle icon with its number, the
@@ -51,7 +53,7 @@ class NozzleStatusWidget : public PanelWidget {
     /// Cells the subject pools hold before any head count is published.
     static constexpr int kMaxHeads = 8;
 
-    NozzleStatusWidget();
+    explicit NozzleStatusWidget(PrinterState& printer_state);
     ~NozzleStatusWidget() override;
 
     void attach(lv_obj_t* widget_obj, lv_obj_t* parent_screen) override;
@@ -66,9 +68,13 @@ class NozzleStatusWidget : public PanelWidget {
   private:
     void on_hooked_root_deleted() override;
 
+    PrinterState& printer_state_;
     lv_obj_t* widget_obj_ = nullptr;
+    /// The active extruder last published, so a temperature tick that names
+    /// the same extruder publishes nothing.
+    std::string published_extruder_;
 
-    ObserverGuard active_tool_observer_;
+    ObserverGuard active_extruder_observer_;
     ObserverGuard tools_observer_;
     ObserverGuard slots_observer_;
     helix::AsyncLifetimeGuard lifetime_;

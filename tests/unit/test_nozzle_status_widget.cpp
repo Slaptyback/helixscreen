@@ -31,15 +31,14 @@ std::optional<NozzleStatusLane> no_lane(int) {
 } // namespace
 
 TEST_CASE("nozzle_status: every head gets a cell numbered from one", "[nozzle_status]") {
-    const auto cells = helix::nozzle_status_cells(four_heads(), 0, no_lane);
+    const auto cells = helix::nozzle_status_cells(four_heads(), "extruder", no_lane);
     REQUIRE(cells.size() == 4);
     CHECK(cells[0].number == "1");
     CHECK(cells[3].number == "4");
 }
 
-TEST_CASE("nozzle_status: only the head printing through the active tool is active",
-          "[nozzle_status]") {
-    const auto cells = helix::nozzle_status_cells(four_heads(), 7, no_lane);
+TEST_CASE("nozzle_status: only the head heating the active extruder is active", "[nozzle_status]") {
+    const auto cells = helix::nozzle_status_cells(four_heads(), "extruder2", no_lane);
     REQUIRE(cells.size() == 4);
     CHECK_FALSE(cells[0].active);
     CHECK_FALSE(cells[1].active);
@@ -47,8 +46,8 @@ TEST_CASE("nozzle_status: only the head printing through the active tool is acti
     CHECK_FALSE(cells[3].active);
 }
 
-TEST_CASE("nozzle_status: an empty carriage marks no head active", "[nozzle_status]") {
-    for (const auto& cell : helix::nozzle_status_cells(four_heads(), -1, no_lane)) {
+TEST_CASE("nozzle_status: an extruder no head names marks no head active", "[nozzle_status]") {
+    for (const auto& cell : helix::nozzle_status_cells(four_heads(), "extruder9", no_lane)) {
         CHECK_FALSE(cell.active);
     }
 }
@@ -64,7 +63,7 @@ TEST_CASE("nozzle_status: a head shows the lane seated in it", "[nozzle_status]"
             return NozzleStatusLane{6, "PLA", true, 0xFF0000};
         return std::nullopt; // tool 9: the filament system cannot say
     };
-    const auto cells = helix::nozzle_status_cells(heads, 0, lane_of);
+    const auto cells = helix::nozzle_status_cells(heads, "extruder", lane_of);
     REQUIRE(cells.size() == 4);
 
     SECTION("the seated lane's number, material and colour") {
@@ -85,7 +84,7 @@ TEST_CASE("nozzle_status: a seated lane with no material shows its number alone"
           "[nozzle_status]") {
     auto heads = four_heads();
     heads[0].seated_tool = 1;
-    const auto cells = helix::nozzle_status_cells(heads, 0, [](int) {
+    const auto cells = helix::nozzle_status_cells(heads, "extruder", [](int) {
         return std::optional<NozzleStatusLane>(NozzleStatusLane{1, "", false, 0});
     });
     CHECK(cells[0].has_lane);

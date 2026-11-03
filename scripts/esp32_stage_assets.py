@@ -237,6 +237,43 @@ def _stage_minified_json(src: Path, dest: Path) -> int:
     return len(text.encode("utf-8"))
 
 
+# Home widgets the firmware's default layout leaves off at every tier. A layout the
+# user has edited keeps whatever they placed.
+ESP32_DISABLED_WIDGETS = ("tips",)
+
+
+def _disable_widgets_at_every_tier(owner: dict) -> None:
+    """Adds ESP32_DISABLED_WIDGETS to owner's `disabled` list for every tier its
+    anchors place or its `disabled` already names. The resolver reads only the
+    tier key it picks, so each one needs its own entry."""
+    tiers = set(owner.get("disabled", {}))
+    for anchor in owner.get("anchors", []):
+        if isinstance(anchor, dict):
+            tiers |= set(anchor.get("placements", {}))
+    if not tiers:
+        return
+    disabled = owner.setdefault("disabled", {})
+    for tier in sorted(tiers):
+        ids = disabled.setdefault(tier, [])
+        ids.extend(w for w in ESP32_DISABLED_WIDGETS if w not in ids)
+
+
+def _esp32_default_layout(table: dict) -> dict:
+    _disable_widgets_at_every_tier(table)
+    for variant in table.get("variants", {}).values():
+        if isinstance(variant, dict):
+            _disable_widgets_at_every_tier(variant)
+    return table
+
+
+def _stage_default_layout(src: Path, dest: Path) -> int:
+    table = _esp32_default_layout(json.loads(src.read_text(encoding="utf-8")))
+    text = json.dumps(table, separators=(",", ":"), ensure_ascii=False)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(text, encoding="utf-8")
+    return len(text.encode("utf-8"))
+
+
 def stage_config(assets_dir: Path, out_dir: Path) -> int:
     """Copy assets/config/{printer_database.json, printing_tips.json, themes/,
     presets/*.json, print_start_profiles/default.json, default_layout.json
@@ -262,7 +299,7 @@ def stage_config(assets_dir: Path, out_dir: Path) -> int:
     # find_readable(), which falls back to this bundle.
     default_layout = config_dir / "default_layout.json"
     if default_layout.is_file():
-        total += _stage_minified_json(default_layout, dest_config / "default_layout.json")
+        total += _stage_default_layout(default_layout, dest_config / "default_layout.json")
     for seed in sorted((config_dir / "panel_widgets").glob("*/home.json")):
         rel = seed.relative_to(config_dir)
         total += _stage_minified_json(seed, dest_config / rel)

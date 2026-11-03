@@ -152,6 +152,14 @@ confirm (`include/print_nav_lock.h`, `NavigationManager::request_panel`). The se
 tier, which the firmware always is; it has no Settings row yet. Touch is read by its own task
 (`main/touch_input.c`), so a tap made during a long UI cycle arrives late rather than lost.
 
+The print page shows every lane (`ams_mini_status`), and, once Rosetta's printer plugin
+reports, a STOP in its header with the stop's state line beside the lanes
+(`include/rosetta_stop.h`). The STOP sends `MMUHUB_STOP SOURCE=screen`, one tap and no
+confirm, only when the plugin's `mmuhub_printer.relays` lists it; the line is the Rosetta Lua
+plugin's `state_line` ported (its dryer rule left out), in the danger colour when STOP cannot
+reach Rosetta, did not go out, a unit did not stop or the printer was held. It never pauses
+the print itself: the printer plugin holds the printer when Rosetta does not answer.
+
 ## On the board: what to measure
 
 ### Scan-out at 25MHz

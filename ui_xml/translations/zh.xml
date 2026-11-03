@@ -2236,6 +2236,8 @@
   <translation tag="No spools found — tap to retry" zh="未找到料盘 - 点击重试"/>
   <translation tag="No spools match your search" zh="没有符合搜索条件的料盘"/>
   <translation tag="No spools placed" zh="未放置料盘"/>
+  <translation tag="No stop active" zh="没有生效的 STOP"/>
+  <translation tag="No stop reported" zh="没有 STOP 报告"/>
   <translation tag="No tape detected in printer" zh="打印机中未检测到标签带"/>
   <translation tag="No target printer configured" zh="未配置目标打印机"/>
   <translation tag="No temperature sensors detected" zh="未检测到温度传感器"/>
@@ -2638,6 +2640,7 @@
   <translation tag="Printer is not paired — pair it first" zh="打印机未配对 — 请先进行配对"/>
   <translation tag="Printer is not ready" zh="打印机未就绪"/>
   <translation tag="Printer is not ready. Please wait for initialization." zh="打印机未就绪。请等待初始化完成。"/>
+  <translation tag="Printer link down: STOP cannot reach Rosetta" zh="打印机连接中断：STOP 无法到达 Rosetta"/>
   <translation tag="Printer message: {}" zh="打印机消息：{}"/>
   <translation tag="Printer name" zh="打印机名称"/>
   <translation tag="Printer not connected" zh="打印机未连接"/>
@@ -2938,6 +2941,10 @@
   <translation tag="Rewinding" zh="回卷中"/>
   <translation tag="Right" zh="右"/>
   <translation tag="Role:" zh="角色："/>
+  <translation tag="Rosetta did not answer the STOP: printer held" zh="Rosetta 未响应 STOP：打印机已保持"/>
+  <translation tag="Rosetta link down, nothing moving: not held" zh="Rosetta 连接中断，没有运动：未保持"/>
+  <translation tag="Rosetta link down: printer held" zh="Rosetta 连接中断：打印机已保持"/>
+  <translation tag="Rosetta&apos;s printer plugin is not reporting" zh="Rosetta 的打印机插件没有报告"/>
   <translation tag="Rotate" zh="旋转"/>
   <translation tag="Rotating tips for using your printer" zh="轮播的打印机使用提示"/>
   <translation tag="Rotation" zh="旋转"/>
@@ -2974,6 +2981,12 @@
   <translation tag="STANDARD MACROS" zh="标准宏"/>
   <translation tag="STARTUP" zh="启动"/>
   <translation tag="STOP" zh="停止"/>
+  <translation tag="STOP cannot reach Rosetta from this printer: use STOP on Rosetta&apos;s page" zh="从此打印机发出的 STOP 无法到达 Rosetta：请使用 Rosetta 页面上的 STOP"/>
+  <translation tag="STOP failed: %s takes no moves; printer held" zh="STOP 失败：%s 不接受移动；打印机已保持"/>
+  <translation tag="STOP failed: a unit takes no moves; printer held" zh="STOP 失败：有单元不接受移动；打印机已保持"/>
+  <translation tag="STOP not sent: %s" zh="STOP 未发送：%s"/>
+  <translation tag="STOP sent to the printer plugin" zh="STOP 已发送到打印机插件"/>
+  <translation tag="STOP sent: waiting for Rosetta" zh="STOP 已发送：正在等待 Rosetta"/>
   <translation tag="STYLE PROPERTIES" zh="样式属性"/>
   <translation tag="SWITCH SENSORS" zh="开关传感器"/>
   <translation tag="Safe Mode active. The printer connection is disabled because the app kept crashing on startup. Open Settings to fix the issue, then reboot." zh="安全模式已激活。由于应用程序在启动时反复崩溃，打印机连接已被禁用。请打开设置以解决问题，然后重启。"/>
@@ -3335,6 +3348,8 @@
   <translation tag="Stopped between Lane and Hub" zh="停在耗材通道与集线器之间"/>
   <translation tag="Stopped between Spool and Lane" zh="停在料盘与耗材通道之间"/>
   <translation tag="Stopped drying %s" zh="已停止烘干：%s"/>
+  <translation tag="Stopping %s…" zh="正在停止 %s…"/>
+  <translation tag="Stopping…" zh="正在停止…"/>
   <translation tag="Stops all motion. Requires firmware restart." zh="停止所有运动。需要固件重启。"/>
   <translation tag="Stow" zh="收回"/>
   <translation tag="Subtle" zh="微妙"/>
@@ -4138,6 +4153,7 @@
   <translation tag="target {}%" zh="目标 {}%"/>
   <translation tag="target {}°" zh="目标 {}°"/>
   <translation tag="the extruder" zh="挤出机"/>
+  <translation tag="the printer refused it" zh="打印机拒绝了它"/>
   <translation tag="this week" zh="本周"/>
   <translation tag="too slow" zh="太慢"/>
   <translation tag="tool(s)" zh="工具"/>

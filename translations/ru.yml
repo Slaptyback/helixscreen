@@ -2494,6 +2494,8 @@ translations:
   No spools match your search: По вашему запросу катушки не найдены
   No spools placed: Катушки не положены
 
+  No stop active: "Активного STOP нет"
+  No stop reported: "О STOP не сообщалось"
   No tape detected in printer: В принтере не обнаружена лента
   No target printer configured: Целевой принтер не настроен
   No temperature sensors detected: 'Датчики температуры не обнаружены'
@@ -2929,6 +2931,7 @@ translations:
   Printer is not paired — pair it first: Принтер не сопряжён — сначала выполните сопряжение
   Printer is not ready: Принтер не готов
   Printer is not ready. Please wait for initialization.: Принтер не готов. Дождитесь инициализации.
+  'Printer link down: STOP cannot reach Rosetta': "Связь с принтером потеряна: STOP не дойдёт до Rosetta"
   'Printer message: {}': 'Сообщение принтера: {}'
   Printer name: Название принтера
   Printer not connected: Принтер не подключен
@@ -3251,6 +3254,10 @@ translations:
   Rewinding: Перемотка
   Right: 'Справа'
   'Role:': 'Тип:'
+  'Rosetta did not answer the STOP: printer held': "Rosetta не ответила на STOP: принтер удержан"
+  'Rosetta link down, nothing moving: not held': "Связь с Rosetta потеряна, ничего не движется: не удержан"
+  'Rosetta link down: printer held': "Связь с Rosetta потеряна: принтер удержан"
+  Rosetta's printer plugin is not reporting: "Плагин принтера Rosetta не отвечает"
   Rotate: Вращать
   Rotating tips for using your printer: Сменяющиеся советы по печати
   Rotation: Поворот
@@ -3293,6 +3300,12 @@ translations:
   STANDARD MACROS: СТАНДАРТНЫЕ МАКРОСЫ
   STARTUP: ЗАПУСК
   STOP: СТОП
+  "STOP cannot reach Rosetta from this printer: use STOP on Rosetta's page": "С этого принтера STOP не дойдёт до Rosetta: используйте STOP на странице Rosetta"
+  'STOP failed: %s takes no moves; printer held': "STOP не сработал: %s не принимает движения; принтер удержан"
+  'STOP failed: a unit takes no moves; printer held': "STOP не сработал: блок не принимает движения; принтер удержан"
+  'STOP not sent: %s': "STOP не отправлен: %s"
+  STOP sent to the printer plugin: "STOP отправлен плагину принтера"
+  'STOP sent: waiting for Rosetta': "STOP отправлен: ожидание Rosetta"
   STYLE PROPERTIES: СВОЙСТВА СТИЛЯ
   SWITCH SENSORS: КОНЦЕВЫЕ ДАТЧИКИ
   ? Safe Mode active. The printer connection is disabled because the app kept crashing
@@ -3706,6 +3719,8 @@ translations:
   Stopped between Lane and Hub: Остановка между каналом и хабом
   Stopped between Spool and Lane: Остановка между катушкой и каналом
   Stopped drying %s: 'Сушка остановлена: %s'
+  Stopping %s…: "Остановка %s…"
+  Stopping…: "Остановка…"
   Stops all motion. Requires firmware restart.: Останавливает всё движение. Требуется
     перезапуск прошивки.
   Stow: Убрать
@@ -4612,6 +4627,7 @@ translations:
   target {}%: 'цель {}%'
   target {}°: 'цель {}°'
   the extruder: экструдер
+  the printer refused it: "принтер отклонил его"
   this week: за неделю
   too slow: слишком медленно
   tool(s): инструмент(ы)

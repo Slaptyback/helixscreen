@@ -2236,6 +2236,8 @@
   <translation tag="No spools found — tap to retry" pt="Nenhuma bobina encontrada — toque para tentar novamente"/>
   <translation tag="No spools match your search" pt="Nenhum carretel corresponde à sua busca"/>
   <translation tag="No spools placed" pt="Nenhum carretel colocado"/>
+  <translation tag="No stop active" pt="Nenhum STOP ativo"/>
+  <translation tag="No stop reported" pt="Nenhum STOP informado"/>
   <translation tag="No tape detected in printer" pt="Nenhuma fita detectada na impressora"/>
   <translation tag="No target printer configured" pt="Nenhuma impressora de destino configurada"/>
   <translation tag="No temperature sensors detected" pt="Nenhum sensor de temperatura detectado"/>
@@ -2638,6 +2640,7 @@
   <translation tag="Printer is not paired — pair it first" pt="A impressora não está pareada — pareie-a primeiro"/>
   <translation tag="Printer is not ready" pt="A impressora não está pronta"/>
   <translation tag="Printer is not ready. Please wait for initialization." pt="A impressora não está pronta. Aguarde a inicialização."/>
+  <translation tag="Printer link down: STOP cannot reach Rosetta" pt="Conexão com a impressora caiu: o STOP não chega à Rosetta"/>
   <translation tag="Printer message: {}" pt="Mensagem da impressora: {}"/>
   <translation tag="Printer name" pt="Nome da impressora"/>
   <translation tag="Printer not connected" pt="Impressora não conectada"/>
@@ -2938,6 +2941,10 @@
   <translation tag="Rewinding" pt="Rebobinando"/>
   <translation tag="Right" pt="Direita"/>
   <translation tag="Role:" pt="Função:"/>
+  <translation tag="Rosetta did not answer the STOP: printer held" pt="A Rosetta não respondeu ao STOP: impressora retida"/>
+  <translation tag="Rosetta link down, nothing moving: not held" pt="Conexão com a Rosetta caiu, nada em movimento: não retida"/>
+  <translation tag="Rosetta link down: printer held" pt="Conexão com a Rosetta caiu: impressora retida"/>
+  <translation tag="Rosetta&apos;s printer plugin is not reporting" pt="O plugin de impressora da Rosetta não está informando"/>
   <translation tag="Rotate" pt="Girar"/>
   <translation tag="Rotating tips for using your printer" pt="Dicas rotativas para sua impressora"/>
   <translation tag="Rotation" pt="Rotação"/>
@@ -2974,6 +2981,12 @@
   <translation tag="STANDARD MACROS" pt="MACROS PADRÃO"/>
   <translation tag="STARTUP" pt="INICIALIZAÇÃO"/>
   <translation tag="STOP" pt="PARAR"/>
+  <translation tag="STOP cannot reach Rosetta from this printer: use STOP on Rosetta&apos;s page" pt="O STOP não chega à Rosetta a partir desta impressora: use o STOP na página da Rosetta"/>
+  <translation tag="STOP failed: %s takes no moves; printer held" pt="STOP falhou: %s não aceita movimentos; impressora retida"/>
+  <translation tag="STOP failed: a unit takes no moves; printer held" pt="STOP falhou: uma unidade não aceita movimentos; impressora retida"/>
+  <translation tag="STOP not sent: %s" pt="STOP não enviado: %s"/>
+  <translation tag="STOP sent to the printer plugin" pt="STOP enviado ao plugin da impressora"/>
+  <translation tag="STOP sent: waiting for Rosetta" pt="STOP enviado: aguardando a Rosetta"/>
   <translation tag="STYLE PROPERTIES" pt="PROPRIEDADES DE ESTILO"/>
   <translation tag="SWITCH SENSORS" pt="SENSORES DE CHAVE"/>
   <translation tag="Safe Mode active. The printer connection is disabled because the app kept crashing on startup. Open Settings to fix the issue, then reboot." pt="Modo Seguro ativo. A conexão com a impressora está desativada porque o aplicativo continuou travando na inicialização. Abra as Configurações para corrigir o problema e reinicie."/>
@@ -3335,6 +3348,8 @@
   <translation tag="Stopped between Lane and Hub" pt="Parado entre a Lane e o Hub"/>
   <translation tag="Stopped between Spool and Lane" pt="Parado entre o carretel e a Lane"/>
   <translation tag="Stopped drying %s" pt="Secagem parada: %s"/>
+  <translation tag="Stopping %s…" pt="Parando %s…"/>
+  <translation tag="Stopping…" pt="Parando…"/>
   <translation tag="Stops all motion. Requires firmware restart." pt="Para todo movimento. Requer reinício do firmware."/>
   <translation tag="Stow" pt="Guardar"/>
   <translation tag="Subtle" pt="Sutil"/>
@@ -4138,6 +4153,7 @@
   <translation tag="target {}%" pt="alvo {}%"/>
   <translation tag="target {}°" pt="alvo {}°"/>
   <translation tag="the extruder" pt="o extrusor"/>
+  <translation tag="the printer refused it" pt="a impressora o recusou"/>
   <translation tag="this week" pt="esta semana"/>
   <translation tag="too slow" pt="lento demais"/>
   <translation tag="tool(s)" pt="ferramenta(s)"/>

@@ -8,6 +8,7 @@
 #include "ams_backend_indx.h"
 #include "ams_backend_openams.h"
 #include "ams_state.h"
+#include "rosetta_stop.h"
 #include "settings_manager.h"
 #ifdef HELIX_ENABLE_MOCKS
 #include "ams_backend_mock.h"
@@ -868,13 +869,29 @@ bool AmsBackend::sensor_belongs_to_backend(AmsType type, const std::string& bare
 
 nlohmann::json AmsBackend::required_status_objects(const helix::PrinterDiscovery& hw) {
     nlohmann::json objects = nlohmann::json::object();
+    // Two providers may ask for fields of one object (Rosetta's STOP reads `stop` from
+    // the AFC unit objects): their field lists are joined; null (every field) wins.
     const auto merge = [&objects](const nlohmann::json& from) {
         for (auto it = from.begin(); it != from.end(); ++it) {
-            objects[it.key()] = it.value();
+            auto have = objects.find(it.key());
+            if (have == objects.end()) {
+                objects[it.key()] = it.value();
+            } else if (have->is_null() || it.value().is_null()) {
+                *have = nullptr;
+            } else if (have->is_array() && it.value().is_array()) {
+                for (const auto& field : it.value()) {
+                    if (std::find(have->begin(), have->end(), field) == have->end()) {
+                        have->push_back(field);
+                    }
+                }
+            } else {
+                *have = it.value();
+            }
         }
     };
 
     merge(AmsBackendAfc::required_status_objects(hw));
+    merge(helix::rosetta::required_status_objects(hw));
     merge(AmsBackendHappyHare::required_status_objects(hw));
     merge(AmsBackendOpenAms::required_status_objects(hw));
     merge(AmsBackendIndx::required_status_objects(hw));

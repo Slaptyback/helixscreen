@@ -12,12 +12,14 @@
 #include "error_event.h"
 #include "filament_op_router.h"
 #include "filament_slot_override_store.h"
+#include "helix-xml/src/xml/lv_xml.h"
 #include "lane_translation.h"
 #include "lvgl_ui_test_fixture.h"
 #include "moonraker_api.h"
 #include "moonraker_api_mock.h"
 #include "moonraker_client_mock.h"
 #include "printer_state.h"
+#include "rosetta_stop.h"
 #include "settings_manager.h"
 #include "test_helpers/afc_test_access.h"
 #include "test_helpers/backend_user_edit.h"
@@ -8346,4 +8348,21 @@ TEST_CASE("AFC units report a toolhead sensor only when an AFC_extruder pin wire
             AmsBackendAfc::parse_configfile_topology(settings({{"extruder_name", "extruder"}})));
         CHECK_FALSE(helper.get_system_info().units[0].has_toolhead_sensor);
     }
+}
+
+TEST_CASE_METHOD(LVGLUITestFixture, "AFC frames carry Rosetta's STOP to the screen",
+                 "[ams][afc][rosetta_stop]") {
+    helix::rosetta::init_subjects();
+    lv_subject_t* absent = lv_xml_get_subject(nullptr, "rosetta_stop_absent");
+    REQUIRE(absent != nullptr);
+    helix::rosetta::attach(nullptr);
+    REQUIRE(lv_subject_get_int(absent) == 1);
+
+    AmsBackendAfcTestHelper helper;
+    helper.feed_status_update(
+        {{"mmuhub_printer",
+          {{"relays", nlohmann::json::array({"MMUHUB_STOP"})}, {"stop", {{"state", "sent"}}}}}});
+    CHECK(lv_subject_get_int(absent) == 0);
+
+    helix::rosetta::attach(nullptr);
 }

@@ -156,6 +156,9 @@
     <style name="buffer_ok" text_color="#text_muted"/>
     <style name="buffer_warning" text_color="#warning"/>
     <style name="buffer_danger" text_color="#danger"/>
+    <!-- Rosetta's STOP line when it is an alert (rosetta_stop_alert): STOP cannot reach
+         Rosetta, did not go out, or a unit did not stop. -->
+    <style name="rosetta_stop_alert" text_color="#danger"/>
     <!-- A maintenance meter's colour by its status (maintenance_*_status), shared by the
          home tile and the detail overlay: the hours, the ring's indicator and the bar's.
          Bind the indicator ones with selector="indicator". -->

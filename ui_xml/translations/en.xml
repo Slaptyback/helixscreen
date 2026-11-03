@@ -2236,6 +2236,8 @@
   <translation tag="No spools found — tap to retry" en="No spools found — tap to retry"/>
   <translation tag="No spools match your search" en="No spools match your search"/>
   <translation tag="No spools placed" en="No spools placed"/>
+  <translation tag="No stop active" en="No stop active"/>
+  <translation tag="No stop reported" en="No stop reported"/>
   <translation tag="No tape detected in printer" en="No tape detected in printer"/>
   <translation tag="No target printer configured" en="No target printer configured"/>
   <translation tag="No temperature sensors detected" en="No temperature sensors detected"/>
@@ -2638,6 +2640,7 @@
   <translation tag="Printer is not paired — pair it first" en="Printer is not paired — pair it first"/>
   <translation tag="Printer is not ready" en="Printer is not ready"/>
   <translation tag="Printer is not ready. Please wait for initialization." en="Printer is not ready. Please wait for initialization."/>
+  <translation tag="Printer link down: STOP cannot reach Rosetta" en="Printer link down: STOP cannot reach Rosetta"/>
   <translation tag="Printer message: {}" en="Printer message: {}"/>
   <translation tag="Printer name" en="Printer name"/>
   <translation tag="Printer not connected" en="Printer not connected"/>
@@ -2938,6 +2941,10 @@
   <translation tag="Rewinding" en="Rewinding"/>
   <translation tag="Right" en="Right"/>
   <translation tag="Role:" en="Role:"/>
+  <translation tag="Rosetta did not answer the STOP: printer held" en="Rosetta did not answer the STOP: printer held"/>
+  <translation tag="Rosetta link down, nothing moving: not held" en="Rosetta link down, nothing moving: not held"/>
+  <translation tag="Rosetta link down: printer held" en="Rosetta link down: printer held"/>
+  <translation tag="Rosetta&apos;s printer plugin is not reporting" en="Rosetta&apos;s printer plugin is not reporting"/>
   <translation tag="Rotate" en="Rotate"/>
   <translation tag="Rotating tips for using your printer" en="Rotating tips for using your printer"/>
   <translation tag="Rotation" en="Rotation"/>
@@ -2974,6 +2981,12 @@
   <translation tag="STANDARD MACROS" en="STANDARD MACROS"/>
   <translation tag="STARTUP" en="STARTUP"/>
   <translation tag="STOP" en="STOP"/>
+  <translation tag="STOP cannot reach Rosetta from this printer: use STOP on Rosetta&apos;s page" en="STOP cannot reach Rosetta from this printer: use STOP on Rosetta&apos;s page"/>
+  <translation tag="STOP failed: %s takes no moves; printer held" en="STOP failed: %s takes no moves; printer held"/>
+  <translation tag="STOP failed: a unit takes no moves; printer held" en="STOP failed: a unit takes no moves; printer held"/>
+  <translation tag="STOP not sent: %s" en="STOP not sent: %s"/>
+  <translation tag="STOP sent to the printer plugin" en="STOP sent to the printer plugin"/>
+  <translation tag="STOP sent: waiting for Rosetta" en="STOP sent: waiting for Rosetta"/>
   <translation tag="STYLE PROPERTIES" en="STYLE PROPERTIES"/>
   <translation tag="SWITCH SENSORS" en="SWITCH SENSORS"/>
   <translation tag="Safe Mode active. The printer connection is disabled because the app kept crashing on startup. Open Settings to fix the issue, then reboot." en="Safe Mode active. The printer connection is disabled because the app kept crashing on startup. Open Settings to fix the issue, then reboot."/>
@@ -3335,6 +3348,8 @@
   <translation tag="Stopped between Lane and Hub" en="Stopped between Lane and Hub"/>
   <translation tag="Stopped between Spool and Lane" en="Stopped between Spool and Lane"/>
   <translation tag="Stopped drying %s" en="Stopped drying %s"/>
+  <translation tag="Stopping %s…" en="Stopping %s…"/>
+  <translation tag="Stopping…" en="Stopping…"/>
   <translation tag="Stops all motion. Requires firmware restart." en="Stops all motion. Requires firmware restart."/>
   <translation tag="Stow" en="Stow"/>
   <translation tag="Subtle" en="Subtle"/>
@@ -4138,6 +4153,7 @@
   <translation tag="target {}%" en="target {}%"/>
   <translation tag="target {}°" en="target {}°"/>
   <translation tag="the extruder" en="the extruder"/>
+  <translation tag="the printer refused it" en="the printer refused it"/>
   <translation tag="this week" en="this week"/>
   <translation tag="too slow" en="too slow"/>
   <translation tag="tool(s)" en="tool(s)"/>

@@ -2236,6 +2236,8 @@
   <translation tag="No spools found — tap to retry" de="Keine Spulen gefunden — tippen zum Wiederholen"/>
   <translation tag="No spools match your search" de="Keine Spulen entsprechen Ihrer Suche"/>
   <translation tag="No spools placed" de="Keine Spulen eingelegt"/>
+  <translation tag="No stop active" de="Kein STOP aktiv"/>
+  <translation tag="No stop reported" de="Kein STOP gemeldet"/>
   <translation tag="No tape detected in printer" de="Kein Band im Drucker erkannt"/>
   <translation tag="No target printer configured" de="Kein Zieldrucker konfiguriert"/>
   <translation tag="No temperature sensors detected" de="Keine Temperatursensoren erkannt"/>
@@ -2638,6 +2640,7 @@
   <translation tag="Printer is not paired — pair it first" de="Drucker ist nicht gekoppelt — zuerst koppeln"/>
   <translation tag="Printer is not ready" de="Drucker ist nicht bereit"/>
   <translation tag="Printer is not ready. Please wait for initialization." de="Drucker ist nicht bereit. Bitte warte auf die Initialisierung."/>
+  <translation tag="Printer link down: STOP cannot reach Rosetta" de="Druckerverbindung getrennt: STOP erreicht Rosetta nicht"/>
   <translation tag="Printer message: {}" de="Druckermeldung: {}"/>
   <translation tag="Printer name" de="Druckername"/>
   <translation tag="Printer not connected" de="Drucker nicht verbunden"/>
@@ -2938,6 +2941,10 @@
   <translation tag="Rewinding" de="Zurückspulen"/>
   <translation tag="Right" de="Rechts"/>
   <translation tag="Role:" de="Rolle:"/>
+  <translation tag="Rosetta did not answer the STOP: printer held" de="Rosetta hat auf den STOP nicht geantwortet: Drucker angehalten"/>
+  <translation tag="Rosetta link down, nothing moving: not held" de="Rosetta-Verbindung getrennt, nichts in Bewegung: nicht angehalten"/>
+  <translation tag="Rosetta link down: printer held" de="Rosetta-Verbindung getrennt: Drucker angehalten"/>
+  <translation tag="Rosetta&apos;s printer plugin is not reporting" de="Rosettas Drucker-Plugin meldet nichts"/>
   <translation tag="Rotate" de="Drehen"/>
   <translation tag="Rotating tips for using your printer" de="Wechselnde Tipps zu Ihrem Drucker"/>
   <translation tag="Rotation" de="Drehung"/>
@@ -2974,6 +2981,12 @@
   <translation tag="STANDARD MACROS" de="STANDARD-MAKROS"/>
   <translation tag="STARTUP" de="START"/>
   <translation tag="STOP" de="STOPP"/>
+  <translation tag="STOP cannot reach Rosetta from this printer: use STOP on Rosetta&apos;s page" de="STOP erreicht Rosetta von diesem Drucker aus nicht: STOP auf Rosettas Seite verwenden"/>
+  <translation tag="STOP failed: %s takes no moves; printer held" de="STOP fehlgeschlagen: %s nimmt keine Bewegungen an; Drucker angehalten"/>
+  <translation tag="STOP failed: a unit takes no moves; printer held" de="STOP fehlgeschlagen: eine Einheit nimmt keine Bewegungen an; Drucker angehalten"/>
+  <translation tag="STOP not sent: %s" de="STOP nicht gesendet: %s"/>
+  <translation tag="STOP sent to the printer plugin" de="STOP an das Drucker-Plugin gesendet"/>
+  <translation tag="STOP sent: waiting for Rosetta" de="STOP gesendet: warte auf Rosetta"/>
   <translation tag="STYLE PROPERTIES" de="STIL-EIGENSCHAFTEN"/>
   <translation tag="SWITCH SENSORS" de="SCHALTSENSOREN"/>
   <translation tag="Safe Mode active. The printer connection is disabled because the app kept crashing on startup. Open Settings to fix the issue, then reboot." de="Abgesicherter Modus aktiv. Die Druckerverbindung ist deaktiviert, weil die App beim Start wiederholt abgestürzt ist. Öffnen Sie die Einstellungen, um das Problem zu beheben, und starten Sie dann neu."/>
@@ -3335,6 +3348,8 @@
   <translation tag="Stopped between Lane and Hub" de="Zwischen Spur und Hub gestoppt"/>
   <translation tag="Stopped between Spool and Lane" de="Zwischen Spule und Spur gestoppt"/>
   <translation tag="Stopped drying %s" de="Trocknen gestoppt: %s"/>
+  <translation tag="Stopping %s…" de="Stoppe %s…"/>
+  <translation tag="Stopping…" de="Stoppe…"/>
   <translation tag="Stops all motion. Requires firmware restart." de="Stoppt alle Bewegung. Erfordert Firmware-Neustart."/>
   <translation tag="Stow" de="Einfahren"/>
   <translation tag="Subtle" de="Dezent"/>
@@ -4138,6 +4153,7 @@
   <translation tag="target {}%" de="Ziel {}%"/>
   <translation tag="target {}°" de="Ziel {}°"/>
   <translation tag="the extruder" de="den Extruder"/>
+  <translation tag="the printer refused it" de="der Drucker hat ihn abgelehnt"/>
   <translation tag="this week" de="diese Woche"/>
   <translation tag="too slow" de="zu langsam"/>
   <translation tag="tool(s)" de="Werkzeug(e)"/>

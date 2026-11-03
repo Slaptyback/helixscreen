@@ -2281,6 +2281,8 @@
   <translation tag="No spools found — tap to retry" ru="Катушки не найдены — нажмите для повтора"/>
   <translation tag="No spools match your search" ru="По вашему запросу катушки не найдены"/>
   <translation tag="No spools placed" ru="Катушки не положены"/>
+  <translation tag="No stop active" ru="Активного STOP нет"/>
+  <translation tag="No stop reported" ru="О STOP не сообщалось"/>
   <translation tag="No tape detected in printer" ru="В принтере не обнаружена лента"/>
   <translation tag="No target printer configured" ru="Целевой принтер не настроен"/>
   <translation tag="No temperature sensors detected" ru="Датчики температуры не обнаружены"/>
@@ -2689,6 +2691,7 @@
   <translation tag="Printer is not paired — pair it first" ru="Принтер не сопряжён — сначала выполните сопряжение"/>
   <translation tag="Printer is not ready" ru="Принтер не готов"/>
   <translation tag="Printer is not ready. Please wait for initialization." ru="Принтер не готов. Дождитесь инициализации."/>
+  <translation tag="Printer link down: STOP cannot reach Rosetta" ru="Связь с принтером потеряна: STOP не дойдёт до Rosetta"/>
   <translation tag="Printer message: {}" ru="Сообщение принтера: {}"/>
   <translation tag="Printer name" ru="Название принтера"/>
   <translation tag="Printer not connected" ru="Принтер не подключен"/>
@@ -2992,6 +2995,10 @@
   <translation tag="Rewinding" ru="Перемотка"/>
   <translation tag="Right" ru="Справа"/>
   <translation tag="Role:" ru="Тип:"/>
+  <translation tag="Rosetta did not answer the STOP: printer held" ru="Rosetta не ответила на STOP: принтер удержан"/>
+  <translation tag="Rosetta link down, nothing moving: not held" ru="Связь с Rosetta потеряна, ничего не движется: не удержан"/>
+  <translation tag="Rosetta link down: printer held" ru="Связь с Rosetta потеряна: принтер удержан"/>
+  <translation tag="Rosetta&apos;s printer plugin is not reporting" ru="Плагин принтера Rosetta не отвечает"/>
   <translation tag="Rotate" ru="Вращать"/>
   <translation tag="Rotating tips for using your printer" ru="Сменяющиеся советы по печати"/>
   <translation tag="Rotation" ru="Поворот"/>
@@ -3028,6 +3035,12 @@
   <translation tag="STANDARD MACROS" ru="СТАНДАРТНЫЕ МАКРОСЫ"/>
   <translation tag="STARTUP" ru="ЗАПУСК"/>
   <translation tag="STOP" ru="СТОП"/>
+  <translation tag="STOP cannot reach Rosetta from this printer: use STOP on Rosetta&apos;s page" ru="С этого принтера STOP не дойдёт до Rosetta: используйте STOP на странице Rosetta"/>
+  <translation tag="STOP failed: %s takes no moves; printer held" ru="STOP не сработал: %s не принимает движения; принтер удержан"/>
+  <translation tag="STOP failed: a unit takes no moves; printer held" ru="STOP не сработал: блок не принимает движения; принтер удержан"/>
+  <translation tag="STOP not sent: %s" ru="STOP не отправлен: %s"/>
+  <translation tag="STOP sent to the printer plugin" ru="STOP отправлен плагину принтера"/>
+  <translation tag="STOP sent: waiting for Rosetta" ru="STOP отправлен: ожидание Rosetta"/>
   <translation tag="STYLE PROPERTIES" ru="СВОЙСТВА СТИЛЯ"/>
   <translation tag="SWITCH SENSORS" ru="КОНЦЕВЫЕ ДАТЧИКИ"/>
   <translation tag="Safe Mode active. The printer connection is disabled because the app kept crashing on startup. Open Settings to fix the issue, then reboot." ru="Активен безопасный режим. Подключение к принтеру отключено, так как приложение постоянно аварийно завершалось при запуске. Откройте настройки, чтобы устранить проблему, затем перезагрузите."/>
@@ -3395,6 +3408,8 @@
   <translation tag="Stopped between Lane and Hub" ru="Остановка между каналом и хабом"/>
   <translation tag="Stopped between Spool and Lane" ru="Остановка между катушкой и каналом"/>
   <translation tag="Stopped drying %s" ru="Сушка остановлена: %s"/>
+  <translation tag="Stopping %s…" ru="Остановка %s…"/>
+  <translation tag="Stopping…" ru="Остановка…"/>
   <translation tag="Stops all motion. Requires firmware restart." ru="Останавливает всё движение. Требуется перезапуск прошивки."/>
   <translation tag="Stow" ru="Убрать"/>
   <translation tag="Subtle" ru="Сдержанный"/>
@@ -4201,6 +4216,7 @@
   <translation tag="target {}%" ru="цель {}%"/>
   <translation tag="target {}°" ru="цель {}°"/>
   <translation tag="the extruder" ru="экструдер"/>
+  <translation tag="the printer refused it" ru="принтер отклонил его"/>
   <translation tag="this week" ru="за неделю"/>
   <translation tag="too slow" ru="слишком медленно"/>
   <translation tag="tool(s)" ru="инструмент(ы)"/>

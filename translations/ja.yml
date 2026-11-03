@@ -2321,6 +2321,8 @@ translations:
   No spools match your search: 検索に一致するスプールがありません
   No spools placed: スプールは置いていません
 
+  No stop active: "有効な STOP はありません"
+  No stop reported: "STOP の報告はありません"
   No tape detected in printer: プリンターにテープが検出されません
   No target printer configured: 対象プリンターが設定されていません
   No temperature sensors detected: '温度センサーが検出されません'
@@ -2738,6 +2740,7 @@ translations:
   Printer is not paired — pair it first: プリンターがペアリングされていません — 先にペアリングしてください
   Printer is not ready: プリンターの準備ができていません
   Printer is not ready. Please wait for initialization.: プリンターの準備ができていません。初期化が終わるまでお待ちください。
+  'Printer link down: STOP cannot reach Rosetta': "プリンターとの接続が切れています：STOP は Rosetta に到達できません"
   'Printer message: {}': 'プリンターのメッセージ: {}'
   Printer name: プリンター名
   Printer not connected: プリンターが接続されていません
@@ -3042,6 +3045,10 @@ translations:
   Rewinding: 巻き戻し中
   Right: '右'
   'Role:': '役割:'
+  'Rosetta did not answer the STOP: printer held': "Rosetta が STOP に応答しませんでした：プリンターを保持中"
+  'Rosetta link down, nothing moving: not held': "Rosetta との接続が切れています。動作中のものはありません：保持していません"
+  'Rosetta link down: printer held': "Rosetta との接続が切れています：プリンターを保持中"
+  Rosetta's printer plugin is not reporting: "Rosetta のプリンタープラグインから報告がありません"
   Rotate: 回転
   Rotating tips for using your printer: プリンターの使い方のヒントを順に表示
   Rotation: 回転
@@ -3081,6 +3088,12 @@ translations:
   STANDARD MACROS: 標準マクロ
   STARTUP: 起動
   STOP: 停止
+  "STOP cannot reach Rosetta from this printer: use STOP on Rosetta's page": "このプリンターからは STOP が Rosetta に到達できません：Rosetta のページの STOP を使ってください"
+  'STOP failed: %s takes no moves; printer held': "STOP 失敗：%s は動作を受け付けません。プリンターを保持中"
+  'STOP failed: a unit takes no moves; printer held': "STOP 失敗：ユニットが動作を受け付けません。プリンターを保持中"
+  'STOP not sent: %s': "STOP 未送信：%s"
+  STOP sent to the printer plugin: "STOP をプリンタープラグインに送信しました"
+  'STOP sent: waiting for Rosetta': "STOP 送信済み：Rosetta を待っています"
   STYLE PROPERTIES: スタイルプロパティ
   SWITCH SENSORS: スイッチセンサー
   ? Safe Mode active. The printer connection is disabled because the app kept crashing
@@ -3459,6 +3472,8 @@ translations:
   Stopped between Lane and Hub: レーンとハブの間で停止
   Stopped between Spool and Lane: スプールとレーンの間で停止
   Stopped drying %s: '乾燥を停止しました: %s'
+  Stopping %s…: "%s を停止中…"
+  Stopping…: "停止中…"
   Stops all motion. Requires firmware restart.: すべての動作を停止します。ファームウェアの再起動が必要です。
   Stow: 格納
   Subtle: サトル
@@ -4316,6 +4331,7 @@ translations:
   target {}%: '目標 {}%'
   target {}°: '目標 {}°'
   the extruder: エクストルーダー
+  the printer refused it: "プリンターが拒否しました"
   this week: 今週
   too slow: 遅すぎ
   tool(s): ツール

@@ -2470,6 +2470,8 @@ translations:
   No spools match your search: Aucune bobine ne correspond à votre recherche
   No spools placed: Aucune bobine posée
 
+  No stop active: "Aucun STOP actif"
+  No stop reported: "Aucun STOP signalé"
   No tape detected in printer: Aucun ruban détecté dans l'imprimante
   No target printer configured: Aucune imprimante cible configurée
   No temperature sensors detected: 'Aucun capteur de température détecté'
@@ -2903,6 +2905,7 @@ translations:
     d'abord
   Printer is not ready: L'imprimante n'est pas prête
   Printer is not ready. Please wait for initialization.: L'imprimante n'est pas prête. Veuillez attendre l'initialisation.
+  'Printer link down: STOP cannot reach Rosetta': "Liaison imprimante coupée : STOP ne peut pas atteindre Rosetta"
   'Printer message: {}': 'Message de l''imprimante : {}'
   Printer name: Nom de l'imprimante
   Printer not connected: Imprimante non connectée
@@ -3224,6 +3227,10 @@ translations:
   Rewinding: Rembobinage
   Right: 'Droite'
   'Role:': 'Rôle :'
+  'Rosetta did not answer the STOP: printer held': "Rosetta n'a pas répondu au STOP : imprimante retenue"
+  'Rosetta link down, nothing moving: not held': "Liaison Rosetta coupée, rien en mouvement : non retenue"
+  'Rosetta link down: printer held': "Liaison Rosetta coupée : imprimante retenue"
+  Rosetta's printer plugin is not reporting: "Le plugin d'imprimante de Rosetta ne transmet rien"
   Rotate: Tourner
   Rotating tips for using your printer: Conseils variés pour votre imprimante
   Rotation: Rotation
@@ -3266,6 +3273,12 @@ translations:
   STANDARD MACROS: MACROS STANDARD
   STARTUP: DÉMARRAGE
   STOP: ARRÊT
+  "STOP cannot reach Rosetta from this printer: use STOP on Rosetta's page": "STOP ne peut pas atteindre Rosetta depuis cette imprimante : utilisez STOP sur la page de Rosetta"
+  'STOP failed: %s takes no moves; printer held': "STOP échoué : %s n'accepte aucun mouvement ; imprimante retenue"
+  'STOP failed: a unit takes no moves; printer held': "STOP échoué : une unité n'accepte aucun mouvement ; imprimante retenue"
+  'STOP not sent: %s': "STOP non envoyé : %s"
+  STOP sent to the printer plugin: "STOP envoyé au plugin de l'imprimante"
+  'STOP sent: waiting for Rosetta': "STOP envoyé : en attente de Rosetta"
   STYLE PROPERTIES: PROPRIÉTÉS DE STYLE
   SWITCH SENSORS: CAPTEURS DE COMMUTATION
   ? Safe Mode active. The printer connection is disabled because the app kept crashing
@@ -3681,6 +3694,8 @@ translations:
   Stopped between Lane and Hub: Arrêté entre la voie et le Hub
   Stopped between Spool and Lane: Arrêté entre la bobine et la voie
   Stopped drying %s: 'Séchage arrêté : %s'
+  Stopping %s…: "Arrêt de %s…"
+  Stopping…: "Arrêt…"
   Stops all motion. Requires firmware restart.: Arrête tout mouvement. Nécessite un
     redémarrage du firmware.
   Stow: Ranger
@@ -4606,6 +4621,7 @@ translations:
   target {}%: 'cible {}%'
   target {}°: 'cible {}°'
   the extruder: l'extrudeur
+  the printer refused it: "l'imprimante l'a refusé"
   this week: cette semaine
   too slow: trop lent
   tool(s): outil(s)

@@ -2314,6 +2314,8 @@ translations:
   No spools match your search: 没有符合搜索条件的料盘
   No spools placed: 未放置料盘
 
+  No stop active: "没有生效的 STOP"
+  No stop reported: "没有 STOP 报告"
   No tape detected in printer: 打印机中未检测到标签带
   No target printer configured: 未配置目标打印机
   No temperature sensors detected: '未检测到温度传感器'
@@ -2729,6 +2731,7 @@ translations:
   Printer is not paired — pair it first: 打印机未配对 — 请先进行配对
   Printer is not ready: 打印机未就绪
   Printer is not ready. Please wait for initialization.: 打印机未就绪。请等待初始化完成。
+  'Printer link down: STOP cannot reach Rosetta': "打印机连接中断：STOP 无法到达 Rosetta"
   'Printer message: {}': '打印机消息：{}'
   Printer name: 打印机名称
   Printer not connected: 打印机未连接
@@ -3033,6 +3036,10 @@ translations:
   Rewinding: 回卷中
   Right: '右'
   'Role:': 角色：
+  'Rosetta did not answer the STOP: printer held': "Rosetta 未响应 STOP：打印机已保持"
+  'Rosetta link down, nothing moving: not held': "Rosetta 连接中断，没有运动：未保持"
+  'Rosetta link down: printer held': "Rosetta 连接中断：打印机已保持"
+  Rosetta's printer plugin is not reporting: "Rosetta 的打印机插件没有报告"
   Rotate: 旋转
   Rotating tips for using your printer: 轮播的打印机使用提示
   Rotation: 旋转
@@ -3072,6 +3079,12 @@ translations:
   STANDARD MACROS: 标准宏
   STARTUP: 启动
   STOP: 停止
+  "STOP cannot reach Rosetta from this printer: use STOP on Rosetta's page": "从此打印机发出的 STOP 无法到达 Rosetta：请使用 Rosetta 页面上的 STOP"
+  'STOP failed: %s takes no moves; printer held': "STOP 失败：%s 不接受移动；打印机已保持"
+  'STOP failed: a unit takes no moves; printer held': "STOP 失败：有单元不接受移动；打印机已保持"
+  'STOP not sent: %s': "STOP 未发送：%s"
+  STOP sent to the printer plugin: "STOP 已发送到打印机插件"
+  'STOP sent: waiting for Rosetta': "STOP 已发送：正在等待 Rosetta"
   STYLE PROPERTIES: 样式属性
   SWITCH SENSORS: 开关传感器
   ? Safe Mode active. The printer connection is disabled because the app kept crashing
@@ -3450,6 +3463,8 @@ translations:
   Stopped between Lane and Hub: 停在耗材通道与集线器之间
   Stopped between Spool and Lane: 停在料盘与耗材通道之间
   Stopped drying %s: '已停止烘干：%s'
+  Stopping %s…: "正在停止 %s…"
+  Stopping…: "正在停止…"
   Stops all motion. Requires firmware restart.: 停止所有运动。需要固件重启。
   Stow: 收回
   Subtle: 微妙
@@ -4306,6 +4321,7 @@ translations:
   target {}%: '目标 {}%'
   target {}°: '目标 {}°'
   the extruder: 挤出机
+  the printer refused it: "打印机拒绝了它"
   this week: 本周
   too slow: 太慢
   tool(s): 工具

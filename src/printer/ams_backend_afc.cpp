@@ -23,6 +23,7 @@
 #include "lvgl/src/others/translation/lv_translation.h"
 #include "operation_patterns.h" // helix::contains_ci
 #include "printer_discovery.h"
+#include "rosetta_stop.h"
 #include "settings_manager.h"
 #include "system/afc_message_dedup.h"
 #include "text_io.h"
@@ -254,6 +255,10 @@ AmsBackendAfc::~AmsBackendAfc() {
     lifetime_.invalidate();
 }
 
+void AmsBackendAfc::on_stopping() {
+    helix::rosetta::attach(nullptr);
+}
+
 // ============================================================================
 // Sensor Ownership (#1054)
 // ============================================================================
@@ -310,6 +315,8 @@ bool AmsBackendAfc::auto_unloads_after_print() const {
 // ============================================================================
 
 void AmsBackendAfc::on_started() {
+    // Rosetta's units are AFC objects; its STOP rides this backend's frames and API.
+    helix::rosetta::attach(api_);
     // Version is informational only (see apply_afc_version_response) — nothing
     // below depends on the result, so this does not need to complete first.
     // Load persisted per-slot overrides BEFORE any status callback can parse a
@@ -1215,6 +1222,8 @@ PathSegment AmsBackendAfc::compute_filament_segment_unlocked() const {
 // ============================================================================
 
 void AmsBackendAfc::handle_status(const nlohmann::json& params) {
+    helix::rosetta::on_status(params);
+
     bool state_changed = false;
     std::string deferred_error_event; // Collect error event to emit outside lock
 

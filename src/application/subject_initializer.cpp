@@ -61,6 +61,7 @@
 #include "print_start_navigation.h"
 #include "printer_image_manager.h"
 #include "printer_state.h"
+#include "rosetta_stop.h"
 #include "runtime_config.h"
 #include "sensor_managers.h"
 #include "settings_manager.h"
@@ -185,6 +186,8 @@ void SubjectInitializer::init_core_subjects() {
     // loaded even if subject init is driven directly by a test.
     helix::MaterialSettingsManager::instance().init();
     helix::presets::init_subjects();
+    // The print status page's Rosetta STOP binds these by name.
+    helix::rosetta::init_subjects();
 }
 
 void SubjectInitializer::init_printer_state_subjects() {

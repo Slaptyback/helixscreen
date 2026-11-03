@@ -2236,6 +2236,8 @@
   <translation tag="No spools found — tap to retry" ja="スプールが見つかりません — タップして再試行"/>
   <translation tag="No spools match your search" ja="検索に一致するスプールがありません"/>
   <translation tag="No spools placed" ja="スプールは置いていません"/>
+  <translation tag="No stop active" ja="有効な STOP はありません"/>
+  <translation tag="No stop reported" ja="STOP の報告はありません"/>
   <translation tag="No tape detected in printer" ja="プリンターにテープが検出されません"/>
   <translation tag="No target printer configured" ja="対象プリンターが設定されていません"/>
   <translation tag="No temperature sensors detected" ja="温度センサーが検出されません"/>
@@ -2638,6 +2640,7 @@
   <translation tag="Printer is not paired — pair it first" ja="プリンターがペアリングされていません — 先にペアリングしてください"/>
   <translation tag="Printer is not ready" ja="プリンターの準備ができていません"/>
   <translation tag="Printer is not ready. Please wait for initialization." ja="プリンターの準備ができていません。初期化が終わるまでお待ちください。"/>
+  <translation tag="Printer link down: STOP cannot reach Rosetta" ja="プリンターとの接続が切れています：STOP は Rosetta に到達できません"/>
   <translation tag="Printer message: {}" ja="プリンターのメッセージ: {}"/>
   <translation tag="Printer name" ja="プリンター名"/>
   <translation tag="Printer not connected" ja="プリンターが接続されていません"/>
@@ -2938,6 +2941,10 @@
   <translation tag="Rewinding" ja="巻き戻し中"/>
   <translation tag="Right" ja="右"/>
   <translation tag="Role:" ja="役割:"/>
+  <translation tag="Rosetta did not answer the STOP: printer held" ja="Rosetta が STOP に応答しませんでした：プリンターを保持中"/>
+  <translation tag="Rosetta link down, nothing moving: not held" ja="Rosetta との接続が切れています。動作中のものはありません：保持していません"/>
+  <translation tag="Rosetta link down: printer held" ja="Rosetta との接続が切れています：プリンターを保持中"/>
+  <translation tag="Rosetta&apos;s printer plugin is not reporting" ja="Rosetta のプリンタープラグインから報告がありません"/>
   <translation tag="Rotate" ja="回転"/>
   <translation tag="Rotating tips for using your printer" ja="プリンターの使い方のヒントを順に表示"/>
   <translation tag="Rotation" ja="回転"/>
@@ -2974,6 +2981,12 @@
   <translation tag="STANDARD MACROS" ja="標準マクロ"/>
   <translation tag="STARTUP" ja="起動"/>
   <translation tag="STOP" ja="停止"/>
+  <translation tag="STOP cannot reach Rosetta from this printer: use STOP on Rosetta&apos;s page" ja="このプリンターからは STOP が Rosetta に到達できません：Rosetta のページの STOP を使ってください"/>
+  <translation tag="STOP failed: %s takes no moves; printer held" ja="STOP 失敗：%s は動作を受け付けません。プリンターを保持中"/>
+  <translation tag="STOP failed: a unit takes no moves; printer held" ja="STOP 失敗：ユニットが動作を受け付けません。プリンターを保持中"/>
+  <translation tag="STOP not sent: %s" ja="STOP 未送信：%s"/>
+  <translation tag="STOP sent to the printer plugin" ja="STOP をプリンタープラグインに送信しました"/>
+  <translation tag="STOP sent: waiting for Rosetta" ja="STOP 送信済み：Rosetta を待っています"/>
   <translation tag="STYLE PROPERTIES" ja="スタイルプロパティ"/>
   <translation tag="SWITCH SENSORS" ja="スイッチセンサー"/>
   <translation tag="Safe Mode active. The printer connection is disabled because the app kept crashing on startup. Open Settings to fix the issue, then reboot." ja="セーフモードが有効です。起動時にアプリがクラッシュし続けたため、プリンター接続は無効になっています。設定を開いて問題を解決してから再起動してください。"/>
@@ -3335,6 +3348,8 @@
   <translation tag="Stopped between Lane and Hub" ja="レーンとハブの間で停止"/>
   <translation tag="Stopped between Spool and Lane" ja="スプールとレーンの間で停止"/>
   <translation tag="Stopped drying %s" ja="乾燥を停止しました: %s"/>
+  <translation tag="Stopping %s…" ja="%s を停止中…"/>
+  <translation tag="Stopping…" ja="停止中…"/>
   <translation tag="Stops all motion. Requires firmware restart." ja="すべての動作を停止します。ファームウェアの再起動が必要です。"/>
   <translation tag="Stow" ja="格納"/>
   <translation tag="Subtle" ja="サトル"/>
@@ -4138,6 +4153,7 @@
   <translation tag="target {}%" ja="目標 {}%"/>
   <translation tag="target {}°" ja="目標 {}°"/>
   <translation tag="the extruder" ja="エクストルーダー"/>
+  <translation tag="the printer refused it" ja="プリンターが拒否しました"/>
   <translation tag="this week" ja="今週"/>
   <translation tag="too slow" ja="遅すぎ"/>
   <translation tag="tool(s)" ja="ツール"/>

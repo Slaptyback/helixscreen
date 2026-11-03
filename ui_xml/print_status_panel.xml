@@ -52,7 +52,9 @@
          on the navbar. -->
     <header_bar name="overlay_header"
                 title="Print Status" hide_action_icon="false" action_icon="folder"
-                action_icon_callback="on_print_status_files"/>
+                action_icon_callback="on_print_status_files" hide_action_button="false" action_button_text="STOP"
+                action_button_icon="alert_octagon" action_button_bg_color="#danger"
+                action_button_callback="on_rosetta_stop" action_button_hidden_subject="rosetta_stop_absent"/>
     <!-- Content Area (two columns: viewer left, controls right) -->
     <lv_obj name="overlay_content"
             width="100%" flex_grow="1" style_pad_left="#space_lg" style_pad_right="#space_lg" style_pad_top="0"
@@ -145,10 +147,17 @@
              the active lane, from AmsState's subjects, so a print never has to open the
              filament panels to see them. -->
         <lv_obj name="print_status_lanes_row"
-                width="100%" height="#button_height_sm" style_pad_left="#space_md" style_pad_right="#space_md"
-                style_pad_top="#space_xs" scrollable="false">
-          <bind_flag_if_eq subject="ams_slot_count" flag="hidden" ref_value="0"/>
-          <ams_mini_status name="print_status_lanes" width="100%" height="100%" card="false"/>
+                width="100%" height="content" style_min_height="#button_height_sm" style_pad_left="#space_md"
+                style_pad_right="#space_md" style_pad_top="#space_xs" style_pad_gap="#space_sm" flex_flow="row"
+                style_flex_cross_place="center" scrollable="false">
+          <bind_flag_if cond="ams_slot_count eq 0 and rosetta_stop_absent eq 1" flag="hidden"/>
+          <ams_mini_status name="print_status_lanes" height="100%" flex_grow="1" card="false"/>
+          <!-- What came of Rosetta's STOP (the header's STOP button sends it). -->
+          <text_tiny name="rosetta_stop_line"
+                     height="content" flex_grow="2" bind_text="rosetta_stop_line" long_mode="dots" max_lines="2">
+            <bind_flag_if_eq subject="rosetta_stop_absent" flag="hidden" ref_value="1"/>
+            <bind_style name="styles.rosetta_stop_alert" subject="rosetta_stop_alert" ref_value="1"/>
+          </text_tiny>
         </lv_obj>
 
         <!-- Fan info row: part / hotend / aux speeds, click → fan control overlay. -->

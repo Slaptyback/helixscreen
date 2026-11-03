@@ -81,6 +81,7 @@ using helix::gcode::resolve_gcode_filename;
 
 namespace tio = helix::text_io;
 
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -984,6 +985,10 @@ void PrintStatusPanel::deinit_subjects() {
 
 lv_obj_t* PrintStatusPanel::create(lv_obj_t* parent) {
     parent_screen_ = parent;
+#if defined(HELIX_PLATFORM_ESP32)
+    const size_t free_before_kb = memory_info_source_().available_kb;
+    const auto build_start = std::chrono::steady_clock::now();
+#endif
 
     // Create overlay root from XML
     overlay_root_ = helix::ui::create_xml_hidden(parent, xml_component());
@@ -1036,11 +1041,6 @@ lv_obj_t* PrintStatusPanel::create(lv_obj_t* parent) {
     }
     const helix::MemoryInfo tree_mem = memory_info_source_();
     log_tree_created(printer_state_.print_state().get_print_lifecycle(), tree_mem.available_mb());
-#if defined(HELIX_PLATFORM_ESP32)
-    // Same [heap:<stage>] shape as the firmware's boot milestones, so a boot log
-    // shows what building this tree on top of home cost.
-    spdlog::info("[heap:print-status-up] psram free={}KB", tree_mem.available_kb);
-#endif
 
     // Find G-code viewer, thumbnail, and gradient background widgets
     gcode_viewer_ = lv_obj_find_by_name(thumbnail_section, "print_gcode_viewer");
@@ -1224,6 +1224,17 @@ lv_obj_t* PrintStatusPanel::create(lv_obj_t* parent) {
     // Initial density + fit recompute is scheduled from on_activate() — running
     // it here is futile because overlay_root_ is HIDDEN until activation, and a
     // hidden subtree has 0-width layout in LVGL (so measurement returns 0).
+
+#if defined(HELIX_PLATFORM_ESP32)
+    // Same [heap:<stage>] shape as the firmware's boot milestones, with what this
+    // tree alone took and how long the UI thread spent building it.
+    const size_t free_after_kb = memory_info_source_().available_kb;
+    spdlog::info("[heap:print-status-up] psram free={}KB, tree {}KB in {}ms", free_after_kb,
+                 free_before_kb > free_after_kb ? free_before_kb - free_after_kb : 0,
+                 std::chrono::duration_cast<std::chrono::milliseconds>(
+                     std::chrono::steady_clock::now() - build_start)
+                     .count());
+#endif
 
     spdlog::debug("[{}] Setup complete!", get_name());
     return overlay_root_;

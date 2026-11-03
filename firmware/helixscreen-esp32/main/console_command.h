@@ -109,8 +109,11 @@ static inline console_cmd console_parse_line(const char* line) {
 }
 
 // A console line as the reader collects it, byte by byte. Room for the longest command
-// (a drag with five full numbers is 34 characters) and then some.
+// (a drag with five full numbers is 34 characters) and then some; a build whose console
+// takes longer lines defines a larger size before including this header.
+#ifndef CONSOLE_LINE_MAX
 #define CONSOLE_LINE_MAX 64
+#endif
 
 typedef struct {
     char buf[CONSOLE_LINE_MAX];

@@ -9,9 +9,10 @@ I/O expander. The board is a config entry, as `boards/ktouch.h` asks: a sibling 
 [`ESP32_PORT.md`](ESP32_PORT.md) holds for it; this page covers what differs, the numbers
 measured for it, and how it is flashed, set up and put back.
 
-**Status:** built and checked on the host and in the `espressif/idf:v5.5.5` container. It has
-not run on a board. The first flash is the test of everything the host cannot see: the
-expander bring-up, the GT911 address, scan-out at 30MHz and the boot heap gates.
+**Status:** running on the owner's board. The expander, the GT911 at 0x5D, touch, WiFi set
+up on the panel and the Moonraker connection all work; scan-out runs at 25MHz (below).
+Scrolling and panel switches are slow: a full-screen render costs 200-560ms, about the
+K-Touch's cost per pixel over 1.5 times the pixels.
 
 ## Key files
 
@@ -62,7 +63,7 @@ before it; how that was checked is under "Measured" below.
 
 | | K-Touch | 7B |
 |---|---|---|
-| Panel | 800x480, pclk 14.8MHz, DE mode | 1024x600, pclk 30MHz, HSYNC 46 / VSYNC 3 / DE 5 / PCLK 7, timing 162/152/48, 45/13/3 |
+| Panel | 800x480, pclk 14.8MHz, DE mode | 1024x600, pclk 25MHz, HSYNC 46 / VSYNC 3 / DE 5 / PCLK 7, timing 162/152/48, 45/13/3 |
 | Data D0-D15 | 17 18 48 47 39 11 12 13 14 15 16 6 7 8 9 10 | 14 38 18 17 10 39 0 45 48 47 21 1 2 42 41 40 |
 | Panel reset, power | GPIO 46 | expander EXIO3 (reset), EXIO6 (LCD_VDD_EN) |
 | Backlight | GPIO 21, LEDC PWM | expander EXIO2 (DISP), on/off only |
@@ -118,9 +119,10 @@ needs. PSRAM takes the size instead: the scan-out framebuffer and the shadow are
 each (768,000 on the K-Touch). The lite board measured 5,925,092 B of PSRAM free with two
 1024x600 framebuffers up, against the one framebuffer and one shadow here.
 
-The risk is scan-out bandwidth, not memory: at 30MHz a line lasts 46.2us against the
-K-Touch's 56.5us, so the bounce refill ISR reads PSRAM at about 44MB/s instead of 28MB/s, on
-the same 80MHz octal PSRAM. Each refill's window is 693us. Whether that holds under a panel
+The risk is scan-out bandwidth, not memory: at 25MHz a line lasts 55.4us against the
+K-Touch's 56.5us, but carries 1024 pixels instead of 800, so the bounce refill ISR reads PSRAM
+at about 37MB/s instead of 28MB/s (44MB/s at Waveshare's 30MHz), on the same 80MHz octal
+PSRAM. Each refill's window is 831us. Whether that holds under a panel
 build or WiFi bring-up is the first thing to read on the board: `[scanout] underruns` and
 `[present] late blit` in the log (chapter 17, Crash recovery and diagnostics). What to do if
 they show is under "On the board: what to measure" below.
@@ -142,19 +144,23 @@ freshness and the build's asset-staleness check.
 
 ## On the board: what to measure
 
-### Scan-out at 30MHz, and the pixel clock to fall back to
+### Scan-out at 25MHz
 
 30MHz is Waveshare's pixel clock for this panel, and the lite board firmware brought the panel
-up at it on the same 80MHz octal PSRAM, so it stays the default. The check is the log over a
+up at it. The firmware runs it at **25MHz**: on the board it shows no flicker, and the same six
+panel switches over the serial console (`tap`, 4s apart) measured full-screen renders of
+217-594ms at 30MHz against 201-557ms at 25MHz (6% less in total), with the presenter's
+`[present] late blit` at the bottom band falling from 2-3ms to under 1ms. Flash and PSRAM
+share one bus, so scan-out's share of it slows every code fetch that misses the cache. The
+render cost itself is CPU, not the bus: lower clocks buy little more. The check is the log over a
 first session of about ten minutes: two minutes idle on the home screen, then every panel
 opened once, a WiFi association (first boot) and a print file list with thumbnails. The
 `[scanout] vsync=... underruns=N (+k/10s)` line prints only in a 10s window that saw new
 underruns; idle must print none, and bursts no more often than the K-Touch's measured few per
 boot (the bounce-buffer comment in `main/board_display.c`).
 
-If idle underruns, or bursts glitch the picture visibly, the knob is `BOARD_LCD_PCLK_HZ` in
-`boards/waveshare_7b.h`, and the fallback value is **25000000**: a 27.3Hz frame, scan-out at
-about 37MB/s instead of 44, and an 831us refill window instead of 693. Only `main/` rebuilds;
+The knob is `BOARD_LCD_PCLK_HZ` in `boards/waveshare_7b.h`. 25000000 gives a 27.3Hz frame,
+scan-out at about 37MB/s instead of 44, and an 831us refill window instead of 693. Only `main/` rebuilds;
 the presenter's beam model (`firmware/helixscreen-esp32/main/lvgl_glue.c#LINE_US_X100`) follows the clock, and the board
 test's 25-60Hz frame check still holds. Below 25MHz the frame drops under 25Hz and the panel
 may flicker; that, more bounce lines (internal SRAM the boot gates need) or 120MHz PSRAM

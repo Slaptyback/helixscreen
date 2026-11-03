@@ -40,7 +40,7 @@ TEST_CASE("ESP32 7B board: the panel is the measured 1024x600 RGB565 at 30 MHz",
     CHECK(f.name == "waveshare-7b");
     CHECK(f.h_res == 1024);
     CHECK(f.v_res == 600);
-    CHECK(f.pclk_hz == 30000000);
+    CHECK(f.pclk_hz == 25000000);
     CHECK(f.hsync_pw == 162);
     CHECK(f.hsync_bp == 152);
     CHECK(f.hsync_fp == 48);

@@ -14,7 +14,11 @@
 
 #define BOARD_LCD_H_RES 1024
 #define BOARD_LCD_V_RES 600
-#define BOARD_LCD_PCLK_HZ 30000000
+// Waveshare runs this panel at 30MHz. 25MHz (27.3Hz frame) shows no flicker on the
+// board and cuts scan-out's share of the PSRAM bus, which flash code fetches share:
+// full-screen renders measured about 6% faster and the presenter's late blit at the
+// bottom band fell from 2-3ms to under 1ms (docs/devel/ESP32_WAVESHARE_7B.md).
+#define BOARD_LCD_PCLK_HZ 25000000
 #define BOARD_LCD_HSYNC_PW 162
 #define BOARD_LCD_HSYNC_BP 152
 #define BOARD_LCD_HSYNC_FP 48

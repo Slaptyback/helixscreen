@@ -14,6 +14,9 @@
 
 #include "firmware/helixscreen-esp32/main/console_command.h"
 
+#include <string>
+#include <vector>
+
 #include "../catch_amalgamated.hpp"
 
 TEST_CASE("Console command: bare words", "[esp32][console]") {
@@ -111,4 +114,48 @@ TEST_CASE("Console command: drag refuses a short, long or out-of-range line", "[
         INFO(line);
         CHECK(console_parse_line(line).kind == CONSOLE_CMD_NONE);
     }
+}
+
+namespace {
+
+// Feeds a whole string; returns the lines that ended, as the reader would parse them.
+std::vector<std::string> feed(console_line* l, const std::string& bytes) {
+    std::vector<std::string> out;
+    for (char c : bytes) {
+        if (console_line_feed(l, static_cast<unsigned char>(c))) {
+            out.emplace_back(l->buf);
+        }
+    }
+    return out;
+}
+
+} // namespace
+
+TEST_CASE("Console line: the longest drag fits whole", "[esp32][console]") {
+    console_line l = {};
+    const auto lines = feed(&l, "drag 32767 32767 32767 32767 10000\n");
+    REQUIRE(lines.size() == 1);
+    CHECK(lines[0] == "drag 32767 32767 32767 32767 10000");
+    CHECK(console_parse_line(lines[0].c_str()).kind == CONSOLE_CMD_DRAG);
+}
+
+TEST_CASE("Console line: a line too long is dropped whole, never cut short", "[esp32][console]") {
+    console_line l = {};
+    const std::string too_long =
+        "drag 100 300 900 300 500" + std::string(CONSOLE_LINE_MAX, ' ') + "\n";
+    CHECK(feed(&l, too_long).empty());
+    const auto next = feed(&l, "snap\n");
+    REQUIRE(next.size() == 1);
+    CHECK(next[0] == "snap");
+}
+
+TEST_CASE("Console line: CR and LF each end a line, and the empty one between is no command",
+          "[esp32][console]") {
+    console_line l = {};
+    const auto lines = feed(&l, "tap 1 2\r\nnotes\n");
+    REQUIRE(lines.size() == 3);
+    CHECK(lines[0] == "tap 1 2");
+    CHECK(lines[1] == "");
+    CHECK(console_parse_line(lines[1].c_str()).kind == CONSOLE_CMD_NONE);
+    CHECK(lines[2] == "notes");
 }

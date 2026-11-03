@@ -34,17 +34,14 @@ static atomic_int s_disp_request = -1;
 // received bytes. Log output keeps writing the same UART as before.
 static void reader_task(void* arg) {
     (void)arg;
-    char line[24];
-    size_t len = 0;
+    console_line line = {0};
     for (;;) {
         uint8_t byte;
         if (uart_read_bytes(CONFIG_ESP_CONSOLE_UART_NUM, &byte, 1, pdMS_TO_TICKS(200)) != 1) {
             continue;
         }
-        const int c = byte;
-        if (c == '\r' || c == '\n') {
-            line[len] = '\0';
-            const console_cmd cmd = console_parse_line(line);
+        if (console_line_feed(&line, byte)) {
+            const console_cmd cmd = console_parse_line(line.buf);
             switch (cmd.kind) {
             case CONSOLE_CMD_SNAP:
                 atomic_store(&s_requested, true);
@@ -73,9 +70,6 @@ static void reader_task(void* arg) {
             case CONSOLE_CMD_NONE:
                 break;
             }
-            len = 0;
-        } else if (len < sizeof(line) - 1) {
-            line[len++] = (char)c;
         }
     }
 }

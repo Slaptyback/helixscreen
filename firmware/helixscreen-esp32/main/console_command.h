@@ -107,3 +107,32 @@ static inline console_cmd console_parse_line(const char* line) {
     }
     return cmd;
 }
+
+// A console line as the reader collects it, byte by byte. Room for the longest command
+// (a drag with five full numbers is 34 characters) and then some.
+#define CONSOLE_LINE_MAX 64
+
+typedef struct {
+    char buf[CONSOLE_LINE_MAX];
+    size_t len;
+    bool overflow; // this line outgrew buf; it is dropped when it ends
+} console_line;
+
+// Feeds one byte. True when a line ended (CR or LF) whole: buf holds it, NUL-ended,
+// for console_parse_line. A line longer than buf is dropped whole when it ends,
+// never parsed cut short: a cut drag can still parse, with other numbers.
+static inline bool console_line_feed(console_line* l, int c) {
+    if (c == '\r' || c == '\n') {
+        const bool whole = !l->overflow;
+        l->buf[whole ? l->len : 0] = '\0';
+        l->len = 0;
+        l->overflow = false;
+        return whole;
+    }
+    if (l->len < sizeof(l->buf) - 1) {
+        l->buf[l->len++] = (char)c;
+    } else {
+        l->overflow = true;
+    }
+    return false;
+}

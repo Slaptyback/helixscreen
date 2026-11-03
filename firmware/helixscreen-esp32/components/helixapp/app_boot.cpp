@@ -1174,3 +1174,21 @@ extern "C" void app_boot_tick(void) {
     }
 #endif
 }
+
+#if HELIX_EXTRA_COMPONENT
+// The printer the screen is set to, for an extra component (app_boot.h). The same keys the
+// connect reads; Config belongs to the UI thread.
+extern "C" void app_boot_moonraker_address(char* host, size_t cap, int* port) {
+    if (cap) {
+        host[0] = '\0';
+    }
+    *port = 0;
+    helix::Config* config = helix::Config::get_instance();
+    if (!config || !cap) {
+        return;
+    }
+    const std::string h = config->get<std::string>(config->df() + "moonraker_host", "");
+    host[h.copy(host, cap - 1)] = '\0';
+    *port = config->get<int>(config->df() + "moonraker_port", 7125);
+}
+#endif

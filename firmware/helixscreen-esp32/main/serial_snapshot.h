@@ -24,6 +24,14 @@ void serial_snapshot_start(void);
 /// Take and stream a requested snapshot. Call from the LVGL thread only.
 void serial_snapshot_poll(void);
 
+#if HELIX_EXTRA_COMPONENT
+/// An image with an extra component (extra_component.h): a typed line this console's grammar
+/// does not know goes to `handler` on the reader task, and `help` to both (console_route_line).
+/// A line longer than CONSOLE_LINE_MAX - 1 (200 in such a build, main/CMakeLists.txt) is
+/// dropped whole, as every console line is. Set it before the reader starts.
+void serial_snapshot_set_extra_handler(void (*handler)(const char* line));
+#endif
+
 #ifdef __cplusplus
 }
 #endif

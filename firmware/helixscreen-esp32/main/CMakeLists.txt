@@ -111,3 +111,10 @@ target_include_directories(${COMPONENT_LIB} SYSTEM PRIVATE
 target_compile_options(${COMPONENT_LIB} PRIVATE
     $<$<COMPILE_LANGUAGE:CXX>:-std=gnu++17>
     $<$<COMPILE_LANGUAGE:CXX>:-Wno-format>)
+
+# An image with an extra component (HELIX_EXTRA_COMPONENT_DIRS, the top CMakeLists.txt) hands
+# the component the console lines this grammar does not know; its lines are longer than this
+# console's own, so the reader collects up to 199 characters (console_command.h) instead of 63.
+if(HELIX_EXTRA_COMPONENT_DIRS)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE CONSOLE_LINE_MAX=200)
+endif()

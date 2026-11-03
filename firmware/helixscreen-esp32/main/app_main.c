@@ -16,6 +16,17 @@
 #include "sdkconfig.h"
 #include "storage_mount.h"
 
+#if HELIX_EXTRA_COMPONENT
+#include "extra_component.h"
+#include "serial_snapshot.h"
+
+// The UI thread's pass: HelixScreen's own, then the extra component's (extra_component.h).
+static void ui_tick_with_extra(void) {
+    app_boot_tick();
+    helix_extra_ui_tick();
+}
+#endif
+
 #if CONFIG_HELIX_NET_HIL
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -59,7 +70,16 @@ void app_main(void) {
     // the real shell. This precedes the network task spawn below so the boot's
     // internal-DRAM allocations (pthread stack, then the RGB bounce DMA) run
     // before WiFi (see lvgl_glue.h).
+#if HELIX_EXTRA_COMPONENT
+    // An extra component (extra_component.h): the console's unknown lines go to it, its UI-thread
+    // work runs after HelixScreen's, and its own thread starts after the UI thread, so the boot's
+    // internal-DRAM gates are claimed first.
+    serial_snapshot_set_extra_handler(helix_extra_console_line);
+    lvgl_glue_start(app_boot_ui, ui_tick_with_extra);
+    helix_extra_start();
+#else
     lvgl_glue_start(app_boot_ui, app_boot_tick);
+#endif
 
 #if CONFIG_HELIX_NET_HIL
     // Network bring-up runs in its own task: the UI must come up

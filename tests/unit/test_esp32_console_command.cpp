@@ -9,7 +9,7 @@
 /**
  * @file test_esp32_console_command.cpp
  * @brief The ESP32 serial console's command grammar (snap, notes, stack, snapline, tap, pwm,
- *        disp, drag).
+ *        disp, drag), and which lines go to an extra component's handler.
  */
 
 #include "firmware/helixscreen-esp32/main/console_command.h"
@@ -163,4 +163,40 @@ TEST_CASE("Console line: CR and LF each end a line, and the empty one between is
     CHECK(lines[1] == "");
     CHECK(console_parse_line(lines[1].c_str()).kind == CONSOLE_CMD_NONE);
     CHECK(lines[2] == "notes");
+}
+
+// An extra component (HELIX_EXTRA_COMPONENT_DIRS, docs/devel/ESP32_WAVESHARE_7B.md) takes the
+// lines this grammar does not know; the console's own words always stay here, a malformed one
+// included, and `help` is answered by both.
+TEST_CASE("Console route: own words stay, the rest goes to the extra handler", "[esp32][console]") {
+    for (const char* own : {"snap", "notes", "stack", "snapline 3", "tap 1 2", "pwm 50", "disp 1",
+                            "drag 1 2 3 4 500"}) {
+        INFO(own);
+        CHECK(console_route_line(own, true) == CONSOLE_ROUTE_OWN);
+        CHECK(console_route_line(own, false) == CONSOLE_ROUTE_OWN);
+    }
+    // A malformed own word is still the console's (ignored, as before), never the extra's.
+    for (const char* malformed :
+         {"tap", "tap 1", "pwm 101", "disp 2", "drag 1 2", "snapline x", "snap ", "stack 1"}) {
+        INFO(malformed);
+        CHECK(console_route_line(malformed, true) == CONSOLE_ROUTE_OWN);
+    }
+    for (const char* other : {"status", "stats", "set printer tcp", "show", "save", "reboot",
+                              "stop 1", "tapx", "snapshot", "dragon", "drag1 2 3 4 5"}) {
+        INFO(other);
+        CHECK(console_route_line(other, true) == CONSOLE_ROUTE_EXTRA);
+        CHECK(console_route_line(other, false) == CONSOLE_ROUTE_NONE);
+    }
+    CHECK(console_route_line("help", true) == CONSOLE_ROUTE_HELP);
+    CHECK(console_route_line("help", false) == CONSOLE_ROUTE_HELP);
+    CHECK(console_route_line("", true) == CONSOLE_ROUTE_NONE);
+    CHECK(console_route_line("", false) == CONSOLE_ROUTE_NONE);
+}
+
+TEST_CASE("Console route: the help line names every own word", "[esp32][console]") {
+    const char* help = CONSOLE_HELP_LINE;
+    for (const char* word : {"snap", "snapline", "notes", "stack", "tap", "pwm", "disp", "drag"}) {
+        INFO(word);
+        CHECK(strstr(help, word) != nullptr);
+    }
 }

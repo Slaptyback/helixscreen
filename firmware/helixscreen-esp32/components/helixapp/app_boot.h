@@ -44,6 +44,12 @@ void app_boot_tick(void);
 // console as "NOTE:" lines, newest first. UI thread only.
 void app_boot_print_notifications(void);
 
+// The printer the screen is set to (Settings, the first-boot portal or the Kconfig seed): its
+// Moonraker host into `host` (empty when none is set) and its port. UI thread only. For an extra
+// component (HELIX_EXTRA_COMPONENT_DIRS) that talks to the same printer; built only in an image
+// that carries one.
+void app_boot_moonraker_address(char* host, size_t cap, int* port);
+
 #ifdef __cplusplus
 }
 #endif

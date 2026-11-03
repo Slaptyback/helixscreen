@@ -30,6 +30,21 @@ static atomic_int s_resend_line = -1;
 static atomic_int s_pwm_request = -1;
 static atomic_int s_disp_request = -1;
 
+#if HELIX_EXTRA_COMPONENT
+// An extra component's console (extra_component.h): the lines this grammar does not know, and
+// `help`, whose own answer the UI thread prints. The build gives this file a longer line
+// (CONSOLE_LINE_MAX, main/CMakeLists.txt), held on the reader's stack.
+static void (*s_extra)(const char* line);
+static atomic_bool s_help_requested;
+#define READER_STACK_BYTES (2560 + 256) // the longer line, and the handler's call
+
+void serial_snapshot_set_extra_handler(void (*handler)(const char* line)) {
+    s_extra = handler;
+}
+#else
+#define READER_STACK_BYTES 2560
+#endif
+
 // Reads the console UART through its driver: without one, nothing delivers
 // received bytes. Log output keeps writing the same UART as before.
 static void reader_task(void* arg) {
@@ -41,6 +56,18 @@ static void reader_task(void* arg) {
             continue;
         }
         if (console_line_feed(&line, byte)) {
+#if HELIX_EXTRA_COMPONENT
+            const console_route route = console_route_line(line.buf, s_extra != NULL);
+            if (route == CONSOLE_ROUTE_HELP) {
+                atomic_store(&s_help_requested, true);
+            }
+            if ((route == CONSOLE_ROUTE_EXTRA || route == CONSOLE_ROUTE_HELP) && s_extra) {
+                s_extra(line.buf);
+            }
+            if (route != CONSOLE_ROUTE_OWN) {
+                continue;
+            }
+#endif
             const console_cmd cmd = console_parse_line(line.buf);
             switch (cmd.kind) {
             case CONSOLE_CMD_SNAP:
@@ -85,7 +112,7 @@ void serial_snapshot_start(void) {
         ESP_LOGW(TAG, "console UART driver unavailable; snapshots unavailable");
         return;
     }
-    if (xTaskCreate(reader_task, "snap_rx", 2560, NULL, 1, NULL) != pdPASS) {
+    if (xTaskCreate(reader_task, "snap_rx", READER_STACK_BYTES, NULL, 1, NULL) != pdPASS) {
         ESP_LOGW(TAG, "no memory for the console reader; snapshots unavailable");
     }
 }
@@ -181,6 +208,11 @@ static size_t line_count(void) {
 }
 
 void serial_snapshot_poll(void) {
+#if HELIX_EXTRA_COMPONENT
+    if (atomic_exchange(&s_help_requested, false)) {
+        printf("%s\n", CONSOLE_HELP_LINE);
+    }
+#endif
     if (atomic_exchange(&s_stack_requested, false)) {
         // The high-water mark is the least free stack since boot, so it covers
         // every screen drawn so far, not just the one showing now.

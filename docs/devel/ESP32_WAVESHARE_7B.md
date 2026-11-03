@@ -311,6 +311,47 @@ python -m esptool --chip esp32s3 -p /dev/cu.usbmodem<serial> -b 460800 write-fla
 The merged image carries an empty `nvs`, so the lite firmware's own settings are entered again
 after it; the backup keeps them.
 
+## An extra component: the Rosetta edge
+
+The image can carry a component from outside this tree, with a console and a thread of its own.
+Rosetta Hub's lane manager (its "edge", in the Rosetta Hub repository under `edge/esp32/idf`) is
+the one built this way, for the 7B: the lane hardware's driver beside the screen, on one board.
+
+**The hook.** `HELIX_EXTRA_COMPONENT_DIRS` is a cache variable of the top `CMakeLists.txt`, empty
+by default; each folder it names is a component, or a folder of components, added to the build:
+
+```bash
+idf.py -B build-waveshare_7b -DSDKCONFIG=build-waveshare_7b/sdkconfig -DHELIX_BOARD=waveshare_7b \
+       -DHELIX_EXTRA_COMPONENT_DIRS=/path/to/components build
+```
+
+With it, `main` links each such component and `main` and `helixapp` compile with
+`HELIX_EXTRA_COMPONENT=1`, which switches on three calls (`main/extra_component.h`); the
+component defines them:
+
+| Function | Called from | For |
+|------|------|------|
+| `helix_extra_start()` | `app_main`, right after the UI thread is created | its own thread (a PSRAM stack, `PsramThreadStackScope`); the boot's internal-DRAM gates are claimed first |
+| `helix_extra_ui_tick()` | the UI thread, each render-loop pass after `app_boot_tick()` | flash (NVS) and the app's settings: a thread with a PSRAM stack must not run while a flash operation has the cache off; `app_boot_moonraker_address()` gives the printer the screen is set to |
+| `helix_extra_console_line(line)` | the console reader task | a typed line this console's grammar does not know, and `help` |
+
+Without the variable nothing of it is compiled: the K-Touch image built after the hook has a
+stripped ELF byte-identical to the one built before it.
+
+**The console.** `console_route_line()` (`main/console_command.h`) keeps this console's words
+(`snap`, `snapline`, `notes`, `stack`, `tap`, `drag`, `pwm`, `disp`, a malformed one too) here,
+sends every other line to the extra handler, and sends `help` to both; this console answers it
+with one `screen console:` line from the UI thread. With an extra component `main` builds with
+`CONSOLE_LINE_MAX=200` (`main/CMakeLists.txt`; 64 without), so the reader's collector
+(`console_line_feed`) holds a line of up to 199 characters and drops a longer one whole, as it
+does every line, and its task gets 256 bytes more stack. The handler runs on the reader's small stack:
+it copies the line and returns, and the component answers from its own thread on the same console.
+
+**The Rosetta edge's own side** (its priority above the UI and touch tasks, its settings in NVS
+through the UI thread, its memory in PSRAM, its log lines) is described in Rosetta Hub's
+`<rosetta-hub>/docs/dev/lite-screen-image.md`. Its statics go to PSRAM through ESP-IDF's `extram_bss` scheme, so
+the image's `.dram0.bss` and `.dram0.data` stay under `size_budget.json`'s ceilings.
+
 ## Gates
 
 The K-Touch's gates (`ESP32_PORT.md`) cover the 7B, and `check_esp32_size.py` reads the same
@@ -323,3 +364,4 @@ are the K-Touch's. The host tests:
 | `test_esp32_board_waveshare_7b.cpp` (`[esp32_board]`) | The 7B's measured table, its expander lines and start byte, the invariants, and its internal buffers within the K-Touch's |
 | `test_esp32_io_expander_ch32v003.cpp` (`[ch32v003]`) | The driver against a recording I2C stand-in: init, whole-byte writes, a failed write, refused lines, inputs, ADC, PWM |
 | `tests/python/test_esp32_board.py` | The header reader, the picture box per board, per-board renditions, staleness on a header change |
+| `test_esp32_console_command.cpp` (`[console]`) | The console's grammar, and `console_route_line()`: own words stay, the rest and `help` go to an extra component |

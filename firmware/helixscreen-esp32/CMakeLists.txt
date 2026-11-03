@@ -23,6 +23,15 @@ if(NOT EXISTS "${CMAKE_CURRENT_LIST_DIR}/boards/${HELIX_BOARD}.h")
     message(FATAL_ERROR "No board header boards/${HELIX_BOARD}.h for HELIX_BOARD=${HELIX_BOARD}")
 endif()
 
+# Extra components from outside this tree, each folder a component or a folder of components:
+# `idf.py -DHELIX_EXTRA_COMPONENT_DIRS=/path/to/components`. The image then calls the three
+# functions of main/extra_component.h, which they define; empty (the default) builds the image
+# exactly as before. One cache entry per build directory, like HELIX_BOARD.
+set(HELIX_EXTRA_COMPONENT_DIRS "" CACHE STRING "Folders of extra components built into the image (main/extra_component.h)")
+if(HELIX_EXTRA_COMPONENT_DIRS)
+    list(APPEND EXTRA_COMPONENT_DIRS ${HELIX_EXTRA_COMPONENT_DIRS})
+endif()
+
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 # fmt's locale support references std::locale from every object that formats a
 # float, and one reference links all of libstdc++'s facets. No format string here
@@ -45,6 +54,35 @@ idf_build_set_property(HELIX_VERSION_MINOR "${CMAKE_MATCH_2}")
 idf_build_set_property(HELIX_VERSION_PATCH "${CMAKE_MATCH_3}")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${HELIX_VERSION_FILE}")
 project(helixscreen_esp32)
+
+# The extra components (above): main links them and, with helixapp, compiles its side of the
+# hook (HELIX_EXTRA_COMPONENT: the start call, the UI-thread pass, the console's extra handler,
+# app_boot_moonraker_address).
+if(HELIX_EXTRA_COMPONENT_DIRS)
+    idf_build_get_property(helix_components BUILD_COMPONENTS)
+    idf_component_get_property(helix_main_lib main COMPONENT_LIB)
+    idf_component_get_property(helix_app_lib helixapp COMPONENT_LIB)
+    set(helix_extra_found "")
+    foreach(component ${helix_components})
+        idf_component_get_property(component_dir ${component} COMPONENT_DIR)
+        get_filename_component(component_dir "${component_dir}" REALPATH)
+        foreach(extra_dir ${HELIX_EXTRA_COMPONENT_DIRS})
+            get_filename_component(extra_dir "${extra_dir}" REALPATH)
+            string(FIND "${component_dir}/" "${extra_dir}/" at)
+            if(at EQUAL 0)
+                idf_component_get_property(component_lib ${component} COMPONENT_LIB)
+                target_link_libraries(${helix_main_lib} PRIVATE ${component_lib})
+                list(APPEND helix_extra_found ${component})
+            endif()
+        endforeach()
+    endforeach()
+    if(NOT helix_extra_found)
+        message(FATAL_ERROR "HELIX_EXTRA_COMPONENT_DIRS names no component: ${HELIX_EXTRA_COMPONENT_DIRS}")
+    endif()
+    message(STATUS "Extra components: ${helix_extra_found}")
+    target_compile_definitions(${helix_main_lib} PRIVATE HELIX_EXTRA_COMPONENT=1)
+    target_compile_definitions(${helix_app_lib} PRIVATE HELIX_EXTRA_COMPONENT=1)
+endif()
 
 # The ELF's SHA256 beside the image. A crash prints the first nine hex digits of the
 # flashed ELF's hash ("ELF file SHA256:"), and symbolizing is only exact against that

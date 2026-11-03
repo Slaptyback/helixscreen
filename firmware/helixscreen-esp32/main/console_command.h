@@ -143,3 +143,40 @@ static inline bool console_line_feed(console_line* l, int c) {
     }
     return false;
 }
+
+// Where a typed line goes when the image carries an extra component with a console of its own
+// (HELIX_EXTRA_COMPONENT, serial_snapshot.c): this console's own words stay here, `help` is
+// answered by both, every other line goes to the extra handler.
+typedef enum {
+    CONSOLE_ROUTE_NONE,  // nothing to do (an empty line; any unknown line without an extra)
+    CONSOLE_ROUTE_OWN,   // this grammar's word, well formed or not (console_parse_line)
+    CONSOLE_ROUTE_EXTRA, // the extra component's line
+    CONSOLE_ROUTE_HELP,  // `help`: this console's words, and the extra's own help
+} console_route;
+
+// The one-line answer to `help` for this console's own words.
+#define CONSOLE_HELP_LINE                                                                          \
+    "screen console: snap | snapline N | notes | stack | tap X Y | drag X1 Y1 X2 Y2 MS | pwm N | " \
+    "disp 0|1"
+
+static inline console_route console_route_line(const char* line, bool has_extra) {
+    static const char* const own[] = {"snap", "snapline", "notes", "stack",
+                                      "tap",  "pwm",      "disp",  "drag"};
+    if (line[0] == '\0') {
+        return CONSOLE_ROUTE_NONE;
+    }
+    // The first word, as far as the first space.
+    size_t word = 0;
+    while (line[word] != '\0' && line[word] != ' ') {
+        ++word;
+    }
+    for (size_t i = 0; i < sizeof(own) / sizeof(own[0]); ++i) {
+        if (strlen(own[i]) == word && strncmp(line, own[i], word) == 0) {
+            return CONSOLE_ROUTE_OWN;
+        }
+    }
+    if (word == 4 && strncmp(line, "help", 4) == 0 && line[4] == '\0') {
+        return CONSOLE_ROUTE_HELP;
+    }
+    return has_extra ? CONSOLE_ROUTE_EXTRA : CONSOLE_ROUTE_NONE;
+}

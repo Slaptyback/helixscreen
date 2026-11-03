@@ -143,8 +143,13 @@ TEST_CASE("Console line: a line too long is dropped whole, never cut short", "[e
     console_line l = {};
     const std::string too_long =
         "drag 100 300 900 300 500" + std::string(CONSOLE_LINE_MAX, ' ') + "\n";
-    CHECK(feed(&l, too_long).empty());
+    CHECK(feed(&l, too_long.substr(0, too_long.size() - 1)).empty());
+    CHECK_FALSE(l.dropped);
+    CHECK(feed(&l, "\n").empty());
+    // The byte that ended it says so, so the reader can answer the line.
+    CHECK(l.dropped);
     const auto next = feed(&l, "snap\n");
+    CHECK_FALSE(l.dropped);
     REQUIRE(next.size() == 1);
     CHECK(next[0] == "snap");
 }

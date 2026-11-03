@@ -119,14 +119,18 @@ typedef struct {
     char buf[CONSOLE_LINE_MAX];
     size_t len;
     bool overflow; // this line outgrew buf; it is dropped when it ends
+    bool dropped;  // the byte just fed ended a line too long for buf
 } console_line;
 
 // Feeds one byte. True when a line ended (CR or LF) whole: buf holds it, NUL-ended,
 // for console_parse_line. A line longer than buf is dropped whole when it ends,
-// never parsed cut short: a cut drag can still parse, with other numbers.
+// never parsed cut short: a cut drag can still parse, with other numbers. The byte
+// that ends a dropped line sets `dropped`, so the reader can still answer it.
 static inline bool console_line_feed(console_line* l, int c) {
+    l->dropped = false;
     if (c == '\r' || c == '\n') {
         const bool whole = !l->overflow;
+        l->dropped = !whole;
         l->buf[whole ? l->len : 0] = '\0';
         l->len = 0;
         l->overflow = false;

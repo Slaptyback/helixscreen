@@ -71,6 +71,11 @@ static void reader_task(void* arg) {
                 break;
             }
         }
+        // Every typed line gets an answer, a dropped one included.
+        if (line.dropped) {
+            // No formatting: this task runs on a small stack.
+            fputs("console: line too long, dropped\n", stdout);
+        }
     }
 }
 

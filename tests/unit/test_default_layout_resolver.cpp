@@ -98,6 +98,27 @@ TEST_CASE("resolver: grid-qualified key beats the bare tier key", "[default_layo
     require_cell(resolve(table, "medium", {}, 12, 8), "printer_image", 0, 0, 4, 4);
 }
 
+TEST_CASE("resolver: a grid-qualified key set to null leaves a slot off that grid",
+          "[default_layout_resolver]") {
+    const json table = parse(R"json({"anchors": [
+      {"slot": "strip",
+       "placements": {"medium": {"col": 0, "row": 0, "colspan": 4, "rowspan": 2},
+                      "medium@14x8": null},
+       "alternatives": [{"cells": [{"candidates": ["ams"], "at": [0, 0, 4, 2]}]}]},
+      {"id": "printer_image", "placements": {
+         "medium": {"col": 4, "row": 0, "colspan": 4, "rowspan": 4}}}]})json");
+    const CapabilitySnapshot caps{{{"ams_slot_count", 4}}};
+
+    const auto on_grid = resolve(table, "medium", caps, 14, 8);
+    REQUIRE(on_grid.ok);
+    CHECK(placed_entry(on_grid, "ams") == nullptr);
+    CHECK(is_disabled(on_grid, "ams"));
+    // Only the slot drops out: the anchor still lands from its tier key.
+    require_cell(on_grid, "printer_image", 4, 0, 4, 4);
+
+    require_cell(resolve(table, "medium", caps, 12, 8), "ams", 0, 0, 4, 2);
+}
+
 TEST_CASE("resolver: tier fallback chains", "[default_layout_resolver]") {
     SECTION("micro falls to tiny, then small") {
         const json t1 = parse(R"json({"anchors": [{"id": "clock", "placements": {

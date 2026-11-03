@@ -592,15 +592,19 @@ The three shipped tables are the base (landscape), `variants.ultrawide` (1480x32
 the fallback warning above for why leaving one out is dangerous rather than merely terse.
 `variants.ultrawide` authors `tiny` and `small` only, the tiers an ultrawide strip reaches
 (`micro` inherits `tiny`). The xxlarge landscape table is authored on the 12x7-cell grid
-(portrait xxlarge is 14 tracks wide). Four grids carry grid-qualified tables of their own:
+(portrait xxlarge is 14 tracks wide). Five grids carry grid-qualified tables of their own:
 the 320x240 micro panel (`micro@8x6`), the two ultratall portrait strips, 320x1480
 (`tiny@8x34`) and 440x1920 (`small@10x44`), and the 1080x2400 portrait panel
 (`xxlarge@14x32`), whose eight rows past the 14x24 table hold a taller temperature graph and
-a declared empty block.
+a declared empty block. The 1024x600 large panel measures 14x10 when its content box falls
+short of eight cells (the Waveshare 7B), and `large@14x10` lays it out in three bands: every
+nozzle and the bed in one `nozzle_temps` band beside the fans; the AMS tile (the
+`multi_material` slot) beside the temperature graph; print status, the bed mesh, one
+`ENV_FIL` readout and notifications along the bottom.
 
-What every table shares: notifications in the top-right corner; temperatures, fans and the
-spool slot (the AMS tile, or a pair of `ENV_FIL` readouts) beside the printer image;
-print_status always placed. Micro (480x272) puts print_status (4x2 cells) beside the
+What every table shares, `large@14x10` aside: notifications in the top-right corner;
+temperatures, fans and the spool slot (the AMS tile, or a pair of `ENV_FIL` readouts) beside
+the printer image; print_status always placed. Micro (480x272) puts print_status (4x2 cells) beside the
 temperature graph (2x2); medium keeps the graph and leaves tips off; the ultrawide strips
 are two bands, the image, an empty span and the readout cluster on top, print_status and
 the graph sharing the bottom half and half.
@@ -686,7 +690,9 @@ switches off printer_image and fan_stack so print_status can be two cells tall (
 no room for its progress ring) under a top row of nozzle, bed, one `ENV_FIL` readout and
 notifications in the corner; 480x272 keeps both. Every entry with a bare key for the tier
 needs a grid-qualified placement or a place in that list, or it inherits the bare key's
-coordinates off the smaller grid. The "every measured grid is covered or declared empty" case
+coordinates off the smaller grid. A slot whose bare-tier region has no room on that grid
+takes `null` as its grid-qualified placement (`"large@14x10": null` on `tool_strip`), which
+leaves it off that grid; its candidates are reported disabled. The "every measured grid is covered or declared empty" case
 in `test_default_layout.cpp` resolves each measured grid with every gate open, every gate
 open but no AMS, and every gate closed. With gates open the empty tracks must be exactly the
 grid's declared `gaps`; with gates closed an empty track must be a declared gap or a slot cell

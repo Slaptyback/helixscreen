@@ -1682,8 +1682,9 @@ TEST_CASE("default_layout: every grid-qualified table fits the grid it names",
 
             std::vector<AnchorRect> placed;
             for (const auto& anchor : (*table)["anchors"]) {
-                if (!anchor.contains("placements") || !anchor["placements"].contains(key)) {
-                    continue;
+                if (!anchor.contains("placements") || !anchor["placements"].contains(key) ||
+                    anchor["placements"][key].is_null()) {
+                    continue; // null: the entry stays off this grid
                 }
                 const auto& p = anchor["placements"][key];
                 if (anchor.contains("slot")) {
@@ -2029,6 +2030,9 @@ TEST_CASE("default_layout: every shipped slot alternative stays inside its regio
             REQUIRE(entry.contains("alternatives"));
             REQUIRE_FALSE(entry["alternatives"].empty());
             for (auto key = entry["placements"].begin(); key != entry["placements"].end(); ++key) {
+                if (key.value().is_null()) {
+                    continue; // the slot has no region on this grid
+                }
                 const AnchorRect region = rect_of("slot:" + slot, key.value());
                 bool any_fits = false;
                 for (const auto& alt : entry["alternatives"]) {
@@ -2257,7 +2261,7 @@ TEST_CASE("default_layout: every shipped slot stays empty with every gate closed
                 }
                 const std::string key = helix::layout::choose_placement_key(
                     entry["placements"], static_cast<UiBreakpoint>(bp), g.cols, g.rows);
-                if (key.empty()) {
+                if (key.empty() || entry["placements"][key].is_null()) {
                     continue;
                 }
                 const AnchorRect region = rect_of("region", entry["placements"][key]);
@@ -2503,6 +2507,13 @@ const std::vector<Persona> kPersonas = {
       {"fan_stack", 42, 0, 2, 2}, {"notifications", 44, 0, 2, 2}, {"filament", 44, 2, 2, 2},
       {"led", 42, 2, 2, 2}, {"print_status", 0, 4, 23, 6}, {"temp_graph", 23, 4, 23, 6}},
      {"ams", "tips"}},
+    {"snapmaker_u1 on a 14x10 large grid: every nozzle on top, the filament unit beside the graph",
+     "large", 14, 10, {},
+     {{"ams_slot_count", 10}, {"filament_sensor_count", 1}, {"printer_has_bed_mesh", 1}},
+     {{"printer_image", 0, 0, 4, 6}, {"nozzle_temps", 4, 0, 8, 2}, {"fan_stack", 12, 0, 2, 2},
+      {"ams", 4, 2, 6, 4}, {"temp_graph", 10, 2, 4, 4}, {"print_status", 0, 6, 8, 4},
+      {"bed_mesh_tile", 8, 6, 4, 4}, {"filament", 12, 6, 2, 2}, {"notifications", 12, 8, 2, 2}},
+     {"temperature", "bed_temperature", "tool_switcher", "tips"}},
     {"ultratall 440x1920: notifications in the corner, the bed mesh below the graph",
      "small", 10, 44, {"portrait"},
      {{"led_controllable", 1}, {"filament_sensor_count", 1}, {"printer_has_bed_mesh", 1}},

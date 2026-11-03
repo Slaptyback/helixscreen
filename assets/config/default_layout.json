@@ -1,5 +1,5 @@
 {
-  "_comment": "Default home layouts, in half-cell tracks (TRACKS_PER_CELL = 2), authored per tier against the square-cell track counts. Placement keys are a tier (micro, tiny, small, medium, large, xlarge, xxlarge; include/ui_breakpoint.h) or a tier on one measured grid ('<tier>@<cols>x<rows>'), which wins over the bare tier on that grid. 'anchors' is the landscape table; 'variants' holds per-layout tables keyed by LayoutManager::variant_chain(). A fixed anchor sits where its key says. A 'slot' fills its region with the first alternative that fits and whose lead cell has a qualifying candidate (gate open, every 'requires' subject non-zero, not already placed); the last alternative is taken whenever it fits. Each cell takes the first qualifying candidate of its list, so cells sharing a list fill in the order they are written and any cell left over stays empty; slots resolve in table order. 'at' is [col, row, colspan, rowspan] relative to the region. Candidate lists hold only hardware- or capability-gated widgets, so a printer without the hardware gets an empty cell, never a stand-in. Widgets not placed are auto-placed at their registry default_enabled, so 'disabled' switches a default-enabled widget off where a tier has no room for it. 'gaps' lists, per placement key, the [col, row, colspan, rowspan] blocks left empty on purpose: every track is a tile, a declared gap, or a slot cell with no qualifying candidate (tests/unit/test_default_layout.cpp coverage case). The resolver does not read 'gaps'.",
+  "_comment": "Default home layouts, in half-cell tracks (TRACKS_PER_CELL = 2), authored per tier against the square-cell track counts. Placement keys are a tier (micro, tiny, small, medium, large, xlarge, xxlarge; include/ui_breakpoint.h) or a tier on one measured grid ('<tier>@<cols>x<rows>'), which wins over the bare tier on that grid; a key set to null leaves that anchor or slot off that grid. 'anchors' is the landscape table; 'variants' holds per-layout tables keyed by LayoutManager::variant_chain(). A fixed anchor sits where its key says. A 'slot' fills its region with the first alternative that fits and whose lead cell has a qualifying candidate (gate open, every 'requires' subject non-zero, not already placed); the last alternative is taken whenever it fits. Each cell takes the first qualifying candidate of its list, so cells sharing a list fill in the order they are written and any cell left over stays empty; slots resolve in table order. 'at' is [col, row, colspan, rowspan] relative to the region. Candidate lists hold only hardware- or capability-gated widgets, so a printer without the hardware gets an empty cell, never a stand-in. Widgets not placed are auto-placed at their registry default_enabled, so 'disabled' switches a default-enabled widget off where a tier has no room for it. 'gaps' lists, per placement key, the [col, row, colspan, rowspan] blocks left empty on purpose: every track is a tile, a declared gap, or a slot cell with no qualifying candidate (tests/unit/test_default_layout.cpp coverage case). The resolver does not read 'gaps'.",
   "candidate_lists": {
     "ENV_FIL": [
       "filament",
@@ -52,6 +52,12 @@
           "row": 0,
           "colspan": 4,
           "rowspan": 4
+        },
+        "large@14x10": {
+          "col": 0,
+          "row": 0,
+          "colspan": 4,
+          "rowspan": 6
         },
         "xlarge": {
           "col": 0,
@@ -206,6 +212,12 @@
           "colspan": 2,
           "rowspan": 2
         },
+        "large@14x10": {
+          "col": 12,
+          "row": 0,
+          "colspan": 2,
+          "rowspan": 2
+        },
         "xlarge": {
           "col": 12,
           "row": 0,
@@ -256,6 +268,12 @@
         "large": {
           "col": 14,
           "row": 0,
+          "colspan": 2,
+          "rowspan": 2
+        },
+        "large@14x10": {
+          "col": 12,
+          "row": 8,
           "colspan": 2,
           "rowspan": 2
         },
@@ -315,6 +333,12 @@
           "colspan": 8,
           "rowspan": 4
         },
+        "large@14x10": {
+          "col": 0,
+          "row": 6,
+          "colspan": 8,
+          "rowspan": 4
+        },
         "xlarge": {
           "col": 0,
           "row": 4,
@@ -350,6 +374,12 @@
           "colspan": 4,
           "rowspan": 4
         },
+        "large@14x10": {
+          "col": 10,
+          "row": 2,
+          "colspan": 4,
+          "rowspan": 4
+        },
         "xlarge": {
           "col": 12,
           "row": 6,
@@ -365,6 +395,45 @@
       }
     },
     {
+      "id": "nozzle_temps",
+      "placements": {
+        "large@14x10": {
+          "col": 4,
+          "row": 0,
+          "colspan": 8,
+          "rowspan": 2
+        }
+      }
+    },
+    {
+      "slot": "multi_material",
+      "placements": {
+        "large@14x10": {
+          "col": 4,
+          "row": 2,
+          "colspan": 6,
+          "rowspan": 4
+        }
+      },
+      "alternatives": [
+        {
+          "cells": [
+            {
+              "candidates": [
+                "ams"
+              ],
+              "at": [
+                0,
+                0,
+                6,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slot": "tool_strip",
       "placements": {
         "large": {
@@ -373,6 +442,7 @@
           "colspan": 8,
           "rowspan": 2
         },
+        "large@14x10": null,
         "xlarge": {
           "col": 8,
           "row": 2,
@@ -440,6 +510,12 @@
           "col": 8,
           "row": 0,
           "colspan": 4,
+          "rowspan": 2
+        },
+        "large@14x10": {
+          "col": 12,
+          "row": 6,
+          "colspan": 2,
           "rowspan": 2
         },
         "xlarge": {
@@ -676,6 +752,12 @@
           "colspan": 4,
           "rowspan": 4
         },
+        "large@14x10": {
+          "col": 8,
+          "row": 6,
+          "colspan": 4,
+          "rowspan": 4
+        },
         "xlarge": {
           "col": 8,
           "row": 6,
@@ -751,7 +833,12 @@
     "small": [
       "temp_graph"
     ],
-    "medium": []
+    "medium": [],
+    "large@14x10": [
+      "temperature",
+      "bed_temperature",
+      "tool_switcher"
+    ]
   },
   "gaps": {
     "large": [

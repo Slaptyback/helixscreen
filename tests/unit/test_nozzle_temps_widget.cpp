@@ -60,10 +60,11 @@ TEST_CASE("NozzleTempsWidget: default rowspan is two cells (1x2 preferred)",
     REQUIRE(def->colspan == 2);
     REQUIRE(def->rowspan == 4);
 
-    // Can scale from one cell to 2x3 cells (supports the compact and 2x1 layouts)
+    // Scales from one cell to 4x3 cells: the compact and 2x1 layouts, and a
+    // wide top-row band that holds two columns of long labels.
     REQUIRE(def->effective_min_colspan() == 2);
     REQUIRE(def->effective_min_rowspan() == 2);
-    REQUIRE(def->effective_max_colspan() == 4);
+    REQUIRE(def->effective_max_colspan() == 8);
     REQUIRE(def->effective_max_rowspan() == 6);
 }
 

@@ -60,6 +60,7 @@
 #include "print_status_layout_decision.h"
 #include "print_status_preview_decision.h"
 #include "printer_state.h"
+#include "rosetta_stop.h"
 #include "runtime_config.h"
 #include "settings_manager.h"
 #include "static_panel_registry.h"
@@ -554,6 +555,10 @@ void PrintStatusPanel::init_subjects() {
         spdlog::warn("[{}] init_subjects() called twice - ignoring", get_name());
         return;
     }
+
+    // The page binds Rosetta's STOP subjects (its header button, the lanes row's line and
+    // visibility); a binding to a subject not registered yet never applies.
+    helix::rosetta::init_subjects();
 
     // Initialize all subjects with default values
     // Note: Display filename is now handled by ActivePrintMediaManager via print_display_filename

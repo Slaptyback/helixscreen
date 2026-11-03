@@ -205,7 +205,7 @@
                 style_pad_right="#space_md" style_pad_top="#space_xs" style_pad_gap="#space_sm" flex_flow="row"
                 style_flex_cross_place="center" scrollable="false" clickable="true">
           <event_cb trigger="clicked" callback="on_print_status_lanes"/>
-          <bind_flag_if cond="ams_slot_count eq 0 and rosetta_stop_absent eq 1" flag="hidden"/>
+          <bind_flag_if cond="ui_breakpoint lt 3 or (ams_slot_count eq 0 and rosetta_stop_absent eq 1)" flag="hidden"/>
           <ams_mini_status name="print_status_lanes" height="100%" flex_grow="1" card="false" clickable="false"/>
           <!-- What came of Rosetta's STOP (the header's STOP button sends it). -->
           <text_tiny name="rosetta_stop_line"

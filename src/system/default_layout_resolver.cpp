@@ -447,9 +447,21 @@ class Resolver {
     std::map<std::string, int> consulted_;
 };
 
+// The table itself, as FNV-1a over its JSON: a default resolved from an older table
+// then differs, so a layout the user never edited follows the table it ships with.
+std::string table_hash(const json& table) {
+    uint64_t h = 1469598103934665603ULL;
+    for (const unsigned char c : table.dump()) {
+        h = (h ^ c) * 1099511628211ULL;
+    }
+    char buf[17];
+    std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(h));
+    return buf;
+}
+
 std::string make_signature(std::string_view tier, int cols, int rows,
                            const std::vector<std::string>& chain, std::string_view preset,
-                           const std::map<std::string, int>& consulted) {
+                           const std::map<std::string, int>& consulted, const std::string& table) {
     std::string sig(tier);
     sig += '|' + std::to_string(cols) + '|' + std::to_string(rows) + '|';
     for (size_t i = 0; i < chain.size(); ++i) {
@@ -463,6 +475,8 @@ std::string make_signature(std::string_view tier, int cols, int rows,
         sig += (first ? "" : ",") + name + '=' + std::to_string(value);
         first = false;
     }
+    sig += "|table=";
+    sig += table;
     return sig;
 }
 
@@ -475,7 +489,7 @@ ResolvedDefault resolve_default_layout(const json& table, const json* overlay,
     ResolvedDefault out;
     const int bp = breakpoint_from_name(std::string(tier).c_str());
     if (!table.is_object() || bp < 0) {
-        out.signature = make_signature(tier, cols, rows, variant_chain, preset, {});
+        out.signature = make_signature(tier, cols, rows, variant_chain, preset, {}, "");
         return out;
     }
 
@@ -531,7 +545,8 @@ ResolvedDefault resolve_default_layout(const json& table, const json* overlay,
 
     out.placed = r.take_placed();
     out.disabled = r.disabled();
-    out.signature = make_signature(tier, cols, rows, variant_chain, preset, r.consulted());
+    out.signature =
+        make_signature(tier, cols, rows, variant_chain, preset, r.consulted(), table_hash(doc));
     out.ok = !out.placed.empty();
     spdlog::debug("[DefaultLayoutResolver] tier={} grid={}x{} table={} placed={} disabled={} "
                   "signature={}",

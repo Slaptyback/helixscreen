@@ -509,6 +509,14 @@ TEST_CASE("resolver: signature tracks exactly the consulted subjects",
               a.signature);
         CHECK(resolve(table, "medium", base, 12, 8, nullptr, {}, "ad5x").signature != a.signature);
     }
+    SECTION("the table itself is part of it") {
+        // A layout the user never edited is stamped with this signature, so a table that
+        // ships changed (a widget dropped from the defaults) must re-resolve it.
+        json changed = table;
+        changed["disabled"]["medium"] = json::array({"clock"});
+        CHECK(resolve(changed, "medium", base).signature != a.signature);
+        CHECK(resolve(json(table), "medium", base).signature == a.signature);
+    }
     SECTION("a requires subject is consulted") {
         const CapabilitySnapshot s0{{{"led_controllable", 1}, {"printer_has_spoolman", 0}}};
         const CapabilitySnapshot s1{{{"led_controllable", 1}, {"printer_has_spoolman", 1}}};

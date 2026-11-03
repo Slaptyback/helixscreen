@@ -8,7 +8,8 @@
  * The header carries exactly one configured action: the icon-only action
  * (folder icon, on_print_status_files) that opens print select during an active
  * print, where starting a print stays blocked by print_select_can_print
- * (prestonbrown/helixscreen#1395). The primary action button stays unconfigured.
+ * (prestonbrown/helixscreen#1395). The primary action button is Rosetta's STOP,
+ * hidden until Rosetta's printer plugin reports.
  *
  * An unconfigured primary shown during a print is an empty primary-coloured
  * pill, so the tests drive the real panel through every print state and
@@ -163,12 +164,14 @@ TEST_CASE("print_status_panel.xml passes no action-button props to header_bar",
         REQUIRE(tag_end != std::string::npos);
         const std::string tag = xml.substr(tag_start, tag_end - tag_start);
 
-        // Primary slot bare: none of its props appear (the `_2` spellings do not
-        // match these searches because a `=` or `_2` follows the prefix).
-        CHECK(tag.find("action_button_icon=") == std::string::npos);
-        CHECK(tag.find("action_button_text=") == std::string::npos);
-        CHECK(tag.find("action_button_callback=") == std::string::npos);
-        CHECK(tag.find("hide_action_button=") == std::string::npos);
+        // The primary slot is Rosetta's STOP (rosetta_stop.h), configured whole so it
+        // can never show as an empty pill: its text, icon and callback, and hidden
+        // until Rosetta's printer plugin reports.
+        CHECK(tag.find("action_button_text=\"STOP\"") != std::string::npos);
+        CHECK(tag.find("action_button_icon=\"alert_octagon\"") != std::string::npos);
+        CHECK(tag.find("action_button_callback=\"on_rosetta_stop\"") != std::string::npos);
+        CHECK(tag.find("action_button_hidden_subject=\"rosetta_stop_absent\"") !=
+              std::string::npos);
 
         // The icon-only action fully configured as the Files entry.
         CHECK(tag.find("hide_action_icon=\"false\"") != std::string::npos);

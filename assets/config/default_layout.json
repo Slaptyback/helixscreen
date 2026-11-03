@@ -365,35 +365,6 @@
       }
     },
     {
-      "id": "tips",
-      "placements": {
-        "small": {
-          "col": 0,
-          "row": 8,
-          "colspan": 10,
-          "rowspan": 2
-        },
-        "large": {
-          "col": 0,
-          "row": 8,
-          "colspan": 8,
-          "rowspan": 2
-        },
-        "xlarge": {
-          "col": 0,
-          "row": 8,
-          "colspan": 8,
-          "rowspan": 2
-        },
-        "xxlarge": {
-          "col": 0,
-          "row": 12,
-          "colspan": 16,
-          "rowspan": 2
-        }
-      }
-    },
-    {
       "slot": "tool_strip",
       "placements": {
         "large": {
@@ -768,25 +739,19 @@
     }
   ],
   "disabled": {
-    "micro": [
-      "tips"
-    ],
+    "micro": [],
     "micro@8x6": [
-      "tips",
       "temp_graph",
       "printer_image",
       "fan_stack"
     ],
     "tiny": [
-      "tips",
       "temp_graph"
     ],
     "small": [
       "temp_graph"
     ],
-    "medium": [
-      "tips"
-    ]
+    "medium": []
   },
   "gaps": {
     "large": [
@@ -799,6 +764,12 @@
       [
         8,
         4,
+        8,
+        2
+      ],
+      [
+        0,
+        8,
         8,
         2
       ]
@@ -815,6 +786,12 @@
         4,
         8,
         2
+      ],
+      [
+        0,
+        8,
+        8,
+        2
       ]
     ],
     "xxlarge": [
@@ -823,8 +800,24 @@
         10,
         8,
         4
+      ],
+      [
+        0,
+        12,
+        16,
+        2
       ]
-    ]
+    ],
+    "small": [
+      [
+        0,
+        8,
+        10,
+        2
+      ]
+    ],
+    "micro": [],
+    "tiny": []
   },
   "variants": {
     "_comment": "Per-layout tables. Notifications sit in the top-right corner of every one. Slots whose cells may come up empty sit beside a declared gap or at an edge, so a printer with less hardware shows one calm empty block rather than a hole between two tiles.",
@@ -1075,12 +1068,8 @@
         }
       ],
       "disabled": {
-        "tiny": [
-          "tips"
-        ],
-        "small": [
-          "tips"
-        ]
+        "tiny": [],
+        "small": []
       },
       "gaps": {
         "tiny": [
@@ -1395,59 +1384,6 @@
               "col": 8,
               "row": 0,
               "colspan": 2,
-              "rowspan": 2
-            }
-          }
-        },
-        {
-          "id": "tips",
-          "placements": {
-            "micro": {
-              "col": 0,
-              "row": 4,
-              "colspan": 8,
-              "rowspan": 2
-            },
-            "small": {
-              "col": 0,
-              "row": 4,
-              "colspan": 10,
-              "rowspan": 2
-            },
-            "medium": {
-              "col": 0,
-              "row": 4,
-              "colspan": 8,
-              "rowspan": 2
-            },
-            "large": {
-              "col": 0,
-              "row": 4,
-              "colspan": 10,
-              "rowspan": 2
-            },
-            "xlarge": {
-              "col": 0,
-              "row": 4,
-              "colspan": 10,
-              "rowspan": 2
-            },
-            "xxlarge": {
-              "col": 0,
-              "row": 12,
-              "colspan": 14,
-              "rowspan": 2
-            },
-            "tiny@8x34": {
-              "col": 0,
-              "row": 4,
-              "colspan": 8,
-              "rowspan": 4
-            },
-            "small@10x44": {
-              "col": 0,
-              "row": 6,
-              "colspan": 10,
               "rowspan": 2
             }
           }
@@ -1802,9 +1738,7 @@
       ],
       "disabled": {
         "micro": [],
-        "tiny": [
-          "tips"
-        ],
+        "tiny": [],
         "tiny@8x34": []
       },
       "gaps": {
@@ -1820,6 +1754,12 @@
             20,
             6,
             4
+          ],
+          [
+            0,
+            12,
+            14,
+            2
           ]
         ],
         "xxlarge@14x32": [
@@ -1840,6 +1780,12 @@
             26,
             14,
             6
+          ],
+          [
+            0,
+            12,
+            14,
+            2
           ]
         ],
         "tiny@8x34": [
@@ -1852,6 +1798,12 @@
           [
             0,
             30,
+            8,
+            4
+          ],
+          [
+            0,
+            4,
             8,
             4
           ]
@@ -1868,8 +1820,55 @@
             28,
             10,
             16
+          ],
+          [
+            0,
+            6,
+            10,
+            2
           ]
-        ]
+        ],
+        "micro": [
+          [
+            0,
+            4,
+            8,
+            2
+          ]
+        ],
+        "small": [
+          [
+            0,
+            4,
+            10,
+            2
+          ]
+        ],
+        "medium": [
+          [
+            0,
+            4,
+            8,
+            2
+          ]
+        ],
+        "large": [
+          [
+            0,
+            4,
+            10,
+            2
+          ]
+        ],
+        "xlarge": [
+          [
+            0,
+            4,
+            10,
+            2
+          ]
+        ],
+        "tiny": []
       }
     }
   }

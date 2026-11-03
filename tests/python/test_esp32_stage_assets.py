@@ -193,36 +193,6 @@ def test_stage_config_ships_the_default_layout_minified(tmp_path):
     assert total >= len(text.encode("utf-8"))
 
 
-def test_stage_config_disables_the_tips_widget_at_every_tier(tmp_path):
-    config = tmp_path / "assets" / "config"
-    config.mkdir(parents=True)
-    table = {
-        "anchors": [
-            {"id": "tips", "placements": {"large": {}, "medium": {}}},
-            {"id": "fan_stack", "placements": {"xlarge": {}}},
-        ],
-        "disabled": {"medium": ["tips"], "small": ["temp_graph"]},
-        "variants": {
-            "_comment": "text",
-            "portrait": {"anchors": [{"id": "tips", "placements": {"tiny": {}}}],
-                         "disabled": {"micro": []}},
-            "ultrawide": {"anchors": [{"id": "led", "placements": {"small": {}}}]},
-        },
-    }
-    (config / "default_layout.json").write_text(json.dumps(table), encoding="utf-8")
-
-    stage_config(tmp_path / "assets", tmp_path / "out")
-
-    staged = json.loads((tmp_path / "out" / "assets" / "config" / "default_layout.json")
-                        .read_text(encoding="utf-8"))
-    assert staged["disabled"] == {"large": ["tips"], "medium": ["tips"],
-                                  "small": ["temp_graph", "tips"], "xlarge": ["tips"]}
-    assert staged["variants"]["portrait"]["disabled"] == {"micro": ["tips"], "tiny": ["tips"]}
-    assert staged["variants"]["ultrawide"]["disabled"] == {"small": ["tips"]}
-    assert staged["anchors"] == table["anchors"]
-    assert staged["variants"]["_comment"] == "text"
-
-
 def test_stage_config_ships_panel_widget_seeds_when_present(tmp_path):
     seed = tmp_path / "assets" / "config" / "panel_widgets" / "k1" / "home.json"
     seed.parent.mkdir(parents=True)

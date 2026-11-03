@@ -970,7 +970,7 @@ TEST_CASE("default_layout: portrait falls back to the base anchors when no varia
     CHECK(pi->row == 1);
 }
 
-TEST_CASE("default_layout: portrait keeps tips enabled", "[default_layout][portrait]") {
+TEST_CASE("default_layout: tips is off unless a table anchors it", "[default_layout][portrait]") {
     TempCwdGuard guard;
     guard.write_layout(kVariantLayout);
 
@@ -979,16 +979,16 @@ TEST_CASE("default_layout: portrait keeps tips enabled", "[default_layout][portr
         auto entries = PanelWidgetConfig::build_default_grid();
         auto* tips = find_entry(entries, "tips");
         REQUIRE(tips);
-        // The square-cell grid gives every portrait tier at least 8 tracks,
-        // so tips (authored 8 wide, minimum 4) fits without shrinking and
-        // the landscape-only suppression is gone.
-        CHECK(tips->enabled);
+        // The portrait table does not anchor tips, and the registry defaults it off:
+        // the fork's home shows no tips.
+        CHECK_FALSE(tips->enabled);
     }
     {
         LayoutTypeGuard landscape(800, 480);
         auto entries = PanelWidgetConfig::build_default_grid();
         auto* tips = find_entry(entries, "tips");
         REQUIRE(tips);
+        // This test table anchors tips in landscape; the shipped one does not.
         CHECK(tips->enabled);
     }
 }
@@ -2443,7 +2443,7 @@ const std::vector<Persona> kPersonas = {
      {{"printer_image", 0, 0, 4, 4}, {"temperature", 4, 0, 2, 2}, {"bed_temperature", 6, 0, 2, 2},
       {"ams", 8, 0, 4, 2}, {"fan_stack", 12, 0, 2, 2}, {"notifications", 14, 0, 2, 2},
       {"tool_switcher", 8, 2, 8, 2}, {"print_status", 0, 4, 8, 4},
-      {"bed_mesh_tile", 8, 6, 4, 4}, {"temp_graph", 12, 6, 4, 4}, {"tips", 0, 8, 8, 2}},
+      {"bed_mesh_tile", 8, 6, 4, 4}, {"temp_graph", 12, 6, 4, 4}},
      {"toolhead", "chamber_temperature", "led", "filament"}},
     {"voron toolchanger xxlarge: the eight-track strip above the declared block", "xxlarge", 24,
      14, {},
@@ -2452,8 +2452,7 @@ const std::vector<Persona> kPersonas = {
      {{"printer_image", 0, 0, 6, 6}, {"print_status", 6, 0, 10, 6}, {"temperature", 16, 0, 2, 2},
       {"bed_temperature", 18, 0, 2, 2}, {"fan_stack", 20, 0, 2, 2},
       {"notifications", 22, 0, 2, 2}, {"ams", 16, 2, 4, 2}, {"filament", 20, 2, 2, 2},
-      {"led", 22, 2, 2, 2}, {"tool_switcher", 16, 8, 8, 2}, {"temp_graph", 0, 6, 16, 6},
-      {"tips", 0, 12, 16, 2}},
+      {"led", 22, 2, 2, 2}, {"tool_switcher", 16, 8, 8, 2}, {"temp_graph", 0, 6, 16, 6}},
      {"toolhead", "bed_mesh_tile"}},
     {"voron_24 large: one readout band on top, the bed mesh beside the graph", "large", 16, 10, {},
      {{"printer_has_chamber", 1}, {"printer_is_enclosed", 1}, {"led_controllable", 1},
@@ -2461,7 +2460,7 @@ const std::vector<Persona> kPersonas = {
      {{"printer_image", 0, 0, 4, 4}, {"temperature", 4, 0, 2, 2}, {"bed_temperature", 6, 0, 2, 2},
       {"filament", 8, 0, 2, 2}, {"led", 10, 0, 2, 2}, {"fan_stack", 12, 0, 2, 2},
       {"notifications", 14, 0, 2, 2}, {"print_status", 0, 4, 8, 4},
-      {"bed_mesh_tile", 8, 6, 4, 4}, {"temp_graph", 12, 6, 4, 4}, {"tips", 0, 8, 8, 2}},
+      {"bed_mesh_tile", 8, 6, 4, 4}, {"temp_graph", 12, 6, 4, 4}},
      {"ams", "chamber_temperature", "toolhead", "host_health", "exclude_map", "job_queue",
       "print_stats"}},
     {"voron_24 large without a bed mesh: the mesh cell stays empty", "large", 16, 10, {},
@@ -2470,7 +2469,7 @@ const std::vector<Persona> kPersonas = {
      {{"printer_image", 0, 0, 4, 4}, {"temperature", 4, 0, 2, 2}, {"bed_temperature", 6, 0, 2, 2},
       {"filament", 8, 0, 2, 2}, {"led", 10, 0, 2, 2}, {"fan_stack", 12, 0, 2, 2},
       {"notifications", 14, 0, 2, 2}, {"print_status", 0, 4, 8, 4},
-      {"temp_graph", 12, 6, 4, 4}, {"tips", 0, 8, 8, 2}},
+      {"temp_graph", 12, 6, 4, 4}},
      {"bed_mesh_tile", "job_queue"}},
     {"voron_24 xxlarge: the 12x7-cell table keeps the 72px cell", "xxlarge", 24, 14, {},
      {{"printer_has_chamber", 1}, {"printer_is_enclosed", 1}, {"led_controllable", 1},
@@ -2479,8 +2478,8 @@ const std::vector<Persona> kPersonas = {
       {"bed_temperature", 18, 0, 2, 2}, {"fan_stack", 20, 0, 2, 2},
       {"notifications", 22, 0, 2, 2}, {"filament", 16, 2, 2, 2},
       {"led", 18, 2, 2, 2}, {"chamber_temperature", 20, 2, 2, 2},
-      {"bed_mesh_tile", 16, 4, 8, 4}, {"temp_graph", 0, 6, 16, 6}, {"tips", 0, 12, 16, 2}},
-     {"ams", "clock", "print_stats", "z_offset", "toolhead", "host_health", "exclude_map"}},
+      {"bed_mesh_tile", 16, 4, 8, 4}, {"temp_graph", 0, 6, 16, 6}},
+     {"ams", "clock", "print_stats", "z_offset", "toolhead", "host_health", "exclude_map", "tips"}},
     {"voron_24 xxlarge without a bed mesh: the mesh region stays empty", "xxlarge", 24, 14, {},
      {{"printer_has_chamber", 1}, {"printer_is_enclosed", 1}, {"led_controllable", 1},
       {"filament_sensor_count", 1}},
@@ -2488,15 +2487,15 @@ const std::vector<Persona> kPersonas = {
       {"bed_temperature", 18, 0, 2, 2}, {"fan_stack", 20, 0, 2, 2},
       {"notifications", 22, 0, 2, 2}, {"filament", 16, 2, 2, 2},
       {"led", 18, 2, 2, 2}, {"chamber_temperature", 20, 2, 2, 2},
-      {"temp_graph", 0, 6, 16, 6}, {"tips", 0, 12, 16, 2}},
-     {"bed_mesh_tile", "job_queue"}},
+      {"temp_graph", 0, 6, 16, 6}},
+     {"bed_mesh_tile", "job_queue", "tips"}},
     {"k1 portrait medium: filament and LED beside the graph", "medium", 8, 12, {"portrait"},
      {{"led_controllable", 1}, {"filament_sensor_count", 1}},
      {{"printer_image", 0, 0, 4, 4}, {"temperature", 4, 0, 2, 2}, {"notifications", 6, 0, 2, 2},
-      {"bed_temperature", 4, 2, 2, 2}, {"fan_stack", 6, 2, 2, 2}, {"tips", 0, 4, 8, 2},
+      {"bed_temperature", 4, 2, 2, 2}, {"fan_stack", 6, 2, 2, 2},
       {"print_status", 0, 6, 8, 4}, {"temp_graph", 0, 10, 4, 2}, {"filament", 4, 10, 2, 2},
       {"led", 6, 10, 2, 2}},
-     {"ams", "clock"}},
+     {"ams", "clock", "tips"}},
     {"ultrawide 1920x440: image, empty span, readout cluster; print status beside the graph",
      "small", 46, 10, {"ultrawide"},
      {{"led_controllable", 1}, {"filament_sensor_count", 1}},
@@ -2509,9 +2508,9 @@ const std::vector<Persona> kPersonas = {
      {{"led_controllable", 1}, {"filament_sensor_count", 1}, {"printer_has_bed_mesh", 1}},
      {{"printer_image", 0, 0, 6, 6}, {"temperature", 6, 0, 2, 2}, {"notifications", 8, 0, 2, 2},
       {"bed_temperature", 6, 2, 2, 2}, {"fan_stack", 8, 2, 2, 2}, {"filament", 6, 4, 2, 2},
-      {"led", 8, 4, 2, 2}, {"tips", 0, 6, 10, 2}, {"print_status", 0, 8, 10, 6},
+      {"led", 8, 4, 2, 2}, {"print_status", 0, 8, 10, 6},
       {"temp_graph", 0, 14, 10, 8}, {"bed_mesh_tile", 0, 22, 8, 6}},
-     {"ams", "gcode_console", "clock"}},
+     {"ams", "gcode_console", "clock", "tips"}},
 };
 // clang-format on
 

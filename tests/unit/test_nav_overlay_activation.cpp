@@ -890,3 +890,62 @@ TEST_CASE_METHOD(OverlayActivationFixture,
     CHECK(visits.value("recording_overlay", 0) == 1);
     CHECK_FALSE(visits.contains("RecordingOverlay"));
 }
+
+namespace {
+
+/// Connected, Klipper ready and a print holding the machine, the state the
+/// print-time navigation lock acts in (print_nav_lock.h). Restores all of it.
+class PrintLockFixture : public OverlayActivationFixture {
+  public:
+    PrintLockFixture() {
+        auto& ps = get_printer_state();
+        conn_ = ps.network_state().get_printer_connection_state_subject();
+        klippy_ = ps.network_state().get_klippy_state_subject();
+        job_ = ps.print_state().get_job_holds_machine_subject();
+        saved_conn_ = lv_subject_get_int(conn_);
+        saved_klippy_ = lv_subject_get_int(klippy_);
+        saved_job_ = lv_subject_get_int(job_);
+        saved_lock_ = DisplaySettingsManager::instance().get_lock_nav_while_printing();
+
+        lv_subject_set_int(conn_, static_cast<int>(ConnectionState::CONNECTED));
+        lv_subject_set_int(klippy_, 0); // KlippyState::READY
+        lv_subject_set_int(job_, 1);
+        drain();
+    }
+
+    ~PrintLockFixture() override {
+        DisplaySettingsManager::instance().set_lock_nav_while_printing(saved_lock_);
+        lv_subject_set_int(job_, saved_job_);
+        lv_subject_set_int(klippy_, saved_klippy_);
+        lv_subject_set_int(conn_, saved_conn_);
+        drain();
+    }
+
+    lv_subject_t* conn_ = nullptr;
+    lv_subject_t* klippy_ = nullptr;
+    lv_subject_t* job_ = nullptr;
+    int saved_conn_ = 0;
+    int saved_klippy_ = 0;
+    int saved_job_ = 0;
+    bool saved_lock_ = false;
+};
+
+} // namespace
+
+TEST_CASE_METHOD(PrintLockFixture, "A running print asks before the navbar opens another panel",
+                 "[navigation][print_nav_lock]") {
+    auto& nav = NavigationManager::instance();
+    REQUIRE(nav.get_active() == PanelId::Home);
+
+    DisplaySettingsManager::instance().set_lock_nav_while_printing(true);
+    CHECK(nav.request_panel(PanelId::Controls, NavigationManager::SwitchDispatch::Inline) ==
+          NavigationManager::PanelRequest::BlockedPrintLock);
+    drain();
+    CHECK(nav.get_active() == PanelId::Home);
+
+    DisplaySettingsManager::instance().set_lock_nav_while_printing(false);
+    CHECK(nav.request_panel(PanelId::Controls, NavigationManager::SwitchDispatch::Inline) ==
+          NavigationManager::PanelRequest::Switched);
+    drain();
+    CHECK(nav.get_active() == PanelId::Controls);
+}

@@ -13,6 +13,7 @@
 #include "observer_factory.h"
 #include "platform_capabilities.h"
 #include "platform_info.h"
+#include "print_nav_lock.h"
 #include "screensaver_canvas.h"
 #include "screensaver_registry.h"
 #include "screensaver_setting.h"
@@ -322,6 +323,15 @@ void DisplaySettingsManager::init_subjects() {
                           : anim_default;
     UI_MANAGED_SUBJECT_INT(animations_enabled_subject_, animations ? 1 : 0,
                            "settings_animations_enabled", subjects_);
+
+    // Print-time navigation lock. Default from platform tier; an explicit user
+    // setting always wins.
+    const bool lock_default = helix::print_nav_lock_default(PlatformCapabilities::detect().tier);
+    const bool lock_nav = config->exists("/display/lock_nav_while_printing")
+                              ? config->get<bool>("/display/lock_nav_while_printing", lock_default)
+                              : lock_default;
+    UI_MANAGED_SUBJECT_INT(lock_nav_while_printing_subject_, lock_nav ? 1 : 0,
+                           "settings_lock_nav_while_printing", subjects_);
 
     // Drive the XML style engine's transition scale from this preference —
     // the engine has no notion of a user setting, so this is the one place
@@ -769,6 +779,20 @@ void DisplaySettingsManager::set_animations_enabled(bool enabled) {
 
     Config* config = Config::get_instance();
     config->set<bool>("/display/animations_enabled", enabled);
+    config->save();
+}
+
+bool DisplaySettingsManager::get_lock_nav_while_printing() const {
+    return lv_subject_get_int(const_cast<lv_subject_t*>(&lock_nav_while_printing_subject_)) != 0;
+}
+
+void DisplaySettingsManager::set_lock_nav_while_printing(bool enabled) {
+    spdlog::info("[DisplaySettingsManager] set_lock_nav_while_printing({})", enabled);
+
+    lv_subject_set_int(&lock_nav_while_printing_subject_, enabled ? 1 : 0);
+
+    Config* config = Config::get_instance();
+    config->set<bool>("/display/lock_nav_while_printing", enabled);
     config->save();
 }
 

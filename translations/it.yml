@@ -4012,6 +4012,7 @@ translations:
   ? This replaces the printer's helper macros with the current version. A print is running, so Klipper restarts after it finishes.
   : 'Sostituisce le macro di ausilio della stampante con la versione attuale. Una stampa è in corso, quindi Klipper verrà riavviato al termine.'
   This replaces this screen's home layout for this printer with the one on the printer's own screen.: "Questo sostituisce il layout della schermata iniziale di questo schermo per questa stampante con quello dello schermo della stampante."
+  This screen is slow to open while a print runs, and the print screen pauses while it builds. Open it anyway?: "Questa schermata si apre lentamente durante una stampa e la schermata di stampa si blocca mentre viene costruita. Aprirla comunque?"
   This slot feeds no tool: 'Questo slot non alimenta alcuno strumento'
   This spool's details haven't loaded from Spoolman yet. Try Save again.: 'I dettagli di questa bobina non sono ancora stati caricati da Spoolman. Premi di nuovo Salva.'
   This system does not support bypass mode: 'Questo sistema non supporta la modalità bypass'

@@ -526,3 +526,27 @@ TEST_CASE_METHOD(PrintStatusCloseFixture,
     CHECK(PrintStatusPanelTestAccess::is_active(panel()));
     CHECK_FALSE(PrintStatusPanelTestAccess::exclude_open(panel()));
 }
+
+TEST_CASE_METHOD(PrintStatusCloseFixture,
+                 "Prebuilding print status leaves a hidden tree off the stack that a push shows",
+                 "[print_status][prebuild]") {
+    PrintStatusPanel::destroy_cached_overlay(
+        helix::ui::PrintStatusTreeDestroyCause::PanelRegistryTeardown);
+    drain();
+    REQUIRE(PrintStatusPanel::get_cached_overlay() == nullptr);
+
+    REQUIRE(PrintStatusPanel::prebuild(test_screen()));
+    drain();
+    lv_obj_t* tree = PrintStatusPanel::get_cached_overlay();
+    REQUIRE(tree != nullptr);
+    CHECK(lv_obj_has_flag(tree, LV_OBJ_FLAG_HIDDEN));
+    CHECK_FALSE(in_stack(tree));
+
+    CHECK(PrintStatusPanel::prebuild(test_screen()));
+    CHECK(PrintStatusPanel::get_cached_overlay() == tree);
+
+    REQUIRE(PrintStatusPanel::push_overlay(test_screen()));
+    drain();
+    CHECK(PrintStatusPanel::get_cached_overlay() == tree);
+    CHECK(in_stack(tree));
+}

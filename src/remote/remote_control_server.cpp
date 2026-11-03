@@ -413,6 +413,11 @@ nlohmann::json RemoteControlServer::handle_navigate(const nlohmann::json& params
                 throw std::runtime_error("Navigation to '" + panel_id_to_name(*panel_id) +
                                          "' blocked: Klipper not ready");
             }
+            if (result == PanelRequest::BlockedPrintLock) {
+                throw std::runtime_error("Navigation to '" + panel_id_to_name(*panel_id) +
+                                         "' blocked: a print is running; the screen asks to "
+                                         "confirm (display/lock_nav_while_printing)");
+            }
 
             return {{"navigated_to", panel_id_to_name(*panel_id)},
                     {"kind", "panel"},

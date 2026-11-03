@@ -144,6 +144,17 @@ class PrintStatusPanel : public OverlayBase {
     static bool push_overlay(lv_obj_t* parent_screen);
 
     /**
+     * @brief Build the widget tree ahead of a print, hidden and off the stack
+     *
+     * On a board where building it stalls the UI for seconds, an idle moment
+     * pays for it instead of the print's start; push_overlay() then only shows
+     * it. A no-op when the tree exists.
+     *
+     * @return true if the tree exists afterwards
+     */
+    static bool prebuild(lv_obj_t* parent_screen);
+
+    /**
      * @brief Push the print status overlay and open the exclude-object map over its preview
      *
      * The home exclude_map tile's entry. The map opens once the panel is active, so its
@@ -326,6 +337,9 @@ class PrintStatusPanel : public OverlayBase {
 
   private:
     friend class PrintStatusPanelTestAccess;
+
+    /// Create the widget tree if there is none (prebuild() and push_overlay()).
+    static bool ensure_tree(lv_obj_t* parent_screen);
 
     /// The close callback push_overlay() registers. Asks
     /// print_status_destroy_on_close() when the close lands whether the tree

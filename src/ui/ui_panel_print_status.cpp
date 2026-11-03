@@ -1547,6 +1547,56 @@ void PrintStatusPanel::release_kept_tree_after_job() {
     });
 }
 
+// Creates the widget tree, hidden and off the navigation stack, if there is none.
+bool PrintStatusPanel::ensure_tree(lv_obj_t* parent_screen) {
+    if (s_cached_panel) {
+        return true;
+    }
+    auto& panel = get_global_print_status_panel();
+
+    if (!panel.are_subjects_initialized()) {
+        panel.init_subjects();
+    }
+
+    s_cached_panel = panel.create(parent_screen);
+    if (!s_cached_panel) {
+        spdlog::error("[PrintStatusPanel] Failed to create print status overlay from XML");
+        return false;
+    }
+
+    // Register with NavigationManager for lifecycle callbacks (persistent
+    // so the registration survives navbar panel switches while cached)
+    helix::nav::register_overlay(s_cached_panel, &panel, true);
+
+    // Register the pressure responder once. A close keeps the tree whenever
+    // memory is plentiful or a job holds the machine; this is what drops a
+    // hidden tree once memory actually runs short. No-op while the overlay
+    // is in the navigation stack.
+    if (s_memory_responder_id == 0) {
+        s_memory_responder_id = helix::MemoryMonitor::instance().add_pressure_responder(
+            [](helix::MemoryPressureLevel level) {
+                // Pre-queue bail-out: if there's no cached tree, a
+                // queue_update hop would just land on an empty null check.
+                // Monitor thread reads s_cached_panel without a barrier;
+                // pointer-sized loads are atomic on our targets, and a
+                // false-negative is harmless (queued lambda re-checks).
+                if (level < helix::MemoryPressureLevel::warning || !s_cached_panel) {
+                    return;
+                }
+                try_reclaim_cached_print_status();
+            });
+    }
+    return true;
+}
+
+bool PrintStatusPanel::prebuild(lv_obj_t* parent_screen) {
+    if (!parent_screen) {
+        spdlog::error("[PrintStatusPanel] prebuild: null parent_screen");
+        return false;
+    }
+    return ensure_tree(parent_screen);
+}
+
 bool PrintStatusPanel::push_overlay(lv_obj_t* parent_screen) {
     if (!parent_screen) {
         spdlog::error("[PrintStatusPanel] push_overlay: null parent_screen");
@@ -1556,41 +1606,8 @@ bool PrintStatusPanel::push_overlay(lv_obj_t* parent_screen) {
     get_global_print_status_panel().exclude_map_requested_ = false;
 
     // Lazy-create the widget tree if it was destroyed or never created
-    if (!s_cached_panel) {
-        auto& panel = get_global_print_status_panel();
-
-        if (!panel.are_subjects_initialized()) {
-            panel.init_subjects();
-        }
-
-        s_cached_panel = panel.create(parent_screen);
-        if (!s_cached_panel) {
-            spdlog::error("[PrintStatusPanel] Failed to create print status overlay from XML");
-            return false;
-        }
-
-        // Register with NavigationManager for lifecycle callbacks (persistent
-        // so the registration survives navbar panel switches while cached)
-        helix::nav::register_overlay(s_cached_panel, &panel, true);
-
-        // Register the pressure responder once. A close keeps the tree whenever
-        // memory is plentiful or a job holds the machine; this is what drops a
-        // hidden tree once memory actually runs short. No-op while the overlay
-        // is in the navigation stack.
-        if (s_memory_responder_id == 0) {
-            s_memory_responder_id = helix::MemoryMonitor::instance().add_pressure_responder(
-                [](helix::MemoryPressureLevel level) {
-                    // Pre-queue bail-out: if there's no cached tree, a
-                    // queue_update hop would just land on an empty null check.
-                    // Monitor thread reads s_cached_panel without a barrier;
-                    // pointer-sized loads are atomic on our targets, and a
-                    // false-negative is harmless (queued lambda re-checks).
-                    if (level < helix::MemoryPressureLevel::warning || !s_cached_panel) {
-                        return;
-                    }
-                    try_reclaim_cached_print_status();
-                });
-        }
+    if (!ensure_tree(parent_screen)) {
+        return false;
     }
 
     // The tree is being shown, so a job ending is no longer a reason to drop it.

@@ -31,6 +31,7 @@ enum class TimeFormat { HOUR_12 = 0, HOUR_24 = 1 };
  * - has_backlight (ephemeral, hardware detection)
  * - sleep_while_printing (allow sleep during prints)
  * - animations_enabled (UI animation toggle)
+ * - lock_nav_while_printing (print-time navigation lock, print_nav_lock.h)
  * - bed_mesh_render_mode (Auto/3D/2D)
  * - gcode_render_mode (Auto/3D/2D/Thumbnail Only)
  * - time_format (12H/24H)
@@ -171,6 +172,12 @@ class DisplaySettingsManager {
 
     /** @brief Set animations enabled state (updates subject + persists) */
     void set_animations_enabled(bool enabled);
+
+    /** @brief Whether a running print keeps the navbar to Home (print_nav_lock.h) */
+    bool get_lock_nav_while_printing() const;
+
+    /** @brief Set the print-time navigation lock (updates subject + persists) */
+    void set_lock_nav_while_printing(bool enabled);
 
     /** @brief Use Android system keyboard instead of built-in LVGL keyboard */
     bool get_use_system_keyboard() const {
@@ -613,6 +620,7 @@ class DisplaySettingsManager {
     lv_subject_t has_dimming_subject_{};
     lv_subject_t dim_row_kind_subject_{};
     lv_subject_t animations_enabled_subject_{};
+    lv_subject_t lock_nav_while_printing_subject_{};
     lv_subject_t hardware_keyboard_present_subject_{};
     lv_subject_t is_android_subject_{};
     lv_subject_t rotation_available_subject_{};

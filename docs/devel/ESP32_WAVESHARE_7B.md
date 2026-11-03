@@ -142,6 +142,16 @@ narrow axis, 250px on the 7B, rendered into `build/esp32_printer_images-waveshar
 two boards' pictures never mix. The board header is an input of both the renditions'
 freshness and the build's asset-staleness check.
 
+### While a print runs
+
+A panel's first opening builds its widget tree on the UI thread: 0.8 to 4s on this board,
+during which the print screen and touch wait. So while a print holds the machine, the navbar
+opens only Home (the print screen sits over it), and any other panel asks first with a
+confirm (`include/print_nav_lock.h`, `NavigationManager::request_panel`). The setting is
+`/display/lock_nav_while_printing` in `settings.json`, on by default for the embedded platform
+tier, which the firmware always is; it has no Settings row yet. Touch is read by its own task
+(`main/touch_input.c`), so a tap made during a long UI cycle arrives late rather than lost.
+
 ## On the board: what to measure
 
 ### Scan-out at 25MHz

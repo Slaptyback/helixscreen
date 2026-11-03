@@ -158,6 +158,7 @@ class PanelFactory {
      * platforms (all panels are built eagerly by setup_panels).
      */
     void build_deferred_panel(int panel_id);
+    void start_print_status_prebuild();
 
   private:
     // Wire one of the six main panels: get_global_*_panel().setup(widget, screen)
@@ -169,6 +170,8 @@ class PanelFactory {
     // Builds Print Files at the first idle moment, so its first visit does not
     // pay the build (ESP32; every panel is resident elsewhere).
     IdlePrebuilder m_idle_prebuilder;
+    // Then the print status tree, at the next idle moment (ESP32).
+    IdlePrebuilder m_idle_print_status_prebuilder;
 
     std::array<lv_obj_t*, kUiPanelCount> m_panels = {};
     lv_obj_t* m_print_status_panel = nullptr;

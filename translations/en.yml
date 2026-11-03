@@ -3914,6 +3914,7 @@ translations:
   ? This replaces the printer's helper macros with the current version. A print is running, so Klipper restarts after it finishes.
   : This replaces the printer's helper macros with the current version. A print is running, so Klipper restarts after it finishes.
   This replaces this screen's home layout for this printer with the one on the printer's own screen.: This replaces this screen's home layout for this printer with the one on the printer's own screen.
+  This screen is slow to open while a print runs, and the print screen pauses while it builds. Open it anyway?: This screen is slow to open while a print runs, and the print screen pauses while it builds. Open it anyway?
   This slot feeds no tool: This slot feeds no tool
   This spool's details haven't loaded from Spoolman yet. Try Save again.: This spool's details haven't loaded from Spoolman yet. Try Save again.
   This system does not support bypass mode: This system does not support bypass mode

@@ -28,6 +28,7 @@
 #include "overlay_class.h"
 #include "page_scroll_auto_inject.h"
 #include "platform_capabilities.h"
+#include "print_nav_lock.h"
 #include "printer_state.h" // For KlippyState enum
 #include "settings_manager.h"
 #include "sound_manager.h"
@@ -370,6 +371,24 @@ bool NavigationManager::is_printer_connected() const {
 bool NavigationManager::is_klippy_ready() const {
     auto* subject = get_printer_state().network_state().get_klippy_state_subject();
     return lv_subject_get_int(subject) == 0; // KlippyState::READY
+}
+
+bool NavigationManager::is_job_holding_machine() const {
+    return lv_subject_get_int(get_printer_state().print_state().get_job_holds_machine_subject()) !=
+           0;
+}
+
+void NavigationManager::confirm_print_locked_switch(PanelId panel_id) {
+    const int id = static_cast<int>(panel_id);
+    helix::ui::modal_confirm(
+        lv_tr("Printing"),
+        lv_tr("This screen is slow to open while a print runs, and the print screen pauses while "
+              "it builds. Open it anyway?"),
+        ModalSeverity::Info, lv_tr("Open"), [id]() {
+            helix::ui::queue_update("NavigationManager::confirm_print_locked_switch", [id]() {
+                NavigationManager::instance().switch_to_panel_impl(id);
+            });
+        });
 }
 
 // Runs an overlay close callback on the next LVGL tick. Close callbacks delete
@@ -847,6 +866,14 @@ NavigationManager::PanelRequest NavigationManager::request_panel(PanelId panel_i
                          id);
             return PanelRequest::BlockedKlippyNotReady;
         }
+    }
+
+    if (print_nav_lock_blocks(panel_id,
+                              DisplaySettingsManager::instance().get_lock_nav_while_printing(),
+                              is_job_holding_machine())) {
+        spdlog::info("[NavigationManager] Panel {} asks first - a print holds the machine", id);
+        confirm_print_locked_switch(panel_id);
+        return PanelRequest::BlockedPrintLock;
     }
 
     if (dispatch == SwitchDispatch::Queued) {

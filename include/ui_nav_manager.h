@@ -166,6 +166,7 @@ class NavigationManager {
         HomeRetapped,          ///< Already on Home — the carousel reset instead
         BlockedDisconnected,   ///< Panel needs a printer connection
         BlockedKlippyNotReady, ///< Panel needs Klipper ready
+        BlockedPrintLock,      ///< A print holds the machine: asked to confirm instead
     };
 
     /**
@@ -627,6 +628,12 @@ class NavigationManager {
 
     // Check if klippy is in READY state
     bool is_klippy_ready() const;
+
+    // Whether a print job holds the machine (job_holds_machine)
+    bool is_job_holding_machine() const;
+
+    // Ask before leaving the print screen for panel_id; switch on confirm
+    void confirm_print_locked_switch(helix::PanelId panel_id);
 
     // Tear down what an overlay leaving the stack owns: its nested-overlay
     // backdrop is deleted and its close callback runs, both on the next tick.

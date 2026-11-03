@@ -197,6 +197,14 @@
           </lv_obj>
         </lv_obj>
 
+        <!-- Every lane at a glance while printing (hidden without AMS); see the landscape panel. -->
+        <lv_obj name="print_status_lanes_row"
+                width="100%" height="#button_height_sm" style_pad_left="#space_md" style_pad_right="#space_md"
+                style_pad_top="#space_xs" scrollable="false">
+          <bind_flag_if_eq subject="ams_slot_count" flag="hidden" ref_value="0"/>
+          <ams_mini_status name="print_status_lanes" width="100%" height="100%" card="false"/>
+        </lv_obj>
+
         <!-- Fan info row: part / hotend / aux speeds, click → fan control overlay. -->
         <print_status_fan_row name="print_status_fan_row"/>
 

@@ -152,6 +152,33 @@ void IdlePrebuilder::tick() {
     timer_.reset();
 }
 
+#if defined(HELIX_PLATFORM_ESP32)
+static IdlePrebuildInputs sample_idle_inputs() {
+    IdlePrebuildInputs in;
+    in.connected =
+        lv_subject_get_int(
+            get_printer_state().network_state().get_printer_connection_state_subject()) ==
+        static_cast<int>(ConnectionState::CONNECTED);
+    in.inactive_ms = lv_display_get_inactive_time(nullptr);
+    in.busy = is_wizard_active() || Modal::any_visible() ||
+              NavigationManager::instance().has_open_overlays();
+    return in;
+}
+
+// The print status tree is built at the next idle moment after Print Files, so
+// a print's start shows it instead of stalling the UI to build it.
+void PanelFactory::start_print_status_prebuild() {
+    m_idle_print_status_prebuilder.start({
+        [] { return PrintStatusPanel::get_cached_overlay() != nullptr; },
+        sample_idle_inputs,
+        [this] {
+            spdlog::info("[PanelFactory] Building print status while idle, ahead of a print");
+            PrintStatusPanel::prebuild(m_screen);
+        },
+    });
+}
+#endif
+
 void PanelFactory::setup_panels(lv_obj_t* screen) {
     m_screen = screen; // setup() target for eager + deferred panels
     // Register panels with navigation system
@@ -173,21 +200,12 @@ void PanelFactory::setup_panels(lv_obj_t* screen) {
     constexpr int kPrintSelect = static_cast<int>(PanelId::PrintSelect);
     m_idle_prebuilder.start({
         [this] { return m_panels[kPrintSelect] != nullptr; },
-        [] {
-            IdlePrebuildInputs in;
-            in.connected =
-                lv_subject_get_int(
-                    get_printer_state().network_state().get_printer_connection_state_subject()) ==
-                static_cast<int>(ConnectionState::CONNECTED);
-            in.inactive_ms = lv_display_get_inactive_time(nullptr);
-            in.busy = is_wizard_active() || Modal::any_visible() ||
-                      NavigationManager::instance().has_open_overlays();
-            return in;
-        },
+        sample_idle_inputs,
         [this] {
             spdlog::info("[PanelFactory] Building '{}' while idle, ahead of its first visit",
                          kPanelNames[kPrintSelect]);
             build_deferred_panel(kPrintSelect);
+            start_print_status_prebuild();
         },
     });
     return;

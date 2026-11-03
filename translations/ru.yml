@@ -4056,6 +4056,7 @@ translations:
   ? This replaces the printer's helper macros with the current version. A print is running, so Klipper restarts after it finishes.
   : 'Это заменит вспомогательные макросы принтера текущей версией. Идёт печать, поэтому Klipper перезапустится после её завершения.'
   This replaces this screen's home layout for this printer with the one on the printer's own screen.: "Раскладка главного экрана этого экрана для данного принтера будет заменена раскладкой с экрана самого принтера."
+  This screen is slow to open while a print runs, and the print screen pauses while it builds. Open it anyway?: "Во время печати этот экран открывается медленно, а экран печати замирает, пока он строится. Всё равно открыть?"
   This slot feeds no tool: 'Этот слот не подаёт филамент ни в один инструмент'
   This spool's details haven't loaded from Spoolman yet. Try Save again.: 'Данные этой катушки ещё не загружены из Spoolman. Нажмите «Сохранить» ещё раз.'
   This system does not support bypass mode: 'Эта система не поддерживает режим обхода'

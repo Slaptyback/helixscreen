@@ -30,14 +30,22 @@ using helix::xml::IndexedSubjectPool;
 HELIX_PSRAM_BSS lv_subject_t s_heads_subject{};
 // Always 1: every nozzle_icon here shows its digit, whatever the tool count.
 HELIX_PSRAM_BSS lv_subject_t s_badge_subject{};
-helix::WidgetSubjects s_subjects{"NozzleStatusWidgetSubjects"};
+// The pools and the subject manager are objects of a few hundred bytes in all:
+// internal .bss is the scarce one, so they sit in PSRAM with the subjects.
+HELIX_PSRAM_BSS helix::WidgetSubjects s_subjects{"NozzleStatusWidgetSubjects"};
 
-IndexedSubjectPool s_number{"nozzle_status", IndexedSubjectPool::Type::String, 8, "_number"};
-IndexedSubjectPool s_active{"nozzle_status", IndexedSubjectPool::Type::Int, 0, "_active"};
-IndexedSubjectPool s_has_lane{"nozzle_status", IndexedSubjectPool::Type::Int, 0, "_has_lane"};
-IndexedSubjectPool s_lane{"nozzle_status", IndexedSubjectPool::Type::String, 48, "_lane"};
-IndexedSubjectPool s_has_color{"nozzle_status", IndexedSubjectPool::Type::Int, 0, "_has_color"};
-IndexedSubjectPool s_color{"nozzle_status", IndexedSubjectPool::Type::Color, 0, "_color"};
+HELIX_PSRAM_BSS IndexedSubjectPool s_number{"nozzle_status", IndexedSubjectPool::Type::String, 8,
+                                            "_number"};
+HELIX_PSRAM_BSS IndexedSubjectPool s_active{"nozzle_status", IndexedSubjectPool::Type::Int, 0,
+                                            "_active"};
+HELIX_PSRAM_BSS IndexedSubjectPool s_has_lane{"nozzle_status", IndexedSubjectPool::Type::Int, 0,
+                                              "_has_lane"};
+HELIX_PSRAM_BSS IndexedSubjectPool s_lane{"nozzle_status", IndexedSubjectPool::Type::String, 48,
+                                          "_lane"};
+HELIX_PSRAM_BSS IndexedSubjectPool s_has_color{"nozzle_status", IndexedSubjectPool::Type::Int, 0,
+                                               "_has_color"};
+HELIX_PSRAM_BSS IndexedSubjectPool s_color{"nozzle_status", IndexedSubjectPool::Type::Color, 0,
+                                           "_color"};
 
 IndexedSubjectPool* const s_pools[] = {&s_number, &s_active,    &s_has_lane,
                                        &s_lane,   &s_has_color, &s_color};

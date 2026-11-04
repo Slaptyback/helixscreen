@@ -3,7 +3,6 @@
 
 #include "ui_ams_sidebar.h"
 
-#include "ui_ams_device_operations_overlay.h"
 #include "ui_ams_slot_layout.h"
 #include "ui_batch_filament_modal.h"
 #include "ui_button.h"
@@ -354,7 +353,6 @@ void AmsOperationSidebar::register_callbacks_static() {
                  self->handle_check_gates();
              }
          }},
-        {"ams_sidebar_settings_clicked", on_settings_clicked_cb},
         {"ams_sidebar_load_clicked",
          [](lv_event_t* e) {
              if (auto* self = get_instance_from_event(e)) {
@@ -416,23 +414,6 @@ AmsOperationSidebar* AmsOperationSidebar::get_instance_from_event(lv_event_t* e)
 
     spdlog::warn("[AmsSidebar] Could not find instance from event target");
     return nullptr;
-}
-
-// ============================================================================
-// Static XML Callbacks
-// ============================================================================
-
-void AmsOperationSidebar::on_settings_clicked_cb(lv_event_t* e) {
-    LVGL_SAFE_EVENT_CB_BEGIN("[AmsSidebar] on_settings_clicked");
-
-    spdlog::info("[AmsSidebar] Opening AMS Device Operations overlay");
-
-    auto& overlay = helix::ui::get_ams_device_operations_overlay();
-    auto* event_target = static_cast<lv_obj_t*>(lv_event_get_current_target(e));
-    lv_obj_t* parent = lv_obj_get_screen(event_target);
-    overlay.show(parent);
-
-    LVGL_SAFE_EVENT_CB_END();
 }
 
 // ============================================================================

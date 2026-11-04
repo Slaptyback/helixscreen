@@ -5,7 +5,6 @@
 
 #if HELIX_HAS_CFS
 
-#include "ui_ams_device_section_detail_overlay.h"
 #include "ui_cfs_chute_calibration_overlay.h"
 #include "ui_error_reporting.h"
 #include "ui_modal.h"
@@ -56,12 +55,6 @@ void set_cutter_row_state(const char* status_text, bool busy) {
     lv_subject_copy_string(&s_cfs_cutter_status, status_text);
     // 0 = nothing to report (line hidden), 1 = sweep running, 2 = result.
     lv_subject_set_int(&s_cfs_cutter_phase, busy ? 1 : (status_text[0] != '\0' ? 2 : 0));
-    // The backend greys both calibration actions while one runs; the section
-    // shows that once rebuilt from them.
-    // Never builds the overlay: a completion can land during teardown.
-    if (auto* overlay = lazy_global_if_exists<AmsDeviceSectionDetailOverlay>()) {
-        overlay->refresh();
-    }
 }
 
 /// Cutter calibration confirm: BOX_FIND_CUT_POS homes X/Y and takes about a

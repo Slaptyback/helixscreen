@@ -177,7 +177,6 @@
   <translation tag="AFC reset complete" ja="AFCリセット完了"/>
   <translation tag="AFC reset failed" ja="AFCリセット失敗"/>
   <translation tag="AFC retracts filament from the toolhead at end of print" ja="AFCは印刷終了時にツールヘッドからフィラメントを引き戻します"/>
-  <translation tag="AFC&apos;s remember_spool is retaining spool info in firmware; that takes precedence over this toggle" ja="AFC の remember_spool がファームウェア側でスプール情報を保持しているため、このトグル設定より優先されます"/>
   <translation tag="AI detection" ja="AI 検出"/>
   <translation tag="ALL DEVICES" ja="すべてのデバイス"/>
   <translation tag="AMS" ja="AMS"/>
@@ -191,9 +190,7 @@
   <translation tag="AUTOMATION" ja="自動化"/>
   <translation tag="Abort" ja="中止"/>
   <translation tag="Abort already in progress" ja="中止がすでに進行中です"/>
-  <translation tag="Abort failed" ja="中止に失敗"/>
   <translation tag="Aborting AFC operation..." ja="AFC操作を中止中..."/>
-  <translation tag="Aborting..." ja="中止中..."/>
   <translation tag="About" ja="バージョン情報"/>
   <translation tag="Above target" ja="目標より高い"/>
   <translation tag="Accel to Decel" ja="加速から減速"/>
@@ -674,7 +671,6 @@
   <translation tag="Clear All Events" ja="すべてのイベントをクリア"/>
   <translation tag="Clear Console?" ja="コンソールをクリアしますか？"/>
   <translation tag="Clear Spool" ja="スプールを解除"/>
-  <translation tag="Clear every Endless Spool backup" ja="エンドレススプールの予備をすべて消去"/>
   <translation tag="Clear extruder only" ja="エクストルーダーだけを空にする"/>
   <translation tag="Clear failed" ja="クリアに失敗しました"/>
   <translation tag="Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament&apos;s packaging) and close the door." ja="ベッドの上と下を片付けてください。スプールをベッドに置き、箱(印刷したふたやフィラメントの梱包箱)でかぶせてドアを閉めてください。"/>
@@ -961,7 +957,6 @@
   <translation tag="Dev" ja="開発版"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" ja="開発チャンネルには update_urls.json に dev_url が必要です"/>
   <translation tag="Device" ja="デバイス"/>
-  <translation tag="Device Section" ja="デバイスセクション"/>
   <translation tag="Device connected" ja="デバイスが接続されました"/>
   <translation tag="Device name" ja="デバイス名"/>
   <translation tag="Device name is required" ja="デバイス名は必須です"/>
@@ -1098,8 +1093,6 @@
   <translation tag="End the test print?" ja="テスト印刷を終了しますか?"/>
   <translation tag="Ended" ja="終了"/>
   <translation tag="Endless Spool" ja="エンドレススプール"/>
-  <translation tag="Endless Spool backups cleared" ja="エンドレススプールの予備を消去しました"/>
-  <translation tag="Endless Spool change failed" ja="エンドレススプールの変更に失敗しました"/>
   <translation tag="Endless Spool is configured in its package, not from here" ja="エンドレススプールはプラグイン側で設定します"/>
   <translation tag="Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout" ja="エンドレススプールはオンですが、フィラメントが一致するスロットが2つないため、フィラメント切れになっても何も切り替わりません"/>
   <translation tag="Endless Spool is turned off on this MMU" ja="この MMU ではエンドレススプールが無効です"/>
@@ -1425,7 +1418,6 @@
   <translation tag="Fireflies" ja="ホタル"/>
   <translation tag="Fireworks" ja="花火"/>
   <translation tag="Firmware Restart" ja="ファームウェア再起動"/>
-  <translation tag="Firmware reports no bypass. Enable if you feed filament straight to the extruder" ja="ファームウェアはバイパスがないと報告しています。フィラメントをエクストルーダーに直接送っている場合は有効にしてください"/>
   <translation tag="Firmware restart failed: {}" ja="ファームウェア再起動に失敗しました: {}"/>
   <translation tag="Firmware restarting..." ja="ファームウェア再起動中..."/>
   <translation tag="Firmware saved X = Y&apos;s value; the measured X result was discarded" ja="ファームウェアは X の値として Y の値を保存しました。測定された X の結果は破棄されました。"/>
@@ -2097,7 +2089,6 @@
   <translation tag="Multi-Filament Overview" ja="マルチフィラメント概要"/>
   <translation tag="Multi-Filament System" ja="マルチフィラメントシステム"/>
   <translation tag="Multi-Filament System Detected" ja="マルチフィラメントシステムを検出"/>
-  <translation tag="Multi-Filament System Management" ja="マルチフィラメントシステム管理"/>
   <translation tag="Multi-Filament System Status" ja="マルチフィラメントシステムの状態"/>
   <translation tag="Multi-Filament System is busy: {}" ja="マルチフィラメントシステムがビジー状態: {}"/>
   <translation tag="Multi-Filament System not available" ja="マルチフィラメントシステムが利用できません"/>
@@ -2452,7 +2443,6 @@
   <translation tag="Peak Freq" ja="ピーク周波数"/>
   <translation tag="Peak:" ja="ピーク:"/>
   <translation tag="Peaks {} Hz" ja="ピーク {} Hz"/>
-  <translation tag="Pending spool" ja="保留中のスプール"/>
   <translation tag="Performance" ja="パフォーマンス"/>
   <translation tag="Permission denied. Check printer configuration." ja="権限がありません。プリンターの設定を確認してください。"/>
   <translation tag="Phomemo (Bluetooth)" ja="Phomemo (Bluetooth)"/>
@@ -2729,7 +2719,6 @@
   <translation tag="Quick Button 2" ja="クイックボタン2"/>
   <translation tag="Quick Button 3" ja="クイックボタン3"/>
   <translation tag="Quick Button 4" ja="クイックボタン4"/>
-  <translation tag="Quick actions, calibration, speed" ja="クイックアクション、キャリブレーション、速度"/>
   <translation tag="Quiet" ja="静音"/>
   <translation tag="RAM" ja="RAM"/>
   <translation tag="RFCOMM connect failed" ja="RFCOMM 接続に失敗しました"/>
@@ -2784,7 +2773,6 @@
   <translation tag="Recover MMU state?" ja="MMU の状態を復旧しますか？"/>
   <translation tag="Recover State" ja="状態を回復"/>
   <translation tag="Recovering AFC system..." ja="AFCシステムを復旧中..."/>
-  <translation tag="Recovering..." ja="復旧中..."/>
   <translation tag="Recovery failed" ja="復旧失敗"/>
   <translation tag="Recovery failed: {}" ja="復旧に失敗しました: {}"/>
   <translation tag="Recycled" ja="リサイクル"/>
@@ -2854,8 +2842,6 @@
   <translation tag="Reset Distances" ja="距離をリセット"/>
   <translation tag="Reset Distances?" ja="距離をリセットしますか？"/>
   <translation tag="Reset Endless Spool" ja="エンドレススプールをリセット"/>
-  <translation tag="Reset Endless Spool failed" ja="エンドレススプールのリセットに失敗しました"/>
-  <translation tag="Reset Endless Spool?" ja="エンドレススプールをリセットしますか？"/>
   <translation tag="Reset Home Screen?" ja="ホーム画面をリセットしますか？"/>
   <translation tag="Reset Motor Timer" ja="モータータイマーをリセット"/>
   <translation tag="Reset Servo Counter" ja="サーボカウンターをリセット"/>
@@ -3355,7 +3341,6 @@
   <translation tag="Switch the active tool or extruder" ja="アクティブなツールやエクストルーダーを切り替え"/>
   <translation tag="Switch to a backup slot on runout" ja="フィラメント切れ時に予備スロットへ切り替え"/>
   <translation tag="Switch to a matching slot on runout" ja="フィラメント切れ時に一致するスロットへ切り替え"/>
-  <translation tag="Switch to a matching spool when one runs out" ja="スプールが切れたら一致するスプールに切り替え"/>
   <translation tag="Switch to v%s" ja="v%s に切り替え"/>
   <translation tag="Switch to {}?" ja="{} に切り替えますか?"/>
   <translation tag="Switched to {}" ja="{} に切替えました"/>
@@ -3589,7 +3574,6 @@
   <translation tag="This cannot be undone." ja="この操作は元に戻せません。"/>
   <translation tag="This channel offers v{}, older than the installed v{}. Anything added since then will be removed." ja="このチャンネルが提供するのは v{} で、インストール済みの v{} より古いバージョンです。それ以降に追加されたものは削除されます。"/>
   <translation tag="This check runs Klipper&apos;s resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.&#10;&#10;Each sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs." ja="このチェックはKlipperの共振テストを各ベルトパスに沿って実行し、2つの応答を比較します。バランスの取れたベルトは同じ形の曲線になり、ピークが同じ周波数に現れます。&#10;&#10;各スイープには数分かかり、ツールヘッドが動きます。実行中はプリンターから離れてください。"/>
-  <translation tag="This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again." ja="エンドレススプールの予備をすべて消去します。エンドレススプールを再設定するまで、フィラメント切れで印刷が停止します。"/>
   <translation tag="This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen." ja="このデバイスには有線ネットワーク接続がありません。WiFiをオフにすると、この画面からのみオンに戻せます。"/>
   <translation tag="This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a &quot;Timer Too Close&quot; error or restart mid-test. Continue anyway?" ja="このデバイスの RAM は {} MB しかありません。共振キャリブレーションはメモリを大量に消費し、プリンターのファームウェアが &quot;Timer Too Close&quot; エラーを報告したり、テスト中に再起動したりする可能性があります。それでも続行しますか？"/>
   <translation tag="This device has very little RAM. Resonance calibration is memory-intensive and may cause a &quot;Timer Too Close&quot; error. Continue anyway?" ja="このデバイスの RAM は非常に少ないです。共振キャリブレーションはメモリを大量に消費し、&quot;Timer Too Close&quot; エラーを引き起こす可能性があります。それでも続行しますか？"/>
@@ -3708,7 +3692,6 @@
   <translation tag="Tool offsets (mm)" ja="ツールオフセット (mm)"/>
   <translation tag="Tool offsets saved" ja="ツールオフセットを保存しました"/>
   <translation tag="Tool swap" ja="ツール交換"/>
-  <translation tag="Toolchange purge" ja="ツール交換パージ"/>
   <translation tag="Toolhead" ja="ツールヘッド"/>
   <translation tag="Toolhead Calibration Running" ja="ツールヘッドのキャリブレーション実行中"/>
   <translation tag="Toolhead LED" ja="ツールヘッドLED"/>
@@ -4172,13 +4155,10 @@
   <translation tag="{} critical" ja="重大 {} 件"/>
   <translation tag="{} critical hardware issues" ja="{} 個の重要なハードウェアの問題"/>
   <translation tag="{} didn&apos;t load. Check that its hotend is seated and do a test extrude before resuming." ja="{}がロードされませんでした。再開する前に、ホットエンドが正しく取り付けられているか確認し、テスト押し出しを行ってください。"/>
-  <translation tag="{} disabled" ja="{} を無効にしました"/>
-  <translation tag="{} enabled" ja="{} を有効にしました"/>
   <translation tag="{} failed: {}" ja="{} に失敗しました: {}"/>
   <translation tag="{} filament" ja="フィラメント {}"/>
   <translation tag="{} filament sensors available" ja="{} 個のフィラメントセンサーが利用可能です"/>
   <translation tag="{} filament • {}" ja="フィラメント {} • {}"/>
-  <translation tag="{} firmware" ja="{} ファームウェア"/>
   <translation tag="{} h" ja="{} 時間"/>
   <translation tag="{} h of {} h" ja="{} / {} 時間"/>
   <translation tag="{} has no hotend" ja="{}にはホットエンドがありません"/>
@@ -4216,12 +4196,9 @@
   <translation tag="{} presets" ja="{} 個のプリセット"/>
   <translation tag="{} prints" ja="{} 件"/>
   <translation tag="{} queued" ja="{} 件キュー中"/>
-  <translation tag="{} serial" ja="{} シリアル番号"/>
-  <translation tag="{} set to {}" ja="{} を {} に設定しました"/>
   <translation tag="{} set to {} {}" ja="{} を {} {} に設定しました"/>
   <translation tag="{} slots" ja="{} スロット"/>
   <translation tag="{} spool cleared" ja="{} のスプールをクリアしました"/>
-  <translation tag="{} started" ja="{} を開始しました"/>
   <translation tag="{} target set to {}°C" ja="{} 目標温度を {}°C に設定しました"/>
   <translation tag="{} tighter than {}" ja="{}は{}より張っている"/>
   <translation tag="{} turn" ja="{}回転"/>

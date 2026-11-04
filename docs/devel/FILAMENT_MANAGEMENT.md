@@ -70,7 +70,6 @@ HelixScreen uses a backend abstraction layer to support multiple multi-filament 
 | `include/print_start_checks.h` | Print-start gate pipeline pure core (context, rules, ordered gate list) |
 | `include/ui_ams_context_menu.h` | Slot context menu: actions only (load, unload, check, preload, edit, spoolman) |
 | `include/ui_ams_lane_settings.h` | A lane's Assigned Tool and Endless Spool backup: what the editor's two dropdowns offer, refuse and write |
-| `include/ui_ams_device_operations_overlay.h` | Device operations overlay (home, recover, bypass, etc.) |
 
 ### Data Flow
 
@@ -577,7 +576,7 @@ Two footguns this area has repeatedly hit (fixed in #1065; keep them fixed):
     `AmsBackend::reconcile_lane_binding()`, **#1281**) — the
     residual stale-binding case is now only the no-signal backends. On AFC and
     Happy Hare the eject signal itself is user-configurable ("Keep Spool Info
-    on Eject", AMS Management overlay; default on).
+    on Eject", first-run wizard preferences step; default on).
 
     **Precedence: firmware retention beats the toggle.** With AFC's per-lane
     `remember_spool = true` on every lane, AFC itself repopulates lanes on
@@ -586,8 +585,10 @@ Two footguns this area has repeatedly hit (fixed in #1065; keep them fixed):
     in either position. Rather than let it silently lie, the overlay disables
     it with a note: `AmsBackend::printer_retains_spool_info()` (ALL-lane
     semantics; a mixed config leaves the toggle governing the `false` lanes)
-    drives the `ams_device_ops_printer_retains_spool_info` subject, which the row's
-    `disabled` prop and the note bind to (#1281 follow-up).
+    drove the `ams_device_ops_printer_retains_spool_info` subject, which the
+    overlay row's `disabled` prop and note bound to (#1281 follow-up). The
+    overlay is gone; the wizard row only follows `printer_retains_spool_info()`
+    to decide whether it is shown.
 
 ### OrcaSlicer compatibility — by backend
 
@@ -2767,27 +2768,21 @@ swap brings an abrasive, slower filament mid-print with nobody watching.
 
 ---
 
-## Device Operations Overlay
+## Device Operations (the overlay is removed)
 
-The `AmsDeviceOperationsOverlay` (`ui_ams_device_operations_overlay.h`) consolidates device-specific controls:
+The owner removed `AmsDeviceOperationsOverlay` ("Multi-Filament System Management") and its
+section detail overlay, with both entry points (the Settings > Printing row and the AMS
+sidebar's Settings button). Backends still declare `get_device_sections()` /
+`get_device_actions()` and execute them; nothing in the UI renders them. The sections below
+describe the shared bypass policy, which the sidebar and the home tile still use.
 
-### Fixed Actions (all backends)
+### The Bypass Toggle row: one shared policy for both surfaces
 
-| Action | G-code (varies by backend) | Description |
-|--------|---------------------------|-------------|
-| Home | `MMU_HOME` / `AFC_RESET` | Reset to home position (label follows `reset_button_label()`; AFC sends `AFC_RESET`, not `AFC_HOME`) |
-| Recover | `MMU_RECOVER` / `AFC_RESET` | Attempt error recovery. A backend answering `supports_recover_with_state()` opens `AmsRecoverStateModal` instead, which sends the user's asserted slot and loaded state through `recover_with_state()` |
-| Abort | `cancel()` | Cancel current operation |
-| Bypass Toggle | `enable_bypass()` / `disable_bypass()` | Toggle bypass mode (if supported) |
-
-### The Bypass Toggle row: one shared policy for all three surfaces
-
-The table's last row names the backend calls, not the UI path. Three surfaces flip bypass,
-and all three route through one shared policy object, `BypassToggleController`
+Two surfaces flip bypass (a third, the removed overlay's switch, is gone),
+and both route through one shared policy object, `BypassToggleController`
 (`src/ui/ui_bypass_toggle_controller.cpp`, extracted from the sidebar's handler in
 03f784219): the AMS sidebar's toggle (`include/ui_ams_sidebar.h#bypass_toggle_`), the home-panel
-Bypass tile (`src/ui/panel_widgets/bypass_widget.h#toggle_`), and this overlay's own switch
-(`include/ui_ams_device_operations_overlay.h`). Each owns an instance and forwards its
+Bypass tile (`src/ui/panel_widgets/bypass_widget.h#toggle_`). Each owns an instance and forwards its
 click to `toggle()`, which runs every guard before touching the backend:
 
 - **Print guard** (`:26-36`) — "Bypass cannot be changed while printing". Asked of the
@@ -2802,24 +2797,6 @@ click to `toggle()`, which runs every guard before touching the backend:
   without enabling. The controller observes the action subject itself while the chain is
   armed — before the extraction only the sidebar fed that subject, so a chain started from
   the home tile never saw its completing edge.
-
-The overlay switch was the last holdout: its handler called `enable_bypass()` /
-`disable_bypass()` directly, with its own hardware-sensor check but neither the print guard
-nor the unload chain. On a backend whose `enable_bypass()` carries no filament-loaded
-refusal of its own — AD5X IFS — a tap mid-print therefore reached the firmware, and on the
-rest it stranded the loaded lane's filament behind the external feed.
-
-Both switch surfaces (this one and the sidebar's) additionally re-publish
-`ams_bypass_active` after `toggle()` returns. A `ui_switch` flips its own CHECKED state
-*before* the handler runs, so a refusal leaves the widget claiming a state the backend
-never entered — and `lv_subject_set_int()` does not notify when the value is unchanged,
-which is exactly the refusal case, hence the explicit `lv_subject_notify()`. Both also bind
-`disabled` to `job_holds_machine`, matching the home tile: the binding dims them, the
-controller refuses regardless (`helix-screen ctl click` reaches a disabled widget's handler,
-and so does a stale tap mid-transition). The switch's checked state follows the live
-`ams_bypass_active` subject rather than an overlay-local snapshot, so an enable that
-completes asynchronously behind the unload chain shows up when the backend actually gets
-there instead of when the gcode was queued.
 
 ### Bypass visibility and the force override
 
@@ -2837,11 +2814,9 @@ firmware's own `supports_bypass` is never overwritten, so switching the override
 reality without a re-parse.
 
 Settings keys (per-printer, under `df() + "ams/"`): `force_bypass_controls`,
-`always_show_bypass_spool`. The **Enable Bypass Controls** row in `ams_device_operations.xml`
-binds `hidden` to `ams_device_ops_fw_supports_bypass == 1`, so it self-hides on hardware that
-already reports a bypass. Flipping it calls `AmsState::sync_from_backend()` +
-`update_from_backend()` because both gating subjects are recomputed from the backend, not from
-the setting, and neither moves on its own.
+`always_show_bypass_spool`. The **Enable Bypass Controls** row lived in the removed overlay;
+`force_bypass_controls` is now set in `settings.json` only (a change needs `AmsState::sync_from_backend()`
+to take effect, since the gating subjects are recomputed from the backend, not from the setting).
 
 Where the override lands, by backend:
 
@@ -3020,7 +2995,7 @@ publishing a phantom tray; pure black is a real pick and publishes.
 
 ### Dynamic Actions (backend-specific)
 
-Each backend can expose dynamic device actions via `get_device_sections()` and `get_device_actions()`. The section overlay builds each from the `setting_toggle_row` / `setting_slider_row` / `setting_dropdown_row` / `setting_info_row` components (buttons from `device_action_button`), shows `disable_reason` as the description when an action is disabled, and names a per-tool action's tool from `DeviceAction::tool_index` in the app's tool-label form.
+Each backend can expose dynamic device actions via `get_device_sections()` and `get_device_actions()`. The section overlay that rendered them is removed, so no screen shows these actions today; the backends keep them for a UI to return to.
 
 Section ids, labels and icons come from one table, `include/ams_device_sections.h` (`device_section(id, order, description)`): a backend picks ids and writes its own description. Labels and descriptions stay English in the backend (`TR_NOOP` for anything assigned after construction, such as `disable_reason`); the UI translates once.
 
@@ -3053,9 +3028,8 @@ A `DeviceAction` whose `guided_flow` names a registered flow is started through 
 instead of being executed and toasted. `include/ui_guided_device_flow.h` holds the registry
 (`register_guided_device_flow`, `find_guided_device_flow`): a flow supplies `start(label)` and,
 optionally, `attach_status(container)` to append status widgets below the section's buttons.
-The section overlay (`src/ui/ui_ams_device_section_detail_overlay.cpp`) knows only that
-registry. It never names a vendor, and a flow id with no registration is refused with a
-warning rather than executed, because the flow is what asks before moving the machine.
+The section overlay that started flows from its buttons is removed; the Tool Offsets entry
+(`open_tool_offset_cal_panel()`) still starts a flow by id through the same registry.
 
 The Creality CFS flows (`cfs_purge_chute`, `cfs_cutter`) live in `src/ui/ui_cfs_device_flows.cpp`
 and are registered by `register_cfs_device_flows()` at startup, before any overlay builds

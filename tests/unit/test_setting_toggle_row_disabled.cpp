@@ -11,10 +11,10 @@
  * named by `disabled` puts the switch into LV_STATE_DISABLED while 1 and
  * leaves it operable at 0.
  *
- * Used by the AMS Management overlay's "Keep Spool Info on Eject" row:
- * when AFC's own remember_spool retention owns the behavior
- * (ams_device_ops_printer_retains_spool_info), the toggle must show disabled
- * rather than silently doing nothing.
+ * Written for the removed AMS Management overlay's "Keep Spool Info on Eject"
+ * row: when AFC's own remember_spool retention owned the behavior, the toggle
+ * had to show disabled rather than silently doing nothing. The row component
+ * itself still takes the prop.
  */
 
 #include "../lvgl_ui_test_fixture.h"

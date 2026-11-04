@@ -2,7 +2,7 @@
 
 #include "ui_wizard_preferences.h"
 
-#include "ui_ams_device_operations_overlay.h"
+#include "ui_callback_helpers.h"
 #include "ui_settings_appearance.h"
 #include "ui_settings_display.h"
 #include "ui_settings_printing.h"
@@ -12,6 +12,7 @@
 #include "ams_backend.h"
 #include "ams_state.h"
 #include "observer_factory.h"
+#include "settings_manager.h"
 #include "sound_manager.h"
 #include "static_panel_registry.h"
 #include "wizard_step_registry.h"
@@ -68,7 +69,20 @@ void WizardPreferencesStep::register_callbacks() {
     helix::settings::get_appearance_settings_overlay().register_callbacks();
     helix::settings::get_display_settings_overlay().register_callbacks();
     helix::settings::get_sound_settings_overlay().register_callbacks();
-    helix::ui::get_ams_device_operations_overlay().register_callbacks();
+    // These two AMS rows lived on the Multi-Filament System Management page,
+    // which is gone; the wizard's rows keep their setters.
+    register_xml_callbacks({
+        {"on_ams_always_show_bypass_spool_toggled",
+         [](lv_event_t* e) {
+             SettingsManager::instance().set_ams_always_show_bypass_spool(
+                 helix::ui::event_checked(e));
+         }},
+        {"on_ams_keep_spool_info_toggled",
+         [](lv_event_t* e) {
+             SettingsManager::instance().set_ams_keep_spool_info_on_eject(
+                 helix::ui::event_checked(e));
+         }},
+    });
 }
 
 lv_obj_t* WizardPreferencesStep::create(lv_obj_t* parent) {

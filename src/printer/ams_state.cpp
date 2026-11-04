@@ -439,7 +439,6 @@ void AmsState::reset_backend_subjects() {
     lv_subject_set_int(&supports_bypass_, 0);
     lv_subject_set_int(&ams_feeder_open_, 0);
     lv_subject_set_int(&ams_slot_count_, 0);
-    lv_subject_set_int(&ams_has_device_ops_, 0);
     lv_subject_set_int(&active_tool_port_present_, 1);
 
     lv_subject_set_int(&toolchange_visible_, 0);
@@ -620,10 +619,6 @@ void AmsState::sync_from_backend() {
     sync_feeder(backend);
     lv_subject_set_int(&ams_slot_count_, info.total_slots);
     warn_if_slots_exceed_subjects(info.total_slots);
-    // The overlay's Quick Actions, status line and bypass rows (the force-bypass
-    // row covers firmware that reports none) apply to every backend, so a
-    // backend being present is the whole condition.
-    lv_subject_set_int(&ams_has_device_ops_, 1);
 
     // Update tool change progress raw data (text formatting in UI layer)
     if (info.number_of_toolchanges > 0) {

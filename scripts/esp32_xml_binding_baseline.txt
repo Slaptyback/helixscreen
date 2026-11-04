@@ -51,6 +51,8 @@ callback:input_shaper_close_cb
 callback:input_shaper_help_cb
 callback:input_shaper_retry_cb
 callback:input_shaper_save_cb
+callback:on_ams_always_show_bypass_spool_toggled
+callback:on_ams_keep_spool_info_toggled
 callback:on_ams_spoolman_interval_changed
 callback:on_ams_spoolman_sync_toggled
 callback:on_barcode_scanner_clicked

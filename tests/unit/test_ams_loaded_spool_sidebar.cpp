@@ -270,7 +270,6 @@ void check_action_labels(XMLTestFixture& fx, std::initializer_list<const char*> 
                 {"btn_load", "Load..."},
                 {"btn_reset", reset_key},
                 {"btn_check_gates", "Check Slots"},
-                {"btn_settings", "Settings"},
             };
             for (const auto& [name, key] : buttons) {
                 CAPTURE(name);
@@ -307,7 +306,8 @@ void check_action_labels(XMLTestFixture& fx, std::initializer_list<const char*> 
                 }
                 ++checked;
             }
-            CHECK(checked >= 3);
+            // The Snapmaker U1 shows two of these (Settings no longer adds a third).
+            CHECK(checked >= 2);
 
             panel.on_deactivate(DeactivateReason::NavigateAway);
             panel.clear_panel_reference();

@@ -5,7 +5,7 @@
   Cutter calibration status line (prestonbrown/helixscreen#1282): the sentence
   under the calibration buttons while a cutter sweep runs and after it ends.
 
-  Entirely subject-driven: ui_ams_device_section_detail_overlay.cpp publishes
+  Entirely subject-driven: ui_cfs_device_flows.cpp publishes
   cfs_cutter_phase (0 nothing to report, 1 sweep running, 2 result or failure)
   and cfs_cutter_status (the text), so this component is one bound label and
   needs no C++ of its own.

@@ -149,9 +149,9 @@ TEST_CASE("plugin XML fonts are responsive base tokens", "[plugin][xml_policy]")
 }
 
 TEST_CASE("a plugin id that prefixes an app name owns nothing of it", "[plugin][xml_policy]") {
-    CHECK_FALSE(check_plugin_xml("ams", {}, view_with(R"(<ams_device_operations/>)")).empty());
+    CHECK_FALSE(check_plugin_xml("ams", {}, view_with(R"(<ams_panel/>)")).empty());
     CHECK_FALSE(check_plugin_xml("ams", {},
-                                 "<component><view extends=\"ams_device_operations\"/></component>")
+                                 "<component><view extends=\"ams_panel\"/></component>")
                     .empty());
     CHECK_FALSE(
         check_plugin_xml("extruder", {}, view_with(R"(<lv_slider bind_value="extruder_target"/>)"))

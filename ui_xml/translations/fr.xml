@@ -177,7 +177,6 @@
   <translation tag="AFC reset complete" fr="Réinitialisation AFC terminée"/>
   <translation tag="AFC reset failed" fr="Échec de la réinitialisation AFC"/>
   <translation tag="AFC retracts filament from the toolhead at end of print" fr="AFC rétracte le filament de la tête d&apos;outil à la fin de l&apos;impression"/>
-  <translation tag="AFC&apos;s remember_spool is retaining spool info in firmware; that takes precedence over this toggle" fr="Le paramètre remember_spool d&apos;AFC retient les informations de bobine dans le firmware ; il prime sur cette option"/>
   <translation tag="AI detection" fr="Détection AI"/>
   <translation tag="ALL DEVICES" fr="TOUS LES APPAREILS"/>
   <translation tag="AMS" fr="AMS"/>
@@ -191,9 +190,7 @@
   <translation tag="AUTOMATION" fr="AUTOMATISATION"/>
   <translation tag="Abort" fr="Abandonner"/>
   <translation tag="Abort already in progress" fr="Annulation déjà en cours"/>
-  <translation tag="Abort failed" fr="Échec de l&apos;annulation"/>
   <translation tag="Aborting AFC operation..." fr="Annulation de l&apos;opération AFC..."/>
-  <translation tag="Aborting..." fr="Annulation..."/>
   <translation tag="About" fr="À propos"/>
   <translation tag="Above target" fr="Au-dessus de la cible"/>
   <translation tag="Accel to Decel" fr="Accél. à Décél."/>
@@ -674,7 +671,6 @@
   <translation tag="Clear All Events" fr="Effacer tous les événements"/>
   <translation tag="Clear Console?" fr="Effacer la console ?"/>
   <translation tag="Clear Spool" fr="Retirer la bobine"/>
-  <translation tag="Clear every Endless Spool backup" fr="Effacer toutes les réserves de la bobine infinie"/>
   <translation tag="Clear extruder only" fr="Vider l&apos;extrudeur seulement"/>
   <translation tag="Clear failed" fr="Échec de l&apos;effacement"/>
   <translation tag="Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament&apos;s packaging) and close the door." fr="Dégagez l&apos;espace au-dessus et en dessous du plateau. Posez les bobines sur le plateau, couvrez-les d&apos;une boîte (un couvercle imprimé ou l&apos;emballage du filament) et fermez la porte."/>
@@ -961,7 +957,6 @@
   <translation tag="Dev" fr="Dev"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" fr="Le canal de développement nécessite dev_url dans update_urls.json"/>
   <translation tag="Device" fr="Appareil"/>
-  <translation tag="Device Section" fr="Section des appareils"/>
   <translation tag="Device connected" fr="Appareil connecté"/>
   <translation tag="Device name" fr="Nom de l&apos;appareil"/>
   <translation tag="Device name is required" fr="Le nom de l&apos;appareil est requis"/>
@@ -1098,8 +1093,6 @@
   <translation tag="End the test print?" fr="Terminer l&apos;impression de test ?"/>
   <translation tag="Ended" fr="Terminé"/>
   <translation tag="Endless Spool" fr="Bobine infinie"/>
-  <translation tag="Endless Spool backups cleared" fr="Réserves de la bobine infinie effacées"/>
-  <translation tag="Endless Spool change failed" fr="Échec de la modification de la bobine infinie"/>
   <translation tag="Endless Spool is configured in its package, not from here" fr="La bobine infinie se configure dans son plugin, pas ici"/>
   <translation tag="Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout" fr="La bobine infinie est activée, mais aucune paire de slots ne contient le même filament : rien ne changera en fin de filament"/>
   <translation tag="Endless Spool is turned off on this MMU" fr="La bobine infinie est désactivée sur ce MMU"/>
@@ -1425,7 +1418,6 @@
   <translation tag="Fireflies" fr="Lucioles"/>
   <translation tag="Fireworks" fr="Feux d&apos;artifice"/>
   <translation tag="Firmware Restart" fr="Redémarrage firmware"/>
-  <translation tag="Firmware reports no bypass. Enable if you feed filament straight to the extruder" fr="Le firmware ne signale aucun bypass. Activez cette option si vous alimentez l&apos;extrudeur directement en filament"/>
   <translation tag="Firmware restart failed: {}" fr="Échec du redémarrage firmware : {}"/>
   <translation tag="Firmware restarting..." fr="Redémarrage du firmware..."/>
   <translation tag="Firmware saved X = Y&apos;s value; the measured X result was discarded" fr="Le firmware a enregistré la valeur de Y pour X ; le résultat mesuré de X a été écarté"/>
@@ -2097,7 +2089,6 @@
   <translation tag="Multi-Filament Overview" fr="Vue d&apos;ensemble multi-filament"/>
   <translation tag="Multi-Filament System" fr="Système multi-filament"/>
   <translation tag="Multi-Filament System Detected" fr="Système multi-filament détecté"/>
-  <translation tag="Multi-Filament System Management" fr="Gestion du système multi-filament"/>
   <translation tag="Multi-Filament System Status" fr="État du système multi-filament"/>
   <translation tag="Multi-Filament System is busy: {}" fr="Le système multi-filament est occupé : {}"/>
   <translation tag="Multi-Filament System not available" fr="Système multi-filament non disponible"/>
@@ -2452,7 +2443,6 @@
   <translation tag="Peak Freq" fr="Fréq. pic"/>
   <translation tag="Peak:" fr="Pic :"/>
   <translation tag="Peaks {} Hz" fr="Pics {} Hz"/>
-  <translation tag="Pending spool" fr="Bobine en attente"/>
   <translation tag="Performance" fr="Performance"/>
   <translation tag="Permission denied. Check printer configuration." fr="Permission refusée. Vérifiez la configuration de l&apos;imprimante."/>
   <translation tag="Phomemo (Bluetooth)" fr="Phomemo (Bluetooth)"/>
@@ -2729,7 +2719,6 @@
   <translation tag="Quick Button 2" fr="Bouton rapide 2"/>
   <translation tag="Quick Button 3" fr="Bouton rapide 3"/>
   <translation tag="Quick Button 4" fr="Bouton rapide 4"/>
-  <translation tag="Quick actions, calibration, speed" fr="Actions rapides, calibration, vitesse"/>
   <translation tag="Quiet" fr="Silencieux"/>
   <translation tag="RAM" fr="RAM"/>
   <translation tag="RFCOMM connect failed" fr="Échec de la connexion RFCOMM"/>
@@ -2784,7 +2773,6 @@
   <translation tag="Recover MMU state?" fr="Récupérer l&apos;état du MMU ?"/>
   <translation tag="Recover State" fr="Récupérer l&apos;état"/>
   <translation tag="Recovering AFC system..." fr="Récupération du système AFC..."/>
-  <translation tag="Recovering..." fr="Récupération..."/>
   <translation tag="Recovery failed" fr="Échec de la récupération"/>
   <translation tag="Recovery failed: {}" fr="Échec de la récupération : {}"/>
   <translation tag="Recycled" fr="Recyclé"/>
@@ -2854,8 +2842,6 @@
   <translation tag="Reset Distances" fr="Réinitialiser les distances"/>
   <translation tag="Reset Distances?" fr="Réinitialiser les distances ?"/>
   <translation tag="Reset Endless Spool" fr="Réinitialiser la bobine infinie"/>
-  <translation tag="Reset Endless Spool failed" fr="Échec de la réinitialisation de la bobine infinie"/>
-  <translation tag="Reset Endless Spool?" fr="Réinitialiser la bobine infinie ?"/>
   <translation tag="Reset Home Screen?" fr="Réinitialiser l&apos;écran d&apos;accueil ?"/>
   <translation tag="Reset Motor Timer" fr="Réinitialiser le compteur horaire du moteur"/>
   <translation tag="Reset Servo Counter" fr="Réinitialiser le compteur du servo"/>
@@ -3355,7 +3341,6 @@
   <translation tag="Switch the active tool or extruder" fr="Changer d&apos;outil ou d&apos;extrudeur actif"/>
   <translation tag="Switch to a backup slot on runout" fr="Passer à un slot de secours en fin de filament"/>
   <translation tag="Switch to a matching slot on runout" fr="Passer à un slot correspondant en fin de filament"/>
-  <translation tag="Switch to a matching spool when one runs out" fr="Passer à une bobine correspondante quand l&apos;une est vide"/>
   <translation tag="Switch to v%s" fr="Passer à la v%s"/>
   <translation tag="Switch to {}?" fr="Passer à {} ?"/>
   <translation tag="Switched to {}" fr="Basculé sur {}"/>
@@ -3589,7 +3574,6 @@
   <translation tag="This cannot be undone." fr="Cette action est irréversible."/>
   <translation tag="This channel offers v{}, older than the installed v{}. Anything added since then will be removed." fr="Ce canal propose la v{}, plus ancienne que la v{} installée. Tout ce qui a été ajouté depuis sera supprimé."/>
   <translation tag="This check runs Klipper&apos;s resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.&#10;&#10;Each sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs." fr="Ce contrôle exécute le test de résonance de Klipper le long de chaque chemin de courroie et compare les deux réponses. Des courroies équilibrées donnent des courbes de même forme, avec des pics aux mêmes fréquences.&#10;&#10;Chaque balayage prend quelques minutes et déplace la tête d&apos;outil ; tenez-vous à l&apos;écart de l&apos;imprimante pendant son exécution."/>
-  <translation tag="This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again." fr="Cela efface toutes les réserves de la bobine infinie. L&apos;impression s&apos;arrêtera en fin de filament jusqu&apos;à ce que vous reconfiguriez la bobine infinie."/>
   <translation tag="This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen." fr="Cet appareil n&apos;a pas de connexion réseau filaire. Si vous désactivez le WiFi, il ne pourra être réactivé que depuis cet écran."/>
   <translation tag="This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a &quot;Timer Too Close&quot; error or restart mid-test. Continue anyway?" fr="Cet appareil ne dispose que de {} Mo de RAM. La calibration de résonance est gourmande en mémoire et peut amener le firmware de l&apos;imprimante à signaler une erreur &quot;Timer Too Close&quot; ou à redémarrer en cours de test. Continuer quand même ?"/>
   <translation tag="This device has very little RAM. Resonance calibration is memory-intensive and may cause a &quot;Timer Too Close&quot; error. Continue anyway?" fr="Cet appareil dispose de très peu de RAM. La calibration de résonance est gourmande en mémoire et peut provoquer une erreur &quot;Timer Too Close&quot;. Continuer quand même ?"/>
@@ -3708,7 +3692,6 @@
   <translation tag="Tool offsets (mm)" fr="Offsets d&apos;outil (mm)"/>
   <translation tag="Tool offsets saved" fr="Offsets d&apos;outil enregistrés"/>
   <translation tag="Tool swap" fr="Changement d&apos;outil"/>
-  <translation tag="Toolchange purge" fr="Purge au changement d&apos;outil"/>
   <translation tag="Toolhead" fr="Tête d&apos;outil"/>
   <translation tag="Toolhead Calibration Running" fr="Calibration des têtes d&apos;outil en cours"/>
   <translation tag="Toolhead LED" fr="LED de la tête d&apos;outil"/>
@@ -4172,13 +4155,10 @@
   <translation tag="{} critical" fr="{} critique(s)"/>
   <translation tag="{} critical hardware issues" fr="{} problèmes de matériel critique"/>
   <translation tag="{} didn&apos;t load. Check that its hotend is seated and do a test extrude before resuming." fr="{} ne s&apos;est pas chargé. Vérifiez que sa hotend est bien en place et faites une extrusion de test avant de reprendre."/>
-  <translation tag="{} disabled" fr="{} désactivé"/>
-  <translation tag="{} enabled" fr="{} activé"/>
   <translation tag="{} failed: {}" fr="{} a échoué : {}"/>
   <translation tag="{} filament" fr="{} de filament"/>
   <translation tag="{} filament sensors available" fr="{} capteurs de filament disponibles"/>
   <translation tag="{} filament • {}" fr="{} de filament • {}"/>
-  <translation tag="{} firmware" fr="Firmware {}"/>
   <translation tag="{} h" fr="{} h"/>
   <translation tag="{} h of {} h" fr="{} h sur {} h"/>
   <translation tag="{} has no hotend" fr="{} n&apos;a pas de hotend"/>
@@ -4216,12 +4196,9 @@
   <translation tag="{} presets" fr="{} préréglages"/>
   <translation tag="{} prints" fr="{} impressions"/>
   <translation tag="{} queued" fr="{} en file"/>
-  <translation tag="{} serial" fr="N° de série {}"/>
-  <translation tag="{} set to {}" fr="{} réglé sur {}"/>
   <translation tag="{} set to {} {}" fr="{} réglé sur {} {}"/>
   <translation tag="{} slots" fr="{} slots"/>
   <translation tag="{} spool cleared" fr="{} : bobine effacée"/>
-  <translation tag="{} started" fr="{} démarré"/>
   <translation tag="{} target set to {}°C" fr="Cible {} réglée à {}°C"/>
   <translation tag="{} tighter than {}" fr="{} plus tendue que {}"/>
   <translation tag="{} turn" fr="{} tour"/>

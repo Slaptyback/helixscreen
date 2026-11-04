@@ -10,7 +10,6 @@
  * - Machine velocity/acceleration limits
  * - Firmware retraction settings (when available)
  * - Enclosure marking
- * - Multi-filament system management (when an AMS is detected)
  * - Material temperature presets
  * - Cold extrude / post-op nozzle cooldown behaviour
  * - Timelapse recording (when available)

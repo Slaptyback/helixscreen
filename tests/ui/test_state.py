@@ -70,27 +70,17 @@ def test_checked_follows_the_bound_subject(helix_app):
 
 
 def test_hidden_widget_is_still_resolvable_and_reports_the_flag(helix_app):
-    # The AMS Management overlay builds every row and hides the ones the
-    # backend does not support. The default mock is a Happy Hare persona,
-    # whose bypass is physical, so the always-show-bypass-spool row (virtual
-    # bypass only) exists but is hidden. `ls` will not list it: resolving it
-    # by name and reading flags.hidden is the point.
+    # The Settings panel builds every row and hides the ones the printer does
+    # not offer. The default mock has no plugin UI, so the Plugins row exists
+    # but is hidden (settings_plugins_available == 0). `ls` will not list it:
+    # resolving it by name and reading flags.hidden is the point.
     helix_app.navigate("settings")
     helix_app.wait_idle()
-    helix_app.click("row_printing")
-    helix_app.wait_idle()
-    helix_app.click("row_ams_settings")
-    helix_app.wait_idle()
-    try:
-        s = helix_app.state("row_ams_always_show_bypass_spool")
-        hidden = s.get("target", s)["flags"]["hidden"]
-        assert hidden is True, (
-            "always-show-bypass-spool row visible on a physical-bypass backend: "
-            "either the anchor became wrong (pick another gated row) or the "
-            "hide binding broke")
-    finally:
-        helix_app.go_back()
-        helix_app.go_back()
+    s = helix_app.state("row_plugins")
+    hidden = s.get("target", s)["flags"]["hidden"]
+    assert hidden is True, (
+        "Plugins row visible on a mock with no plugin UI: either the anchor "
+        "became wrong (pick another gated row) or the hide binding broke")
 
 
 def test_unknown_target_raises(helix_app):

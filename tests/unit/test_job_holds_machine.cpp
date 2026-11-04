@@ -317,7 +317,6 @@ struct GuardedFile {
 
 /// Files whose controls carry a toolhead guard, and how many each carries.
 constexpr GuardedFile kGuardedFiles[] = {
-    {"ui_xml/ams_device_operations.xml", 1},
     {"ui_xml/batch_filament_modal.xml", 1},
     {"ui_xml/bed_drying_modal.xml", 1},
     {"ui_xml/calibration_tool_offset_panel.xml", 2},
@@ -509,7 +508,6 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/create_filament_modal.xml",
     "ui_xml/create_vendor_modal.xml",
     "ui_xml/debug_bundle_modal.xml",
-    "ui_xml/device_action_button.xml",
     "ui_xml/estop_confirmation_dialog.xml",
     "ui_xml/exclude_object_modal.xml",
     "ui_xml/factory_reset_modal.xml",

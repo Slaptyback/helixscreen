@@ -13,7 +13,6 @@
     - ams_sidebar_unload_clicked: Unload buttons (btn_unload, btn_batch_unload)
     - ams_sidebar_reset_clicked: Reset button
     - ams_sidebar_check_gates_clicked: Check slots button (Happy Hare only)
-    - ams_sidebar_settings_clicked: Settings button
     C++ companion: AmsOperationSidebar (ui_ams_sidebar.h)
   -->
   <!-- Scrolls vertically: with every action a backend offers, the buttons
@@ -215,18 +214,6 @@
         <bind_style_if name="styles.action_cell_quarter" cond="ui_is_portrait eq 1 and ui_breakpoint lt 3"/>
         <bind_state_if_eq subject="ams_sidebar_check_gates_disabled" state="disabled" ref_value="1"/>
         <event_cb trigger="clicked" callback="ams_sidebar_check_gates_clicked"/>
-      </ui_button>
-      <!-- Settings Button (full width): opens the device operations, shown
-           whenever Settings > Printing offers them too -->
-      <ui_button name="btn_settings"
-                 icon="settings" text="Settings" stacked_subject="ams_actions_stacked" stacked_if_eq="1"
-                 long_mode="dots" icon_hidden_subject="ams_actions_text_only" icon_hidden_if_eq="1">
-        <bind_flag_if_eq subject="ams_has_device_ops" flag="hidden" ref_value="0"/>
-        <style name="styles.action_cell"/>
-        <bind_style_if name="styles.action_cell_text" cond="ams_actions_text_only eq 1"/>
-        <bind_style_if name="styles.action_cell_stacked" cond="ams_actions_stacked eq 1"/>
-        <bind_style_if name="styles.action_cell_quarter" cond="ui_is_portrait eq 1 and ui_breakpoint lt 3"/>
-        <event_cb trigger="clicked" callback="ams_sidebar_settings_clicked"/>
       </ui_button>
     </lv_obj>
     <!-- Why a filament action is unavailable (a manual unload, no assigned slot) -->

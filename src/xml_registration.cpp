@@ -5,8 +5,6 @@
 
 #include "ui_afc_fault_path.h"
 #include "ui_ams_current_tool.h"
-#include "ui_ams_device_operations_overlay.h"
-#include "ui_ams_device_section_detail_overlay.h"
 #include "ui_bed_drying_modal.h"
 #include "ui_belt_gap_gauge.h"
 #include "ui_belt_path_sketch.h"
@@ -461,10 +459,6 @@ void register_xml_components() {
     helix::ui::register_plugin_menu_row_callbacks();
 
     register_fan_dial_callbacks(); // Register FanDial event callbacks
-
-    // AMS Device Operations (accessed from Settings > AMS)
-    helix::ui::get_ams_device_operations_overlay().register_callbacks();
-    helix::ui::get_ams_device_section_detail_overlay().register_callbacks();
 
 #if HELIX_HAS_BELT_TUNER
     helix::ui::register_belt_path_sketch_widget(); // before the panel XML that uses it

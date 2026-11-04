@@ -62,7 +62,7 @@ TEST_CASE("owned names need the id, the separator and a rest", "[plugin][manifes
     CHECK(is_owned_name("ams", "ams__x"));
     // A single underscore is the app's namespace, not the plugin's.
     CHECK_FALSE(is_owned_name("orca-cal", "orca-cal_status"));
-    CHECK_FALSE(is_owned_name("ams", "ams_device_operations"));
+    CHECK_FALSE(is_owned_name("ams", "ams_panel"));
     CHECK_FALSE(is_owned_name("extruder", "extruder_target"));
     CHECK_FALSE(is_owned_name("orca-cal", "orca-cal__"));
     CHECK_FALSE(is_owned_name("orca-cal", "orca-calx__status"));

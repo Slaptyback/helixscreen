@@ -181,7 +181,6 @@ translations:
   AFC reset failed: AFC reset failed
   AFC retracts filament from the toolhead at end of print: AFC retracts filament from
     the toolhead at end of print
-  AFC's remember_spool is retaining spool info in firmware; that takes precedence over this toggle: AFC's remember_spool is retaining spool info in firmware; that takes precedence over this toggle
   AI detection: AI detection
   ALL DEVICES: ALL DEVICES
   AMS: AMS
@@ -195,9 +194,7 @@ translations:
   AUTOMATION: AUTOMATION
   Abort: Abort
   Abort already in progress: Abort already in progress
-  Abort failed: Abort failed
   Aborting AFC operation...: Aborting AFC operation...
-  Aborting...: Aborting...
   About: About
   Above target: Above target
   Accel to Decel: Accel to Decel
@@ -720,7 +717,6 @@ translations:
   Clear All Events: Clear All Events
   Clear Console?: Clear Console?
   Clear Spool: Clear Spool
-  Clear every Endless Spool backup: Clear every Endless Spool backup
   Clear extruder only: Clear extruder only
   Clear failed: Clear failed
   ? Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament's packaging) and close the door.
@@ -1030,7 +1026,6 @@ translations:
   Dev: Dev
   Dev channel requires dev_url in update_urls.json: Dev channel requires dev_url in update_urls.json
   Device: Device
-  Device Section: Device Section
   Device connected: Device connected
   Device name: Device name
   Device name is required: Device name is required
@@ -1173,8 +1168,6 @@ translations:
   End the test print?: End the test print?
   Ended: Ended
   Endless Spool: Endless Spool
-  Endless Spool backups cleared: Endless Spool backups cleared
-  Endless Spool change failed: Endless Spool change failed
   Endless Spool is configured in its package, not from here: Endless Spool is configured in its package, not from here
   Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout: Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout
   Endless Spool is turned off on this MMU: Endless Spool is turned off on this MMU
@@ -1518,7 +1511,6 @@ translations:
   Fireflies: Fireflies
   Fireworks: Fireworks
   Firmware Restart: Firmware Restart
-  Firmware reports no bypass. Enable if you feed filament straight to the extruder: Firmware reports no bypass. Enable if you feed filament straight to the extruder
   'Firmware restart failed: {}': 'Firmware restart failed: {}'
   Firmware restarting...: Firmware restarting...
   Firmware saved X = Y's value; the measured X result was discarded: Firmware saved X = Y's value; the measured X result was discarded
@@ -2250,7 +2242,6 @@ translations:
   Multi-Filament Overview: Multi-Filament Overview
   Multi-Filament System: Multi-Filament System
   Multi-Filament System Detected: Multi-Filament System Detected
-  Multi-Filament System Management: Multi-Filament System Management
   Multi-Filament System Status: Multi-Filament System Status
   'Multi-Filament System is busy: {}': 'Multi-Filament System is busy: {}'
   Multi-Filament System not available: Multi-Filament System not available
@@ -2622,7 +2613,6 @@ translations:
   Peak Freq: Peak Freq
   'Peak:': 'Peak:'
   Peaks {} Hz: Peaks {} Hz
-  Pending spool: Pending spool
   Performance: Performance
   Permission denied. Check printer configuration.: Permission denied. Check printer configuration.
   Phomemo (Bluetooth): Phomemo (Bluetooth)
@@ -2915,7 +2905,6 @@ translations:
   Quick Button 2: Quick Button 2
   Quick Button 3: Quick Button 3
   Quick Button 4: Quick Button 4
-  Quick actions, calibration, speed: Quick actions, calibration, speed
   Quiet: Quiet
   RAM: RAM
   RFCOMM connect failed: RFCOMM connect failed
@@ -2973,7 +2962,6 @@ translations:
   Recover MMU state?: Recover MMU state?
   Recover State: Recover State
   Recovering AFC system...: Recovering AFC system...
-  Recovering...: Recovering...
   Recovery failed: Recovery failed
   'Recovery failed: {}': 'Recovery failed: {}'
   Reduce Sensitivity: Reduce Sensitivity
@@ -3046,8 +3034,6 @@ translations:
   Reset Distances: Reset Distances
   Reset Distances?: Reset Distances?
   Reset Endless Spool: Reset Endless Spool
-  Reset Endless Spool failed: Reset Endless Spool failed
-  Reset Endless Spool?: Reset Endless Spool?
   Reset Home Screen?: Reset Home Screen?
   Reset Motor Timer: Reset Motor Timer
   Reset Servo Counter: Reset Servo Counter
@@ -3594,7 +3580,6 @@ translations:
   Switch the active tool or extruder: Switch the active tool or extruder
   Switch to a backup slot on runout: Switch to a backup slot on runout
   Switch to a matching slot on runout: Switch to a matching slot on runout
-  Switch to a matching spool when one runs out: Switch to a matching spool when one runs out
   Switch to v%s: Switch to v%s
   Switch to {}?: Switch to {}?
   Switched to {}: Switched to {}
@@ -3866,7 +3851,6 @@ translations:
   This channel offers v{}, older than the installed v{}. Anything added since then will be removed.: This channel offers v{}, older than the installed v{}. Anything added since then will be removed.
   ? "This check runs Klipper's resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.\n\nEach sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs."
   : "This check runs Klipper's resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.\n\nEach sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs."
-  This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again.: This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again.
   This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen.: This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen.
   ? This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a "Timer Too Close" error or restart mid-test. Continue anyway?
   : This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a "Timer Too Close" error or restart mid-test. Continue anyway?
@@ -4018,7 +4002,6 @@ translations:
   Tool offsets (mm): Tool offsets (mm)
   Tool offsets saved: Tool offsets saved
   Tool swap: Tool swap
-  Toolchange purge: Toolchange purge
   Toolhead: Toolhead
   Toolhead Calibration Running: Toolhead Calibration Running
   Toolhead LED: Toolhead LED
@@ -4500,13 +4483,10 @@ translations:
   '{} critical': '{} critical'
   '{} critical hardware issues': '{} critical hardware issues'
   "{} didn't load. Check that its hotend is seated and do a test extrude before resuming.": "{} didn't load. Check that its hotend is seated and do a test extrude before resuming."
-  '{} disabled': '{} disabled'
-  '{} enabled': '{} enabled'
   '{} failed: {}': '{} failed: {}'
   '{} filament': '{} filament'
   '{} filament sensors available': '{} filament sensors available'
   '{} filament • {}': '{} filament • {}'
-  '{} firmware': '{} firmware'
   '{} h': '{} h'
   '{} h of {} h': '{} h of {} h'
   '{} has no hotend': '{} has no hotend'
@@ -4545,12 +4525,9 @@ translations:
   '{} presets': '{} presets'
   '{} prints': '{} prints'
   '{} queued': '{} queued'
-  '{} serial': '{} serial'
-  '{} set to {}': '{} set to {}'
   '{} set to {} {}': '{} set to {} {}'
   '{} slots': '{} slots'
   '{} spool cleared': '{} spool cleared'
-  '{} started': '{} started'
   '{} target set to {}°C': '{} target set to {}°C'
   '{} tighter than {}': '{} tighter than {}'
   '{} turn': '{} turn'

@@ -5,10 +5,11 @@
  * @file test_ams_backend_device_sections.cpp
  * @brief Every DeviceAction must name a section its own backend declares.
  *
- * AmsDeviceOperationsOverlay::populate_section_list() renders a row only for
- * actions whose `section` string equals a declared section id. A backend that returns
- * actions with an empty or undeclared section therefore returns actions the
- * UI can never reach. This pins the pairing for every backend at once, so a
+ * A UI that lists a backend's device actions by section renders a row only for
+ * actions whose `section` string equals a declared section id. (The overlay that
+ * did so is removed; the backends keep their declarations.) A backend that returns
+ * actions with an empty or undeclared section returns actions no UI could
+ * reach. This pins the pairing for every backend at once, so a
  * new backend (or a conditionally-hidden section whose actions survive)
  * cannot ship the mismatch.
  */

@@ -177,7 +177,6 @@
   <translation tag="AFC reset complete" it="Reset AFC completato"/>
   <translation tag="AFC reset failed" it="Reset AFC fallito"/>
   <translation tag="AFC retracts filament from the toolhead at end of print" it="AFC ritrae il filamento dalla testina al termine della stampa"/>
-  <translation tag="AFC&apos;s remember_spool is retaining spool info in firmware; that takes precedence over this toggle" it="remember_spool di AFC conserva le informazioni sulla bobina nel firmware; ha la precedenza su questa opzione"/>
   <translation tag="AI detection" it="Rilevamento AI"/>
   <translation tag="ALL DEVICES" it="TUTTI I DISPOSITIVI"/>
   <translation tag="AMS" it="AMS"/>
@@ -191,9 +190,7 @@
   <translation tag="AUTOMATION" it="AUTOMAZIONE"/>
   <translation tag="Abort" it="Interrompi"/>
   <translation tag="Abort already in progress" it="Interruzione già in corso"/>
-  <translation tag="Abort failed" it="Interruzione fallita"/>
   <translation tag="Aborting AFC operation..." it="Interruzione operazione AFC..."/>
-  <translation tag="Aborting..." it="Interruzione..."/>
   <translation tag="About" it="Info"/>
   <translation tag="Above target" it="Sopra il target"/>
   <translation tag="Accel to Decel" it="Accel. a Decel."/>
@@ -674,7 +671,6 @@
   <translation tag="Clear All Events" it="Cancella tutti gli eventi"/>
   <translation tag="Clear Console?" it="Cancellare la console?"/>
   <translation tag="Clear Spool" it="Rimuovi bobina"/>
-  <translation tag="Clear every Endless Spool backup" it="Cancella tutte le riserve della bobina infinita"/>
   <translation tag="Clear extruder only" it="Svuota solo l&apos;estrusore"/>
   <translation tag="Clear failed" it="Cancellazione fallita"/>
   <translation tag="Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament&apos;s packaging) and close the door." it="Libera lo spazio sopra e sotto il piano. Appoggia le bobine sul piano, coprile con una scatola (un coperchio stampato o la confezione del filamento) e chiudi lo sportello."/>
@@ -961,7 +957,6 @@
   <translation tag="Dev" it="Dev"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" it="Il canale dev richiede dev_url in update_urls.json"/>
   <translation tag="Device" it="Dispositivo"/>
-  <translation tag="Device Section" it="Sezione dispositivo"/>
   <translation tag="Device connected" it="Dispositivo connesso"/>
   <translation tag="Device name" it="Nome dispositivo"/>
   <translation tag="Device name is required" it="Il nome dispositivo è obbligatorio"/>
@@ -1098,8 +1093,6 @@
   <translation tag="End the test print?" it="Terminare la stampa di prova?"/>
   <translation tag="Ended" it="Terminato"/>
   <translation tag="Endless Spool" it="Bobina infinita"/>
-  <translation tag="Endless Spool backups cleared" it="Riserve della bobina infinita cancellate"/>
-  <translation tag="Endless Spool change failed" it="Modifica della bobina infinita non riuscita"/>
   <translation tag="Endless Spool is configured in its package, not from here" it="La bobina infinita si configura nel suo plugin, non da qui"/>
   <translation tag="Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout" it="La bobina infinita è attiva, ma nessuna coppia di slot ha filamento compatibile, quindi nulla cambierà all&apos;esaurimento"/>
   <translation tag="Endless Spool is turned off on this MMU" it="La bobina infinita è disattivata su questo MMU"/>
@@ -1425,7 +1418,6 @@
   <translation tag="Fireflies" it="Lucciole"/>
   <translation tag="Fireworks" it="Fuochi d&apos;artificio"/>
   <translation tag="Firmware Restart" it="Riavvio firmware"/>
-  <translation tag="Firmware reports no bypass. Enable if you feed filament straight to the extruder" it="Il firmware non rileva un bypass. Abilita se alimenti il filamento direttamente all&apos;estrusore"/>
   <translation tag="Firmware restart failed: {}" it="Riavvio firmware fallito: {}"/>
   <translation tag="Firmware restarting..." it="Riavvio firmware..."/>
   <translation tag="Firmware saved X = Y&apos;s value; the measured X result was discarded" it="Il firmware ha salvato il valore di Y per X; il risultato misurato di X è stato scartato"/>
@@ -2097,7 +2089,6 @@
   <translation tag="Multi-Filament Overview" it="Panoramica multi-filamento"/>
   <translation tag="Multi-Filament System" it="Sistema multi-filamento"/>
   <translation tag="Multi-Filament System Detected" it="Sistema multi-filamento rilevato"/>
-  <translation tag="Multi-Filament System Management" it="Gestione sistema multi-filamento"/>
   <translation tag="Multi-Filament System Status" it="Stato del sistema multi-filamento"/>
   <translation tag="Multi-Filament System is busy: {}" it="Sistema multi-filamento occupato: {}"/>
   <translation tag="Multi-Filament System not available" it="Sistema multi-filamento non disponibile"/>
@@ -2452,7 +2443,6 @@
   <translation tag="Peak Freq" it="Freq. picco"/>
   <translation tag="Peak:" it="Picco:"/>
   <translation tag="Peaks {} Hz" it="Picchi {} Hz"/>
-  <translation tag="Pending spool" it="Bobina in attesa"/>
   <translation tag="Performance" it="Prestazioni"/>
   <translation tag="Permission denied. Check printer configuration." it="Permesso negato. Controlla la configurazione della stampante."/>
   <translation tag="Phomemo (Bluetooth)" it="Phomemo (Bluetooth)"/>
@@ -2729,7 +2719,6 @@
   <translation tag="Quick Button 2" it="Pulsante rapido 2"/>
   <translation tag="Quick Button 3" it="Pulsante rapido 3"/>
   <translation tag="Quick Button 4" it="Pulsante rapido 4"/>
-  <translation tag="Quick actions, calibration, speed" it="Azioni rapide, calibrazione, velocità"/>
   <translation tag="Quiet" it="Silenzioso"/>
   <translation tag="RAM" it="RAM"/>
   <translation tag="RFCOMM connect failed" it="Connessione RFCOMM fallita"/>
@@ -2784,7 +2773,6 @@
   <translation tag="Recover MMU state?" it="Ripristinare lo stato dell&apos;MMU?"/>
   <translation tag="Recover State" it="Recupera stato"/>
   <translation tag="Recovering AFC system..." it="Recupero sistema AFC..."/>
-  <translation tag="Recovering..." it="Recupero..."/>
   <translation tag="Recovery failed" it="Recupero fallito"/>
   <translation tag="Recovery failed: {}" it="Recupero fallito: {}"/>
   <translation tag="Recycled" it="Riciclato"/>
@@ -2854,8 +2842,6 @@
   <translation tag="Reset Distances" it="Ripristina distanze"/>
   <translation tag="Reset Distances?" it="Ripristinare le distanze?"/>
   <translation tag="Reset Endless Spool" it="Ripristina la bobina infinita"/>
-  <translation tag="Reset Endless Spool failed" it="Ripristino della bobina infinita non riuscito"/>
-  <translation tag="Reset Endless Spool?" it="Ripristinare la bobina infinita?"/>
   <translation tag="Reset Home Screen?" it="Ripristinare la schermata iniziale?"/>
   <translation tag="Reset Motor Timer" it="Ripristina il timer del motore"/>
   <translation tag="Reset Servo Counter" it="Ripristina il contatore del servo"/>
@@ -3355,7 +3341,6 @@
   <translation tag="Switch the active tool or extruder" it="Cambia utensile o estrusore attivo"/>
   <translation tag="Switch to a backup slot on runout" it="Passa a uno slot di riserva a filamento esaurito"/>
   <translation tag="Switch to a matching slot on runout" it="Passa a uno slot corrispondente a filamento esaurito"/>
-  <translation tag="Switch to a matching spool when one runs out" it="Passa a una bobina corrispondente quando una si esaurisce"/>
   <translation tag="Switch to v%s" it="Passa alla v%s"/>
   <translation tag="Switch to {}?" it="Passare a {}?"/>
   <translation tag="Switched to {}" it="Passato a {}"/>
@@ -3589,7 +3574,6 @@
   <translation tag="This cannot be undone." it="Questa azione non può essere annullata."/>
   <translation tag="This channel offers v{}, older than the installed v{}. Anything added since then will be removed." it="Questo canale offre la v{}, precedente alla v{} installata. Tutto ciò che è stato aggiunto da allora verrà rimosso."/>
   <translation tag="This check runs Klipper&apos;s resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.&#10;&#10;Each sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs." it="Questo controllo esegue il test di risonanza di Klipper lungo ogni percorso della cinghia e confronta le due risposte. Cinghie bilanciate danno curve della stessa forma, con picchi alle stesse frequenze.&#10;&#10;Ogni scansione richiede qualche minuto e muove la testina; stai lontano dalla stampante mentre è in corso."/>
-  <translation tag="This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again." it="Questo cancella tutte le riserve della bobina infinita. La stampa si fermerà all&apos;esaurimento finché non riconfiguri la bobina infinita."/>
   <translation tag="This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen." it="Questo dispositivo non dispone di una connessione di rete cablata. Se disattivi il WiFi, potrà essere riattivato solo da questa schermata."/>
   <translation tag="This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a &quot;Timer Too Close&quot; error or restart mid-test. Continue anyway?" it="Questo dispositivo ha solo {} MB di RAM. La calibrazione della risonanza usa molta memoria e può causare un errore &quot;Timer Too Close&quot; nel firmware della stampante o un riavvio a metà test. Continuare comunque?"/>
   <translation tag="This device has very little RAM. Resonance calibration is memory-intensive and may cause a &quot;Timer Too Close&quot; error. Continue anyway?" it="Questo dispositivo ha pochissima RAM. La calibrazione della risonanza usa molta memoria e può causare un errore &quot;Timer Too Close&quot;. Continuare comunque?"/>
@@ -3708,7 +3692,6 @@
   <translation tag="Tool offsets (mm)" it="Offset strumenti (mm)"/>
   <translation tag="Tool offsets saved" it="Offset strumenti salvati"/>
   <translation tag="Tool swap" it="Cambio utensile"/>
-  <translation tag="Toolchange purge" it="Spurgo cambio utensile"/>
   <translation tag="Toolhead" it="Testina"/>
   <translation tag="Toolhead Calibration Running" it="Calibrazione testine in corso"/>
   <translation tag="Toolhead LED" it="LED della testina"/>
@@ -4172,13 +4155,10 @@
   <translation tag="{} critical" it="{} critici"/>
   <translation tag="{} critical hardware issues" it="{} problemi hardware critici"/>
   <translation tag="{} didn&apos;t load. Check that its hotend is seated and do a test extrude before resuming." it="{} non si è caricato. Verifica che il suo hotend sia ben inserito ed esegui un&apos;estrusione di prova prima di riprendere."/>
-  <translation tag="{} disabled" it="{} disabilitato"/>
-  <translation tag="{} enabled" it="{} abilitato"/>
   <translation tag="{} failed: {}" it="{} non riuscito: {}"/>
   <translation tag="{} filament" it="{} di filamento"/>
   <translation tag="{} filament sensors available" it="{} sensori filamento disponibili"/>
   <translation tag="{} filament • {}" it="{} di filamento • {}"/>
-  <translation tag="{} firmware" it="Firmware {}"/>
   <translation tag="{} h" it="{} h"/>
   <translation tag="{} h of {} h" it="{} h su {} h"/>
   <translation tag="{} has no hotend" it="{} non ha un hotend"/>
@@ -4216,12 +4196,9 @@
   <translation tag="{} presets" it="{} preset"/>
   <translation tag="{} prints" it="{} stampe"/>
   <translation tag="{} queued" it="{} in coda"/>
-  <translation tag="{} serial" it="Numero di serie {}"/>
-  <translation tag="{} set to {}" it="{} impostato su {}"/>
   <translation tag="{} set to {} {}" it="{} impostato su {} {}"/>
   <translation tag="{} slots" it="{} slot"/>
   <translation tag="{} spool cleared" it="{}: bobina rimossa"/>
-  <translation tag="{} started" it="{} avviato"/>
   <translation tag="{} target set to {}°C" it="Obiettivo {} impostato a {}°C"/>
   <translation tag="{} tighter than {}" it="{} più tesa di {}"/>
   <translation tag="{} turn" it="{} giro"/>

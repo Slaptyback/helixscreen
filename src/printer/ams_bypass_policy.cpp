@@ -15,7 +15,7 @@ namespace {
 
 /// The conventional wrapper names on hardware whose filament path has a master
 /// switch but no bypass command. An owner whose macros are named differently
-/// picks theirs in the device operations.
+/// picks theirs through the backend's device actions (no screen shows them now).
 constexpr const char* kConventionalBypassOn = "ACE_BYPASS_ON";
 constexpr const char* kConventionalBypassOff = "ACE_BYPASS_OFF";
 

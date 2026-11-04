@@ -366,8 +366,6 @@ AMS spans roughly 1700 lines of C++ (`src/ui/ui_panel_ams.cpp`) and 13 XML files
 | `ams_unit_card.xml` | Rendering of a single AMS unit (e.g., one AMS Lite) |
 | `ams_slot_view.xml` | One filament slot inside a unit |
 | `ams_current_tool.xml` | "Currently loaded" display at the top |
-| `ams_device_section_detail.xml` | Detail pane showing humidity, temp, etc. |
-| `ams_device_operations.xml` | Action buttons (load, unload, purge) |
 | `ams_edit_overlay.xml` | Edit filament assigned to a slot |
 | `ams_context_menu.xml` | Long-press context menu |
 | `ams_selector_menu.xml` | Selector context menu (switch active lane) |

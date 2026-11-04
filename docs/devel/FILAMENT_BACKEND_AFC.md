@@ -743,7 +743,7 @@ The `AFC` Klipper object provides global state: `current_lane`, `current_state`,
 
 #### Maintenance Mode
 
-The device operations overlay exposes AFC maintenance actions:
+The backend declares these AFC maintenance actions (the device operations overlay that rendered them is removed, so no screen shows them today):
 
 | Action | G-code | Description |
 |--------|--------|-------------|
@@ -829,7 +829,7 @@ absent from `src/` and `include/`, and is recorded here so the reasoning is not 
 | Spoolman | Yes | -- |
 | Auto-Heat on Load | Yes | AFC uses `default_material_temps` from config |
 | Dryer | No | -- |
-| Device Actions | Yes | Setup, Speed, Toolhead, Maintenance, Hub & Cutter, Tip Forming, Purge & Wipe (see [Device Operations Overlay](FILAMENT_MANAGEMENT.md#device-operations-overlay)) |
+| Device Actions | Yes | Setup, Speed, Toolhead, Maintenance, Hub & Cutter, Tip Forming, Purge & Wipe (declared by the backend; the overlay that showed them is removed, see [Device Operations](FILAMENT_MANAGEMENT.md#device-operations-the-overlay-is-removed)) |
 
 `recovers_filament_on_resume()` is left at its `kTraits` default (`false`), so an AFC runout
 gets the dialog with manual **Load** kept prominent, because Resume alone does not re-feed.

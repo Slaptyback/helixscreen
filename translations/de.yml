@@ -202,9 +202,7 @@ translations:
   AUTOMATION: AUTOMATISIERUNG
   Abort: Abbrechen
   Abort already in progress: Abbruch läuft bereits
-  Abort failed: Abbruch fehlgeschlagen
   Aborting AFC operation...: AFC-Vorgang wird abgebrochen...
-  Aborting...: Wird abgebrochen...
   About: Info
   Above target: Über dem Ziel
   Accel to Decel: Beschl. zu Verzög.
@@ -745,7 +743,6 @@ translations:
   Clear All Events: Alle Ereignisse löschen
   Clear Console?: Konsole leeren?
   Clear Spool: Spule entfernen
-  Clear every Endless Spool backup: Alle Endlosspulen-Reserven löschen
   Clear extruder only: 'Nur Extruder leeren'
   Clear failed: Löschen fehlgeschlagen
   ? Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament's packaging) and close the door.
@@ -1065,7 +1062,6 @@ translations:
   Dev: Dev
   Dev channel requires dev_url in update_urls.json: Dev-Kanal erfordert dev_url in update_urls.json
   Device: Gerät
-  Device Section: Geräteabschnitt
   Device connected: 'Gerät verbunden'
   Device name: Gerätename
   Device name is required: Gerätename ist erforderlich
@@ -1216,8 +1212,6 @@ translations:
   End the test print?: Testdruck beenden?
   Ended: Beendet
   Endless Spool: 'Endlosspule'
-  Endless Spool backups cleared: Endlosspulen-Reserven gelöscht
-  Endless Spool change failed: 'Ändern der Endlosspule fehlgeschlagen'
   Endless Spool is configured in its package, not from here: Die Endlosspule wird im zugehörigen Plugin konfiguriert, nicht hier
   Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout: Die Endlosspule ist an, aber es gibt keine zwei Slots mit passendem Filament, daher wird bei Filamentende nichts gewechselt
   Endless Spool is turned off on this MMU: 'Die Endlosspule ist auf diesem MMU deaktiviert'
@@ -1572,7 +1566,6 @@ translations:
   Fireflies: Glühwürmchen
   Fireworks: Feuerwerk
   Firmware Restart: Firmware-Neustart
-  Firmware reports no bypass. Enable if you feed filament straight to the extruder: Firmware meldet keinen Bypass. Aktivieren Sie dies, wenn Sie das Filament direkt zum Extruder führen
   'Firmware restart failed: {}': 'Firmware-Neustart fehlgeschlagen: {}'
   Firmware restarting...: Firmware wird neu gestartet...
   Firmware saved X = Y's value; the measured X result was discarded: Die Firmware hat X mit dem Wert von Y gespeichert; das gemessene X-Ergebnis wurde verworfen
@@ -2316,7 +2309,6 @@ translations:
   Multi-Filament Overview: Multi-Filament-Übersicht
   Multi-Filament System: Multi-Filament
   Multi-Filament System Detected: Multi-Filament-System erkannt
-  Multi-Filament System Management: Multi-Filament-Systemverwaltung
   Multi-Filament System Status: 'Multi-Filament-Status'
   'Multi-Filament System is busy: {}': 'Multi-Filament-System ist beschäftigt: {}'
   Multi-Filament System not available: Multi-Filament-System nicht verfügbar
@@ -2694,7 +2686,6 @@ translations:
   Peak Freq: Spitzenfreq.
   'Peak:': 'Spitze:'
   Peaks {} Hz: "Spitzen {} Hz"
-  Pending spool: 'Ausstehende Spule'
   Performance: Leistung
   Permission denied. Check printer configuration.: Zugriff verweigert. Prüfe die Druckerkonfiguration.
   Phomemo (Bluetooth): Phomemo (Bluetooth)
@@ -2992,7 +2983,6 @@ translations:
   Quick Button 2: Schnelltaste 2
   Quick Button 3: Schnelltaste 3
   Quick Button 4: Schnelltaste 4
-  Quick actions, calibration, speed: Schnellaktionen, Kalibrierung, Geschwindigkeit
   Quiet: 'Leise'
   RAM: RAM
   RFCOMM connect failed: RFCOMM-Verbindung fehlgeschlagen
@@ -3051,7 +3041,6 @@ translations:
   Recover MMU state?: MMU-Status wiederherstellen?
   Recover State: 'Status wiederherstellen'
   Recovering AFC system...: AFC-Wiederherstellung...
-  Recovering...: Wiederherstellung...
   Recovery failed: Wiederherstellung fehlgeschlagen
   'Recovery failed: {}': 'Wiederherstellung fehlgeschlagen: {}'
   Reduce Sensitivity: Empfindlichkeit verringern
@@ -3125,8 +3114,6 @@ translations:
   Reset Distances: Schrittweiten zurücksetzen
   Reset Distances?: Schrittweiten zurücksetzen?
   Reset Endless Spool: 'Endlosspule zurücksetzen'
-  Reset Endless Spool failed: 'Zurücksetzen der Endlosspule fehlgeschlagen'
-  Reset Endless Spool?: 'Endlosspule zurücksetzen?'
   Reset Home Screen?: Startbildschirm zurücksetzen?
   Reset Motor Timer: 'Motor-Laufzeitzähler zurücksetzen'
   Reset Servo Counter: 'Servozähler zurücksetzen'
@@ -3687,7 +3674,6 @@ translations:
   Switch the active tool or extruder: Aktives Werkzeug oder Extruder wechseln
   Switch to a backup slot on runout: Bei Filamentende zu einem Ersatz-Slot wechseln
   Switch to a matching slot on runout: Bei Filamentende zu einem passenden Slot wechseln
-  Switch to a matching spool when one runs out: 'Bei Filamentende zu einer passenden Spule wechseln'
   Switch to v%s: 'Zu v%s wechseln'
   Switch to {}?: 'Zu {} wechseln?'
   Switched to {}: 'Gewechselt zu {}'
@@ -3972,7 +3958,6 @@ translations:
   This channel offers v{}, older than the installed v{}. Anything added since then will be removed.: 'Dieser Kanal bietet v{}, älter als die installierte v{}. Alles seither Hinzugekommene wird entfernt.'
   ? "This check runs Klipper's resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.\n\nEach sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs."
   : "Diese Prüfung führt Klippers Resonanztest entlang jedes Riemenpfads aus und vergleicht die beiden Antworten. Ausgeglichene Riemen ergeben Kurven gleicher Form mit Spitzen bei denselben Frequenzen.\n\nJeder Sweep dauert ein paar Minuten und bewegt den Werkzeugkopf; halten Sie Abstand zum Drucker, während er läuft."
-  This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again.: Dies löscht alle Endlosspulen-Reserven. Der Druck stoppt bei Filamentende, bis du die Endlosspule erneut einrichtest.
   This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen.: Dieses Gerät hat keine kabelgebundene Netzwerkverbindung. Wenn Sie WiFi ausschalten, kann es nur über diesen Bildschirm wieder eingeschaltet werden.
   ? This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a "Timer Too Close" error or restart mid-test. Continue anyway?
   : Dieses Gerät hat nur {} MB RAM. Die Resonanzkalibrierung ist speicherintensiv und kann dazu führen, dass die Drucker-Firmware einen "Timer Too Close"-Fehler meldet oder mitten im Test neu startet. Trotzdem fortfahren?
@@ -4124,7 +4109,6 @@ translations:
   Tool offsets (mm): Werkzeug-Offsets (mm)
   Tool offsets saved: Werkzeug-Offsets gespeichert
   Tool swap: Werkzeugwechsel
-  Toolchange purge: 'Werkzeugwechsel-Entlüftung'
   Toolhead: 'Werkzeugkopf'
   Toolhead Calibration Running: 'Werkzeugkopf-Kalibrierung läuft'
   Toolhead LED: 'Werkzeugkopf-LED'
@@ -4551,7 +4535,6 @@ translations:
   nozzle: Düse
   of: von
   'off': aus
-  AFC's remember_spool is retaining spool info in firmware; that takes precedence over this toggle: AFCs remember_spool behält Spuleninfos in der Firmware; das hat Vorrang vor diesem Schalter
   AI detection: AI-Erkennung
   Modifying G-code is not available on this device. Printing original file.: 'Das Ändern von G-Code ist auf diesem Gerät nicht verfügbar. Die Originaldatei wird gedruckt.'
   Modifying G-code needs the HelixPrint plugin. Printing original file.: Zum Ändern von G-Code wird das HelixPrint-Plugin benötigt. Die Originaldatei wird gedruckt.
@@ -4613,13 +4596,10 @@ translations:
   '{} critical': '{} kritisch'
   '{} critical hardware issues': '{} kritische Hardwareprobleme'
   "{} didn't load. Check that its hotend is seated and do a test extrude before resuming.": '{} wurde nicht geladen. Prüfen Sie, ob das Hotend richtig sitzt, und extrudieren Sie testweise, bevor Sie fortsetzen.'
-  '{} disabled': '{} deaktiviert'
-  '{} enabled': '{} aktiviert'
   '{} failed: {}': '{} fehlgeschlagen: {}'
   '{} filament': '{} Filament'
   '{} filament sensors available': '{} Filamentsensoren verfügbar'
   '{} filament • {}': '{} Filament • {}'
-  '{} firmware': '{} Firmware'
   '{} h': '{} Std'
   '{} h of {} h': '{} Std von {} Std'
   '{} has no hotend': "{} hat kein Hotend"
@@ -4659,12 +4639,9 @@ translations:
   '{} presets': '{} Voreinstellungen'
   '{} prints': '{} Drucke'
   '{} queued': '{} in der Warteschlange'
-  '{} serial': '{} Seriennummer'
-  '{} set to {}': '{} auf {} gesetzt'
   '{} set to {} {}': '{} auf {} {} gesetzt'
   '{} slots': '{} Slots'
   '{} spool cleared': '{}: Spule gelöscht'
-  '{} started': '{} gestartet'
   '{} target set to {}°C': '{}-Zieltemperatur auf {}°C gesetzt'
   '{} tighter than {}': "{} straffer als {}"
   '{} turn': "{} Umdr."

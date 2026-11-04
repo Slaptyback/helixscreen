@@ -233,7 +233,7 @@ parsed for two purposes: a material-code-to-name lookup used when resolving a sl
 name, and the per-lane group ordinals (`AmsSystemInfo::endless_spool_group_ids`) behind the
 `OnWithoutBackup` derivation above. Nothing is pushed back to the firmware on its basis.
 
-The user-facing on/off control is the generic Endless Spool switch in the device operations
+The user-facing on/off control was the generic Endless Spool switch in the removed device operations overlay
 (`AmsBackend::set_endless_spool_enabled()`; the capabilities report `switchable`), which reaches
 `AmsBackendCfs::apply_endless_spool_enabled()` and emits
 `BOX_ENABLE_AUTO_REFILL ENABLE=1|0` — a setter, not a toggle: it sends the switch's value as

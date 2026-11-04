@@ -177,7 +177,6 @@
   <translation tag="AFC reset complete" en="AFC reset complete"/>
   <translation tag="AFC reset failed" en="AFC reset failed"/>
   <translation tag="AFC retracts filament from the toolhead at end of print" en="AFC retracts filament from the toolhead at end of print"/>
-  <translation tag="AFC&apos;s remember_spool is retaining spool info in firmware; that takes precedence over this toggle" en="AFC&apos;s remember_spool is retaining spool info in firmware; that takes precedence over this toggle"/>
   <translation tag="AI detection" en="AI detection"/>
   <translation tag="ALL DEVICES" en="ALL DEVICES"/>
   <translation tag="AMS" en="AMS"/>
@@ -191,9 +190,7 @@
   <translation tag="AUTOMATION" en="AUTOMATION"/>
   <translation tag="Abort" en="Abort"/>
   <translation tag="Abort already in progress" en="Abort already in progress"/>
-  <translation tag="Abort failed" en="Abort failed"/>
   <translation tag="Aborting AFC operation..." en="Aborting AFC operation..."/>
-  <translation tag="Aborting..." en="Aborting..."/>
   <translation tag="About" en="About"/>
   <translation tag="Above target" en="Above target"/>
   <translation tag="Accel to Decel" en="Accel to Decel"/>
@@ -674,7 +671,6 @@
   <translation tag="Clear All Events" en="Clear All Events"/>
   <translation tag="Clear Console?" en="Clear Console?"/>
   <translation tag="Clear Spool" en="Clear Spool"/>
-  <translation tag="Clear every Endless Spool backup" en="Clear every Endless Spool backup"/>
   <translation tag="Clear extruder only" en="Clear extruder only"/>
   <translation tag="Clear failed" en="Clear failed"/>
   <translation tag="Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament&apos;s packaging) and close the door." en="Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament&apos;s packaging) and close the door."/>
@@ -961,7 +957,6 @@
   <translation tag="Dev" en="Dev"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" en="Dev channel requires dev_url in update_urls.json"/>
   <translation tag="Device" en="Device"/>
-  <translation tag="Device Section" en="Device Section"/>
   <translation tag="Device connected" en="Device connected"/>
   <translation tag="Device name" en="Device name"/>
   <translation tag="Device name is required" en="Device name is required"/>
@@ -1098,8 +1093,6 @@
   <translation tag="End the test print?" en="End the test print?"/>
   <translation tag="Ended" en="Ended"/>
   <translation tag="Endless Spool" en="Endless Spool"/>
-  <translation tag="Endless Spool backups cleared" en="Endless Spool backups cleared"/>
-  <translation tag="Endless Spool change failed" en="Endless Spool change failed"/>
   <translation tag="Endless Spool is configured in its package, not from here" en="Endless Spool is configured in its package, not from here"/>
   <translation tag="Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout" en="Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout"/>
   <translation tag="Endless Spool is turned off on this MMU" en="Endless Spool is turned off on this MMU"/>
@@ -1425,7 +1418,6 @@
   <translation tag="Fireflies" en="Fireflies"/>
   <translation tag="Fireworks" en="Fireworks"/>
   <translation tag="Firmware Restart" en="Firmware Restart"/>
-  <translation tag="Firmware reports no bypass. Enable if you feed filament straight to the extruder" en="Firmware reports no bypass. Enable if you feed filament straight to the extruder"/>
   <translation tag="Firmware restart failed: {}" en="Firmware restart failed: {}"/>
   <translation tag="Firmware restarting..." en="Firmware restarting..."/>
   <translation tag="Firmware saved X = Y&apos;s value; the measured X result was discarded" en="Firmware saved X = Y&apos;s value; the measured X result was discarded"/>
@@ -2097,7 +2089,6 @@
   <translation tag="Multi-Filament Overview" en="Multi-Filament Overview"/>
   <translation tag="Multi-Filament System" en="Multi-Filament System"/>
   <translation tag="Multi-Filament System Detected" en="Multi-Filament System Detected"/>
-  <translation tag="Multi-Filament System Management" en="Multi-Filament System Management"/>
   <translation tag="Multi-Filament System Status" en="Multi-Filament System Status"/>
   <translation tag="Multi-Filament System is busy: {}" en="Multi-Filament System is busy: {}"/>
   <translation tag="Multi-Filament System not available" en="Multi-Filament System not available"/>
@@ -2452,7 +2443,6 @@
   <translation tag="Peak Freq" en="Peak Freq"/>
   <translation tag="Peak:" en="Peak:"/>
   <translation tag="Peaks {} Hz" en="Peaks {} Hz"/>
-  <translation tag="Pending spool" en="Pending spool"/>
   <translation tag="Performance" en="Performance"/>
   <translation tag="Permission denied. Check printer configuration." en="Permission denied. Check printer configuration."/>
   <translation tag="Phomemo (Bluetooth)" en="Phomemo (Bluetooth)"/>
@@ -2729,7 +2719,6 @@
   <translation tag="Quick Button 2" en="Quick Button 2"/>
   <translation tag="Quick Button 3" en="Quick Button 3"/>
   <translation tag="Quick Button 4" en="Quick Button 4"/>
-  <translation tag="Quick actions, calibration, speed" en="Quick actions, calibration, speed"/>
   <translation tag="Quiet" en="Quiet"/>
   <translation tag="RAM" en="RAM"/>
   <translation tag="RFCOMM connect failed" en="RFCOMM connect failed"/>
@@ -2784,7 +2773,6 @@
   <translation tag="Recover MMU state?" en="Recover MMU state?"/>
   <translation tag="Recover State" en="Recover State"/>
   <translation tag="Recovering AFC system..." en="Recovering AFC system..."/>
-  <translation tag="Recovering..." en="Recovering..."/>
   <translation tag="Recovery failed" en="Recovery failed"/>
   <translation tag="Recovery failed: {}" en="Recovery failed: {}"/>
   <translation tag="Recycled" en="Recycled"/>
@@ -2854,8 +2842,6 @@
   <translation tag="Reset Distances" en="Reset Distances"/>
   <translation tag="Reset Distances?" en="Reset Distances?"/>
   <translation tag="Reset Endless Spool" en="Reset Endless Spool"/>
-  <translation tag="Reset Endless Spool failed" en="Reset Endless Spool failed"/>
-  <translation tag="Reset Endless Spool?" en="Reset Endless Spool?"/>
   <translation tag="Reset Home Screen?" en="Reset Home Screen?"/>
   <translation tag="Reset Motor Timer" en="Reset Motor Timer"/>
   <translation tag="Reset Servo Counter" en="Reset Servo Counter"/>
@@ -3355,7 +3341,6 @@
   <translation tag="Switch the active tool or extruder" en="Switch the active tool or extruder"/>
   <translation tag="Switch to a backup slot on runout" en="Switch to a backup slot on runout"/>
   <translation tag="Switch to a matching slot on runout" en="Switch to a matching slot on runout"/>
-  <translation tag="Switch to a matching spool when one runs out" en="Switch to a matching spool when one runs out"/>
   <translation tag="Switch to v%s" en="Switch to v%s"/>
   <translation tag="Switch to {}?" en="Switch to {}?"/>
   <translation tag="Switched to {}" en="Switched to {}"/>
@@ -3589,7 +3574,6 @@
   <translation tag="This cannot be undone." en="This cannot be undone."/>
   <translation tag="This channel offers v{}, older than the installed v{}. Anything added since then will be removed." en="This channel offers v{}, older than the installed v{}. Anything added since then will be removed."/>
   <translation tag="This check runs Klipper&apos;s resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.&#10;&#10;Each sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs." en="This check runs Klipper&apos;s resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.&#10;&#10;Each sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs."/>
-  <translation tag="This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again." en="This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again."/>
   <translation tag="This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen." en="This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen."/>
   <translation tag="This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a &quot;Timer Too Close&quot; error or restart mid-test. Continue anyway?" en="This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a &quot;Timer Too Close&quot; error or restart mid-test. Continue anyway?"/>
   <translation tag="This device has very little RAM. Resonance calibration is memory-intensive and may cause a &quot;Timer Too Close&quot; error. Continue anyway?" en="This device has very little RAM. Resonance calibration is memory-intensive and may cause a &quot;Timer Too Close&quot; error. Continue anyway?"/>
@@ -3708,7 +3692,6 @@
   <translation tag="Tool offsets (mm)" en="Tool offsets (mm)"/>
   <translation tag="Tool offsets saved" en="Tool offsets saved"/>
   <translation tag="Tool swap" en="Tool swap"/>
-  <translation tag="Toolchange purge" en="Toolchange purge"/>
   <translation tag="Toolhead" en="Toolhead"/>
   <translation tag="Toolhead Calibration Running" en="Toolhead Calibration Running"/>
   <translation tag="Toolhead LED" en="Toolhead LED"/>
@@ -4172,13 +4155,10 @@
   <translation tag="{} critical" en="{} critical"/>
   <translation tag="{} critical hardware issues" en="{} critical hardware issues"/>
   <translation tag="{} didn&apos;t load. Check that its hotend is seated and do a test extrude before resuming." en="{} didn&apos;t load. Check that its hotend is seated and do a test extrude before resuming."/>
-  <translation tag="{} disabled" en="{} disabled"/>
-  <translation tag="{} enabled" en="{} enabled"/>
   <translation tag="{} failed: {}" en="{} failed: {}"/>
   <translation tag="{} filament" en="{} filament"/>
   <translation tag="{} filament sensors available" en="{} filament sensors available"/>
   <translation tag="{} filament • {}" en="{} filament • {}"/>
-  <translation tag="{} firmware" en="{} firmware"/>
   <translation tag="{} h" en="{} h"/>
   <translation tag="{} h of {} h" en="{} h of {} h"/>
   <translation tag="{} has no hotend" en="{} has no hotend"/>
@@ -4216,12 +4196,9 @@
   <translation tag="{} presets" en="{} presets"/>
   <translation tag="{} prints" en="{} prints"/>
   <translation tag="{} queued" en="{} queued"/>
-  <translation tag="{} serial" en="{} serial"/>
-  <translation tag="{} set to {}" en="{} set to {}"/>
   <translation tag="{} set to {} {}" en="{} set to {} {}"/>
   <translation tag="{} slots" en="{} slots"/>
   <translation tag="{} spool cleared" en="{} spool cleared"/>
-  <translation tag="{} started" en="{} started"/>
   <translation tag="{} target set to {}°C" en="{} target set to {}°C"/>
   <translation tag="{} tighter than {}" en="{} tighter than {}"/>
   <translation tag="{} turn" en="{} turn"/>

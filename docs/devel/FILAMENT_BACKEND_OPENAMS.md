@@ -143,7 +143,7 @@ unload. While `ready` is false, every action is refused.
   screen runs, `OPENAMS_LOAD` holds Klipper's G-code queue, and the cancel could not run
   until nothing was left to cancel. That case is refused as busy, and the backend's own
   record of the load is left alone. `can_cancel_operation()` answers false in that case,
-  so Device Operations shows Abort disabled rather than offering one that fails. The
+  so a caller sees Abort refused rather than offered and failing. The
   manager's `openams/cancel_load` webhook can interrupt a load, but Moonraker does not
   expose it.
 - **Homing** is the macro's job, so none is added (`skip_homing`).

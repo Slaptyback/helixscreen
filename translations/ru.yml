@@ -242,9 +242,7 @@ translations:
   AUTOMATION: АВТОМАТИЗАЦИЯ
   Abort: Прервать
   Abort already in progress: Прерывание уже выполняется
-  Abort failed: Ошибка прерывания
   Aborting AFC operation...: Прерывание операции AFC...
-  Aborting...: Прерывание...
   About: О программе
   Above target: Выше цели
   Accel to Decel: Ускорение к торможению
@@ -783,7 +781,6 @@ translations:
   Clear All Events: Очистить все события
   Clear Console?: Очистить консоль?
   Clear Spool: Убрать катушку
-  Clear every Endless Spool backup: Очистить все резервы бесконечной катушки
   Clear extruder only: 'Только очистить экструдер'
   Clear failed: Ошибка очистки
   ? Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament's packaging) and close the door.
@@ -1104,7 +1101,6 @@ translations:
   Dev: Разработка
   Dev channel requires dev_url in update_urls.json: Dev-канал требует dev_url в update_urls.json
   Device: Устройство
-  Device Section: Раздел устройств
   Device connected: 'Устройство подключено'
   Device name: Имя устройства
   Device name is required: Требуется название устройства
@@ -1255,8 +1251,6 @@ translations:
   End the test print?: Завершить тестовую печать?
   Ended: Завершено
   Endless Spool: 'Бесконечная катушка'
-  Endless Spool backups cleared: Резервы бесконечной катушки очищены
-  Endless Spool change failed: 'Не удалось изменить бесконечную катушку'
   Endless Spool is configured in its package, not from here: Бесконечная катушка настраивается в своём плагине, не здесь
   Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout: Бесконечная катушка включена, но нет двух слотов с совпадающим филаментом, поэтому переключение при обрыве не сработает
   Endless Spool is turned off on this MMU: 'Бесконечная катушка отключена на этом MMU'
@@ -1602,7 +1596,6 @@ translations:
   Fireflies: Светлячки
   Fireworks: Фейерверк
   Firmware Restart: Перезапуск прошивки
-  Firmware reports no bypass. Enable if you feed filament straight to the extruder: Прошивка не сообщает о байпасе. Включите, если филамент подаётся прямо в экструдер.
   'Firmware restart failed: {}': 'Ошибка перезапуска прошивки: {}'
   Firmware restarting...: Перезапуск прошивки...
   Firmware saved X = Y's value; the measured X result was discarded: Прошивка сохранила для X значение Y; результат измерения X был отброшен
@@ -2347,7 +2340,6 @@ translations:
   Multi-Filament Overview: Обзор мульти-филамента
   Multi-Filament System: Мультифиламентная система
   Multi-Filament System Detected: Обнаружена мультифиламентная система
-  Multi-Filament System Management: Управление мульти-филаментной системой
   Multi-Filament System Status: 'Состояние мультифиламентной системы'
   'Multi-Filament System is busy: {}': 'Мультифиламентная система занята: {}'
   Multi-Filament System not available: Мультифиламентная система недоступна
@@ -2723,7 +2715,6 @@ translations:
   Peak Freq: Пиковая частота
   'Peak:': 'Пик:'
   Peaks {} Hz: "Пики {} Гц"
-  Pending spool: 'Ожидающая катушка'
   Performance: Производительность
   Permission denied. Check printer configuration.: Доступ запрещён. Проверьте конфигурацию принтера.
   Phomemo (Bluetooth): Phomemo (Bluetooth)
@@ -3032,7 +3023,6 @@ translations:
   Quick Button 2: Быстрая кнопка 2
   Quick Button 3: Быстрая кнопка 3
   Quick Button 4: Быстрая кнопка 4
-  Quick actions, calibration, speed: Быстрые действия, калибровка, скорость
   Quiet: 'Тихий'
   RAM: RAM
   RFCOMM connect failed: Не удалось подключиться по RFCOMM
@@ -3090,7 +3080,6 @@ translations:
   Recover MMU state?: Восстановить состояние MMU?
   Recover State: 'Восстановить состояние'
   Recovering AFC system...: Восстановление системы AFC...
-  Recovering...: Восстановление...
   Recovery failed: Восстановление не удалось
   'Recovery failed: {}': 'Восстановление не удалось: {}'
   Reduce Sensitivity: Снизить чувствительность
@@ -3165,8 +3154,6 @@ translations:
   Reset Distances: Сброс расстояний
   Reset Distances?: Сбросить расстояния?
   Reset Endless Spool: 'Сбросить бесконечную катушку'
-  Reset Endless Spool failed: 'Не удалось сбросить бесконечную катушку'
-  Reset Endless Spool?: 'Сбросить бесконечную катушку?'
   Reset Home Screen?: Сбросить главный экран?
   Reset Motor Timer: 'Сбросить таймер мотора'
   Reset Servo Counter: 'Сбросить счётчик сервопривода'
@@ -3730,7 +3717,6 @@ translations:
   Switch the active tool or extruder: Смена активного инструмента
   Switch to a backup slot on runout: Переключаться на резервный слот при окончании филамента
   Switch to a matching slot on runout: Переключаться на подходящий слот при окончании филамента
-  Switch to a matching spool when one runs out: 'Переключаться на подходящую катушку, когда одна закончится'
   Switch to v%s: 'Перейти на v%s'
   Switch to {}?: 'Переключиться на {}?'
   Switched to {}: 'Переключено на {}'
@@ -4009,7 +3995,6 @@ translations:
   This channel offers v{}, older than the installed v{}. Anything added since then will be removed.: 'Этот канал предлагает v{}, старее установленной v{}. Всё добавленное с тех пор будет удалено.'
   ? "This check runs Klipper's resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.\n\nEach sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs."
   : "Эта проверка запускает резонансный тест Klipper по каждому пути ремня и сравнивает два отклика. Сбалансированные ремни дают кривые одинаковой формы с пиками на одних и тех же частотах.\n\nКаждый свип занимает несколько минут и перемещает печатающую головку; держитесь подальше от принтера во время работы."
-  This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again.: Это очистит все резервы бесконечной катушки. Печать будет останавливаться при окончании филамента, пока вы снова не настроите бесконечную катушку.
   This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen.: У этого устройства нет проводного подключения к сети. Если выключить WiFi, включить его обратно можно будет только с этого экрана.
   ? This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a "Timer Too Close" error or restart mid-test. Continue anyway?
   : На этом устройстве всего {} МБ ОЗУ. Калибровка резонансов требует много памяти и может привести к тому, что прошивка принтера сообщит об ошибке "Timer Too Close" или перезапустится во время теста. Всё равно продолжить?
@@ -4158,7 +4143,6 @@ translations:
   Tool offsets (mm): Смещения инструментов (мм)
   Tool offsets saved: Смещения инструментов сохранены
   Tool swap: Смена инструмента
-  Toolchange purge: 'Продувка при смене инструмента'
   Toolhead: 'Печатающая головка'
   Toolhead Calibration Running: 'Идёт калибровка головок'
   Toolhead LED: 'LED печатающей головки'
@@ -4584,7 +4568,6 @@ translations:
   nozzle: сопло
   of: из
   'off': выкл
-  AFC's remember_spool is retaining spool info in firmware; that takes precedence over this toggle: Параметр remember_spool в AFC сохраняет данные катушки в прошивке и имеет приоритет над этим переключателем
   AI detection: AI-детекция
   Modifying G-code is not available on this device. Printing original file.: 'Изменение G-code недоступно на этом устройстве. Будет напечатан исходный файл.'
   Modifying G-code needs the HelixPrint plugin. Printing original file.: Для изменения G-code нужен плагин HelixPrint. Печатается исходный файл.
@@ -4653,13 +4636,10 @@ translations:
     many: '{} критических проблем с оборудованием'
     other: '{} критические проблемы с оборудованием'
   "{} didn't load. Check that its hotend is seated and do a test extrude before resuming.": '{}: филамент не загрузился. Перед продолжением проверьте, что хотэнд установлен правильно, и выполните пробную экструзию.'
-  '{} disabled': '{} выключено'
-  '{} enabled': '{} включено'
   '{} failed: {}': 'Ошибка {}: {}'
   '{} filament': '{} филамента'
   '{} filament sensors available': 'Доступно датчиков филамента: {}'
   '{} filament • {}': '{} филамента • {}'
-  '{} firmware': 'Прошивка {}'
   '{} h': '{} ч'
   '{} h of {} h': '{} ч из {} ч'
   '{} has no hotend': "У {} нет хотэнда"
@@ -4710,8 +4690,6 @@ translations:
     many: '{} печатей'
     other: '{} печати'
   '{} queued': 'В очереди: {}'
-  '{} serial': 'Серийный номер {}'
-  '{} set to {}': '{} установлено на {}'
   '{} set to {} {}': '{} установлено на {} {}'
   '{} slots':
     one: '{} слот'
@@ -4719,7 +4697,6 @@ translations:
     many: '{} слотов'
     other: '{} слота'
   '{} spool cleared': '{}: катушка удалена'
-  '{} started': '{} запущено'
   '{} target set to {}°C': Целевая температура {} — {}°C
   '{} tighter than {}': "{} туже, чем {}"
   '{} turn': "{} об."

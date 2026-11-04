@@ -172,7 +172,9 @@ TEST_CASE_METHOD(PageRowsFixture,
     CHECK(has("row_allow_cold_extrude"));
     CHECK(has("row_filament_auto_cooldown"));
     CHECK(has("row_filament_auto_open_editor"));
-    CHECK(has("row_ams_settings"));
+    // The owner removed the Multi-Filament System Management page: no row opens it.
+    CHECK_FALSE(has("row_ams_settings"));
+    CHECK_FALSE(has("container_ams_settings"));
     build("settings_safety_overlay");
     CHECK_FALSE(has("row_allow_cold_extrude"));
     build("settings_hardware_overlay");

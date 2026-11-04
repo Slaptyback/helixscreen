@@ -194,9 +194,7 @@ translations:
   AUTOMATION: 自動化
   Abort: 中止
   Abort already in progress: 中止がすでに進行中です
-  Abort failed: 中止に失敗
   Aborting AFC operation...: AFC操作を中止中...
-  Aborting...: 中止中...
   About: バージョン情報
   Above target: 目標より高い
   Accel to Decel: 加速から減速
@@ -686,7 +684,6 @@ translations:
   Clear All Events: すべてのイベントをクリア
   Clear Console?: コンソールをクリアしますか？
   Clear Spool: スプールを解除
-  Clear every Endless Spool backup: エンドレススプールの予備をすべて消去
   Clear extruder only: 'エクストルーダーだけを空にする'
   Clear failed: クリアに失敗しました
   ? Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament's packaging) and close the door.
@@ -993,7 +990,6 @@ translations:
   Dev: 開発版
   Dev channel requires dev_url in update_urls.json: 開発チャンネルには update_urls.json に dev_url が必要です
   Device: デバイス
-  Device Section: デバイスセクション
   Device connected: 'デバイスが接続されました'
   Device name: デバイス名
   Device name is required: デバイス名は必須です
@@ -1141,8 +1137,6 @@ translations:
   End the test print?: テスト印刷を終了しますか?
   Ended: 終了
   Endless Spool: 'エンドレススプール'
-  Endless Spool backups cleared: エンドレススプールの予備を消去しました
-  Endless Spool change failed: 'エンドレススプールの変更に失敗しました'
   Endless Spool is configured in its package, not from here: エンドレススプールはプラグイン側で設定します
   Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout: エンドレススプールはオンですが、フィラメントが一致するスロットが2つないため、フィラメント切れになっても何も切り替わりません
   Endless Spool is turned off on this MMU: 'この MMU ではエンドレススプールが無効です'
@@ -1476,7 +1470,6 @@ translations:
   Fireflies: ホタル
   Fireworks: 花火
   Firmware Restart: ファームウェア再起動
-  Firmware reports no bypass. Enable if you feed filament straight to the extruder: ファームウェアはバイパスがないと報告しています。フィラメントをエクストルーダーに直接送っている場合は有効にしてください
   'Firmware restart failed: {}': 'ファームウェア再起動に失敗しました: {}'
   Firmware restarting...: ファームウェア再起動中...
   Firmware saved X = Y's value; the measured X result was discarded: ファームウェアは X の値として Y の値を保存しました。測定された X の結果は破棄されました。
@@ -2179,7 +2172,6 @@ translations:
   Multi-Filament Overview: マルチフィラメント概要
   Multi-Filament System: マルチフィラメントシステム
   Multi-Filament System Detected: マルチフィラメントシステムを検出
-  Multi-Filament System Management: マルチフィラメントシステム管理
   Multi-Filament System Status: 'マルチフィラメントシステムの状態'
   'Multi-Filament System is busy: {}': 'マルチフィラメントシステムがビジー状態: {}'
   Multi-Filament System not available: マルチフィラメントシステムが利用できません
@@ -2548,7 +2540,6 @@ translations:
   Peak Freq: ピーク周波数
   'Peak:': 'ピーク:'
   Peaks {} Hz: "ピーク {} Hz"
-  Pending spool: '保留中のスプール'
   Performance: パフォーマンス
   Permission denied. Check printer configuration.: 権限がありません。プリンターの設定を確認してください。
   Phomemo (Bluetooth): Phomemo (Bluetooth)
@@ -2832,7 +2823,6 @@ translations:
   Quick Button 2: クイックボタン2
   Quick Button 3: クイックボタン3
   Quick Button 4: クイックボタン4
-  Quick actions, calibration, speed: クイックアクション、キャリブレーション、速度
   Quiet: '静音'
   RAM: RAM
   RFCOMM connect failed: RFCOMM 接続に失敗しました
@@ -2888,7 +2878,6 @@ translations:
   Recover MMU state?: MMU の状態を復旧しますか？
   Recover State: '状態を回復'
   Recovering AFC system...: AFCシステムを復旧中...
-  Recovering...: 復旧中...
   Recovery failed: 復旧失敗
   'Recovery failed: {}': '復旧に失敗しました: {}'
   Reduce Sensitivity: 感度を下げる
@@ -2959,8 +2948,6 @@ translations:
   Reset Distances: 距離をリセット
   Reset Distances?: 距離をリセットしますか？
   Reset Endless Spool: 'エンドレススプールをリセット'
-  Reset Endless Spool failed: 'エンドレススプールのリセットに失敗しました'
-  Reset Endless Spool?: 'エンドレススプールをリセットしますか？'
   Reset Home Screen?: ホーム画面をリセットしますか？
   Reset Motor Timer: 'モータータイマーをリセット'
   Reset Servo Counter: 'サーボカウンターをリセット'
@@ -3479,7 +3466,6 @@ translations:
   Switch the active tool or extruder: アクティブなツールやエクストルーダーを切り替え
   Switch to a backup slot on runout: フィラメント切れ時に予備スロットへ切り替え
   Switch to a matching slot on runout: フィラメント切れ時に一致するスロットへ切り替え
-  Switch to a matching spool when one runs out: 'スプールが切れたら一致するスプールに切り替え'
   Switch to v%s: 'v%s に切り替え'
   Switch to {}?: '{} に切り替えますか?'
   Switched to {}: '{} に切替えました'
@@ -3742,7 +3728,6 @@ translations:
   This channel offers v{}, older than the installed v{}. Anything added since then will be removed.: 'このチャンネルが提供するのは v{} で、インストール済みの v{} より古いバージョンです。それ以降に追加されたものは削除されます。'
   ? "This check runs Klipper's resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.\n\nEach sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs."
   : "このチェックはKlipperの共振テストを各ベルトパスに沿って実行し、2つの応答を比較します。バランスの取れたベルトは同じ形の曲線になり、ピークが同じ周波数に現れます。\n\n各スイープには数分かかり、ツールヘッドが動きます。実行中はプリンターから離れてください。"
-  This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again.: エンドレススプールの予備をすべて消去します。エンドレススプールを再設定するまで、フィラメント切れで印刷が停止します。
   This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen.: このデバイスには有線ネットワーク接続がありません。WiFiをオフにすると、この画面からのみオンに戻せます。
   ? This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a "Timer Too Close" error or restart mid-test. Continue anyway?
   : このデバイスの RAM は {} MB しかありません。共振キャリブレーションはメモリを大量に消費し、プリンターのファームウェアが "Timer Too Close" エラーを報告したり、テスト中に再起動したりする可能性があります。それでも続行しますか？
@@ -3880,7 +3865,6 @@ translations:
   Tool offsets (mm): ツールオフセット (mm)
   Tool offsets saved: ツールオフセットを保存しました
   Tool swap: ツール交換
-  Toolchange purge: 'ツール交換パージ'
   Toolhead: 'ツールヘッド'
   Toolhead Calibration Running: 'ツールヘッドのキャリブレーション実行中'
   Toolhead LED: 'ツールヘッドLED'
@@ -4288,7 +4272,6 @@ translations:
   nozzle: ノズル
   of: の
   'off': オフ
-  AFC's remember_spool is retaining spool info in firmware; that takes precedence over this toggle: AFC の remember_spool がファームウェア側でスプール情報を保持しているため、このトグル設定より優先されます
   AI detection: AI 検出
   Modifying G-code is not available on this device. Printing original file.: 'このデバイスでは G-code を変更できません。元のファイルを印刷します。'
   Modifying G-code needs the HelixPrint plugin. Printing original file.: G-codeの変更にはHelixPrintプラグインが必要です。元のファイルを印刷します。
@@ -4349,13 +4332,10 @@ translations:
   '{} critical': '重大 {} 件'
   '{} critical hardware issues': '{} 個の重要なハードウェアの問題'
   "{} didn't load. Check that its hotend is seated and do a test extrude before resuming.": '{}がロードされませんでした。再開する前に、ホットエンドが正しく取り付けられているか確認し、テスト押し出しを行ってください。'
-  '{} disabled': '{} を無効にしました'
-  '{} enabled': '{} を有効にしました'
   '{} failed: {}': '{} に失敗しました: {}'
   '{} filament': 'フィラメント {}'
   '{} filament sensors available': '{} 個のフィラメントセンサーが利用可能です'
   '{} filament • {}': 'フィラメント {} • {}'
-  '{} firmware': '{} ファームウェア'
   '{} h': '{} 時間'
   '{} h of {} h': '{} / {} 時間'
   '{} has no hotend': "{}にはホットエンドがありません"
@@ -4393,12 +4373,9 @@ translations:
   '{} presets': '{} 個のプリセット'
   '{} prints': '{} 件'
   '{} queued': '{} 件キュー中'
-  '{} serial': '{} シリアル番号'
-  '{} set to {}': '{} を {} に設定しました'
   '{} set to {} {}': '{} を {} {} に設定しました'
   '{} slots': '{} スロット'
   '{} spool cleared': '{} のスプールをクリアしました'
-  '{} started': '{} を開始しました'
   '{} target set to {}°C': '{} 目標温度を {}°C に設定しました'
   '{} tighter than {}': "{}は{}より張っている"
   '{} turn': "{}回転"

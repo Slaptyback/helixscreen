@@ -50,7 +50,7 @@ std::string preheat_status_text(bool step_list_shows_temp, int current_c, int ta
  *
  * Manages the right-column sidebar used by both AmsPanel and AmsOverviewPanel.
  * Contains: current loaded card, status display, step progress stepper,
- * action buttons (unload/reset/settings/bypass), and dryer card.
+ * action buttons (unload/reset/bypass), and dryer card.
  *
  * Uses user_data callback routing pattern (same as AmsDryerCard).
  * Static callbacks traverse parent chain to find the AmsOperationSidebar instance.
@@ -412,9 +412,6 @@ class AmsOperationSidebar {
 
     // Static callback routing
     static AmsOperationSidebar* get_instance_from_event(lv_event_t* e);
-
-    // Static XML callbacks
-    static void on_settings_clicked_cb(lv_event_t* e);
 };
 
 } // namespace helix::ui

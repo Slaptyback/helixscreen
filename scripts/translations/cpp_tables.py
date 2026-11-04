@@ -8,7 +8,7 @@ that way. Device sections/actions and toolchange step models are static tables
 of ``const char*`` / ``std::string``, and the UI translates them at render time
 through a variable::
 
-    lv_tr(section.description.c_str())    ui_ams_device_operations_overlay.cpp
+    lv_tr(section.description.c_str())    (a backend's device-section table)
     lv_tr(s.label.c_str())                ui_ams_sidebar.cpp
 
 A regex over the call site sees ``section.description``, not the strings the

@@ -138,7 +138,7 @@ dialog has no buttons.
 
 ## Device actions
 
-Four sections on the device operations overlay, each listed only when it holds an action, and
+Four sections the backend declares (the device operations overlay that listed them is removed), each listed only when it holds an action, and
 nothing at all on an unrecognized contract:
 
 | Section | Actions | Gates |

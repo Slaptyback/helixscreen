@@ -5,7 +5,6 @@
 
 #include "ui_afc_fault_path.h"
 #include "ui_ams_detail.h"
-#include "ui_ams_device_operations_overlay.h"
 #include "ui_ams_environment_overlay.h"
 #include "ui_ams_sidebar.h"
 #include "ui_ams_slot.h"
@@ -116,15 +115,13 @@ void ensure_ams_widgets_registered() {
     // AMS panel has been opened.
 
     // Register AMS overlay callbacks BEFORE XML parsing
-    helix::ui::get_ams_device_operations_overlay().register_callbacks();
     helix::ui::get_ams_environment_overlay().register_callbacks();
 
     // Context menu callbacks registered by helix::ui::AmsContextMenu class
     // Slot editor and color picker callbacks registered by helix::ui::AmsEditOverlay class
 
     // Register XML components
-    // NOTE: Old AMS settings panels removed - Device Operations overlay is registered in
-    // xml_registration.cpp
+    // NOTE: Old AMS settings panels and the Device Operations overlay are removed.
     lv_xml_register_component_from_file(
         helix::asset_component_uri("ui_xml/components/ams_unit_detail.xml").c_str());
     lv_xml_register_component_from_file(

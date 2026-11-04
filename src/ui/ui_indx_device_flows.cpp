@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "ui_ams_device_section_detail_overlay.h"
 #include "ui_batch_filament_modal.h"
 #include "ui_error_reporting.h"
 #include "ui_guided_device_flow.h"
@@ -70,11 +69,6 @@ void write_flow_subjects(const std::string& text, int phase) {
 
 void set_flow_state(const std::string& text, int phase) {
     write_flow_subjects(text, phase);
-    // The backend's gates change with the run; the section shows that once
-    // rebuilt. Never builds the overlay: a completion can land during teardown.
-    if (auto* overlay = lazy_global_if_exists<AmsDeviceSectionDetailOverlay>()) {
-        overlay->refresh();
-    }
 }
 
 /// Whether a flow's run is still on the printer. Its end arrives through the

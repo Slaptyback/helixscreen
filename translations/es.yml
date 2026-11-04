@@ -200,9 +200,7 @@ translations:
   AUTOMATION: AUTOMATIZACIÓN
   Abort: Abortar
   Abort already in progress: Cancelación ya en curso
-  Abort failed: Error al cancelar
   Aborting AFC operation...: Cancelando operación AFC...
-  Aborting...: Cancelando...
   About: Acerca de
   Above target: Por encima del objetivo
   Accel to Decel: Acel a Desacel
@@ -739,7 +737,6 @@ translations:
   Clear All Events: Borrar Todos los Eventos
   Clear Console?: ¿Limpiar Consola?
   Clear Spool: Quitar bobina
-  Clear every Endless Spool backup: Borrar todas las reservas de la bobina infinita
   Clear extruder only: 'Solo vaciar el extrusor'
   Clear failed: Error al limpiar
   ? Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament's packaging) and close the door.
@@ -1061,7 +1058,6 @@ translations:
   Dev: Dev
   Dev channel requires dev_url in update_urls.json: Canal de desarrollo requiere dev_url en update_urls.json
   Device: Dispositivo
-  Device Section: Sección de dispositivo
   Device connected: 'Dispositivo conectado'
   Device name: Nombre del dispositivo
   Device name is required: El nombre del dispositivo es requerido
@@ -1212,8 +1208,6 @@ translations:
   End the test print?: ¿Terminar la impresión de prueba?
   Ended: Terminado
   Endless Spool: 'Bobina infinita'
-  Endless Spool backups cleared: Reservas de la bobina infinita borradas
-  Endless Spool change failed: 'No se pudo cambiar la bobina infinita'
   Endless Spool is configured in its package, not from here: La bobina infinita se configura en su plugin, no aquí
   Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout: La bobina infinita está activada, pero no hay dos ranuras con el mismo filamento, así que no se activará ningún cambio al agotarse
   Endless Spool is turned off on this MMU: 'La bobina infinita está desactivada en este MMU'
@@ -1563,8 +1557,6 @@ translations:
   Fireflies: Luciérnagas
   Fireworks: Fuegos artificiales
   Firmware Restart: Reinicio de Firmware
-  Firmware reports no bypass. Enable if you feed filament straight to the extruder: El
-    firmware no reporta bypass. Actívelo si alimenta el filamento directamente al extrusor.
   'Firmware restart failed: {}': 'Reinicio de firmware fallido: {}'
   Firmware restarting...: Reiniciando firmware...
   Firmware saved X = Y's value; the measured X result was discarded: El firmware guardó el valor de Y para X; el resultado medido de X se descartó
@@ -2307,7 +2299,6 @@ translations:
   Multi-Filament Overview: Vista general multi-filamento
   Multi-Filament System: Sistema multi-filamento
   Multi-Filament System Detected: Sistema multi-filamento detectado
-  Multi-Filament System Management: Gestión del sistema multi-filamento
   Multi-Filament System Status: 'Estado del sistema multi-filamento'
   'Multi-Filament System is busy: {}': 'Sistema multi-filamento ocupado: {}'
   Multi-Filament System not available: Sistema multi-filamento no disponible
@@ -2686,7 +2677,6 @@ translations:
   Peak Freq: Frec Pico
   'Peak:': 'Pico:'
   Peaks {} Hz: "Picos {} Hz"
-  Pending spool: 'Bobina pendiente'
   Performance: Rendimiento
   Permission denied. Check printer configuration.: Permiso denegado. Comprueba la configuración de la impresora.
   Phomemo (Bluetooth): Phomemo (Bluetooth)
@@ -2985,7 +2975,6 @@ translations:
   Quick Button 2: Botón Rápido 2
   Quick Button 3: Botón Rápido 3
   Quick Button 4: Botón Rápido 4
-  Quick actions, calibration, speed: Acciones rápidas, calibración, velocidad
   Quiet: 'Silencioso'
   RAM: RAM
   RFCOMM connect failed: Error al conectar RFCOMM
@@ -3043,7 +3032,6 @@ translations:
   Recover MMU state?: ¿Recuperar el estado del MMU?
   Recover State: 'Recuperar estado'
   Recovering AFC system...: Recuperando sistema AFC...
-  Recovering...: Recuperando...
   Recovery failed: Error en recuperación
   'Recovery failed: {}': 'Recuperación fallida: {}'
   Reduce Sensitivity: Reducir sensibilidad
@@ -3119,8 +3107,6 @@ translations:
   Reset Distances: Restablecer distancias
   Reset Distances?: '¿Restablecer distancias?'
   Reset Endless Spool: 'Restablecer la bobina infinita'
-  Reset Endless Spool failed: 'Error al restablecer la bobina infinita'
-  Reset Endless Spool?: '¿Restablecer la bobina infinita?'
   Reset Home Screen?: ¿Restablecer pantalla de inicio?
   Reset Motor Timer: 'Restablecer el temporizador del motor'
   Reset Servo Counter: 'Restablecer el contador del servo'
@@ -3681,7 +3667,6 @@ translations:
   Switch the active tool or extruder: Cambiar la herramienta o extrusor activo
   Switch to a backup slot on runout: Cambiar a una ranura de reserva al agotarse
   Switch to a matching slot on runout: Cambiar a una ranura coincidente al agotarse
-  Switch to a matching spool when one runs out: 'Cambiar a una bobina coincidente cuando una se agota'
   Switch to v%s: 'Cambiar a la v%s'
   Switch to {}?: '¿Cambiar a {}?'
   Switched to {}: 'Cambiado a {}'
@@ -3965,7 +3950,6 @@ translations:
   This channel offers v{}, older than the installed v{}. Anything added since then will be removed.: 'Este canal ofrece la v{}, anterior a la v{} instalada. Todo lo añadido desde entonces se eliminará.'
   ? "This check runs Klipper's resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.\n\nEach sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs."
   : "Esta comprobación ejecuta la prueba de resonancia de Klipper a lo largo de cada ruta de correa y compara las dos respuestas. Unas correas equilibradas dan curvas de la misma forma, con picos en las mismas frecuencias.\n\nCada barrido tarda unos minutos y mueve el cabezal; manténgase alejado de la impresora mientras se ejecuta."
-  This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again.: Esto borra todas las reservas de la bobina infinita. La impresión se detendrá al agotarse el filamento hasta que vuelvas a configurar la bobina infinita.
   This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen.: Este dispositivo no tiene conexión de red por cable. Si desactiva WiFi, solo podrá volver a activarlo desde esta pantalla.
   ? This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a "Timer Too Close" error or restart mid-test. Continue anyway?
   : Este dispositivo solo tiene {} MB de RAM. La calibración de resonancia consume mucha memoria y puede hacer que el firmware de la impresora informe un error "Timer Too Close" o se reinicie a mitad de la prueba. ¿Continuar de todos modos?
@@ -4118,7 +4102,6 @@ translations:
   Tool offsets (mm): Offsets de herramienta (mm)
   Tool offsets saved: Offsets de herramienta guardados
   Tool swap: Cambio de herramienta
-  Toolchange purge: 'Purga de cambio de herramienta'
   Toolhead: 'Cabezal'
   Toolhead Calibration Running: 'Calibración de cabezales en curso'
   Toolhead LED: 'LED del cabezal'
@@ -4542,7 +4525,6 @@ translations:
   nozzle: boquilla
   of: de
   'off': apagado
-  AFC's remember_spool is retaining spool info in firmware; that takes precedence over this toggle: El parámetro remember_spool de AFC retiene la información de la bobina en el firmware; eso tiene prioridad sobre esta opción
   AI detection: Detección AI
   Modifying G-code is not available on this device. Printing original file.: 'Modificar G-code no está disponible en este dispositivo. Se imprimirá el archivo original.'
   Modifying G-code needs the HelixPrint plugin. Printing original file.: Modificar G-code requiere el plugin HelixPrint. Se imprimirá el archivo original.
@@ -4604,13 +4586,10 @@ translations:
   '{} critical': '{} crítico(s)'
   '{} critical hardware issues': '{} problemas de hardware crítico'
   "{} didn't load. Check that its hotend is seated and do a test extrude before resuming.": '{} no se cargó. Compruebe que su hotend esté bien asentado y haga una extrusión de prueba antes de reanudar.'
-  '{} disabled': '{} desactivado'
-  '{} enabled': '{} activado'
   '{} failed: {}': '{} falló: {}'
   '{} filament': '{} de filamento'
   '{} filament sensors available': '{} sensores de filamento disponibles'
   '{} filament • {}': '{} de filamento • {}'
-  '{} firmware': 'Firmware de {}'
   '{} h': '{} h'
   '{} h of {} h': '{} h de {} h'
   '{} has no hotend': "{} no tiene hotend"
@@ -4649,12 +4628,9 @@ translations:
   '{} presets': '{} preajustes'
   '{} prints': '{} impresiones'
   '{} queued': '{} en cola'
-  '{} serial': 'N.º de serie de {}'
-  '{} set to {}': '{} ajustado a {}'
   '{} set to {} {}': '{} ajustado a {} {}'
   '{} slots': '{} ranuras'
   '{} spool cleared': '{}: bobina eliminada'
-  '{} started': '{} iniciado'
   '{} target set to {}°C': '{} configurado a {}°C'
   '{} tighter than {}': "{} más tensa que {}"
   '{} turn': "{} vuelta"

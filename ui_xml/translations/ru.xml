@@ -210,7 +210,6 @@
   <translation tag="AFC reset complete" ru="Сброс AFC завершён"/>
   <translation tag="AFC reset failed" ru="Ошибка сброса AFC"/>
   <translation tag="AFC retracts filament from the toolhead at end of print" ru="AFC выгружает филамент из печатающей головки по завершении печати"/>
-  <translation tag="AFC&apos;s remember_spool is retaining spool info in firmware; that takes precedence over this toggle" ru="Параметр remember_spool в AFC сохраняет данные катушки в прошивке и имеет приоритет над этим переключателем"/>
   <translation tag="AI detection" ru="AI-детекция"/>
   <translation tag="ALL DEVICES" ru="ВСЕ УСТРОЙСТВА"/>
   <translation tag="AMS" ru="AMS"/>
@@ -224,9 +223,7 @@
   <translation tag="AUTOMATION" ru="АВТОМАТИЗАЦИЯ"/>
   <translation tag="Abort" ru="Прервать"/>
   <translation tag="Abort already in progress" ru="Прерывание уже выполняется"/>
-  <translation tag="Abort failed" ru="Ошибка прерывания"/>
   <translation tag="Aborting AFC operation..." ru="Прерывание операции AFC..."/>
-  <translation tag="Aborting..." ru="Прерывание..."/>
   <translation tag="About" ru="О программе"/>
   <translation tag="Above target" ru="Выше цели"/>
   <translation tag="Accel to Decel" ru="Ускорение к торможению"/>
@@ -713,7 +710,6 @@
   <translation tag="Clear All Events" ru="Очистить все события"/>
   <translation tag="Clear Console?" ru="Очистить консоль?"/>
   <translation tag="Clear Spool" ru="Убрать катушку"/>
-  <translation tag="Clear every Endless Spool backup" ru="Очистить все резервы бесконечной катушки"/>
   <translation tag="Clear extruder only" ru="Только очистить экструдер"/>
   <translation tag="Clear failed" ru="Ошибка очистки"/>
   <translation tag="Clear the area above and below the plate. Lay the spools on the plate, cover them with a box (a printed lid or the filament&apos;s packaging) and close the door." ru="Освободите место над столом и под ним. Положите катушки на стол, накройте их коробкой (напечатанной крышкой или упаковкой филамента) и закройте дверцу."/>
@@ -1003,7 +999,6 @@
   <translation tag="Dev" ru="Разработка"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" ru="Dev-канал требует dev_url в update_urls.json"/>
   <translation tag="Device" ru="Устройство"/>
-  <translation tag="Device Section" ru="Раздел устройств"/>
   <translation tag="Device connected" ru="Устройство подключено"/>
   <translation tag="Device name" ru="Имя устройства"/>
   <translation tag="Device name is required" ru="Требуется название устройства"/>
@@ -1140,8 +1135,6 @@
   <translation tag="End the test print?" ru="Завершить тестовую печать?"/>
   <translation tag="Ended" ru="Завершено"/>
   <translation tag="Endless Spool" ru="Бесконечная катушка"/>
-  <translation tag="Endless Spool backups cleared" ru="Резервы бесконечной катушки очищены"/>
-  <translation tag="Endless Spool change failed" ru="Не удалось изменить бесконечную катушку"/>
   <translation tag="Endless Spool is configured in its package, not from here" ru="Бесконечная катушка настраивается в своём плагине, не здесь"/>
   <translation tag="Endless Spool is on but no two slots hold matching filament, so nothing will switch on runout" ru="Бесконечная катушка включена, но нет двух слотов с совпадающим филаментом, поэтому переключение при обрыве не сработает"/>
   <translation tag="Endless Spool is turned off on this MMU" ru="Бесконечная катушка отключена на этом MMU"/>
@@ -1467,7 +1460,6 @@
   <translation tag="Fireflies" ru="Светлячки"/>
   <translation tag="Fireworks" ru="Фейерверк"/>
   <translation tag="Firmware Restart" ru="Перезапуск прошивки"/>
-  <translation tag="Firmware reports no bypass. Enable if you feed filament straight to the extruder" ru="Прошивка не сообщает о байпасе. Включите, если филамент подаётся прямо в экструдер."/>
   <translation tag="Firmware restart failed: {}" ru="Ошибка перезапуска прошивки: {}"/>
   <translation tag="Firmware restarting..." ru="Перезапуск прошивки..."/>
   <translation tag="Firmware saved X = Y&apos;s value; the measured X result was discarded" ru="Прошивка сохранила для X значение Y; результат измерения X был отброшен"/>
@@ -2142,7 +2134,6 @@
   <translation tag="Multi-Filament Overview" ru="Обзор мульти-филамента"/>
   <translation tag="Multi-Filament System" ru="Мультифиламентная система"/>
   <translation tag="Multi-Filament System Detected" ru="Обнаружена мультифиламентная система"/>
-  <translation tag="Multi-Filament System Management" ru="Управление мульти-филаментной системой"/>
   <translation tag="Multi-Filament System Status" ru="Состояние мультифиламентной системы"/>
   <translation tag="Multi-Filament System is busy: {}" ru="Мультифиламентная система занята: {}"/>
   <translation tag="Multi-Filament System not available" ru="Мультифиламентная система недоступна"/>
@@ -2497,7 +2488,6 @@
   <translation tag="Peak Freq" ru="Пиковая частота"/>
   <translation tag="Peak:" ru="Пик:"/>
   <translation tag="Peaks {} Hz" ru="Пики {} Гц"/>
-  <translation tag="Pending spool" ru="Ожидающая катушка"/>
   <translation tag="Performance" ru="Производительность"/>
   <translation tag="Permission denied. Check printer configuration." ru="Доступ запрещён. Проверьте конфигурацию принтера."/>
   <translation tag="Phomemo (Bluetooth)" ru="Phomemo (Bluetooth)"/>
@@ -2783,7 +2773,6 @@
   <translation tag="Quick Button 2" ru="Быстрая кнопка 2"/>
   <translation tag="Quick Button 3" ru="Быстрая кнопка 3"/>
   <translation tag="Quick Button 4" ru="Быстрая кнопка 4"/>
-  <translation tag="Quick actions, calibration, speed" ru="Быстрые действия, калибровка, скорость"/>
   <translation tag="Quiet" ru="Тихий"/>
   <translation tag="RAM" ru="RAM"/>
   <translation tag="RFCOMM connect failed" ru="Не удалось подключиться по RFCOMM"/>
@@ -2838,7 +2827,6 @@
   <translation tag="Recover MMU state?" ru="Восстановить состояние MMU?"/>
   <translation tag="Recover State" ru="Восстановить состояние"/>
   <translation tag="Recovering AFC system..." ru="Восстановление системы AFC..."/>
-  <translation tag="Recovering..." ru="Восстановление..."/>
   <translation tag="Recovery failed" ru="Восстановление не удалось"/>
   <translation tag="Recovery failed: {}" ru="Восстановление не удалось: {}"/>
   <translation tag="Recycled" ru="Переработанный"/>
@@ -2908,8 +2896,6 @@
   <translation tag="Reset Distances" ru="Сброс расстояний"/>
   <translation tag="Reset Distances?" ru="Сбросить расстояния?"/>
   <translation tag="Reset Endless Spool" ru="Сбросить бесконечную катушку"/>
-  <translation tag="Reset Endless Spool failed" ru="Не удалось сбросить бесконечную катушку"/>
-  <translation tag="Reset Endless Spool?" ru="Сбросить бесконечную катушку?"/>
   <translation tag="Reset Home Screen?" ru="Сбросить главный экран?"/>
   <translation tag="Reset Motor Timer" ru="Сбросить таймер мотора"/>
   <translation tag="Reset Servo Counter" ru="Сбросить счётчик сервопривода"/>
@@ -3415,7 +3401,6 @@
   <translation tag="Switch the active tool or extruder" ru="Смена активного инструмента"/>
   <translation tag="Switch to a backup slot on runout" ru="Переключаться на резервный слот при окончании филамента"/>
   <translation tag="Switch to a matching slot on runout" ru="Переключаться на подходящий слот при окончании филамента"/>
-  <translation tag="Switch to a matching spool when one runs out" ru="Переключаться на подходящую катушку, когда одна закончится"/>
   <translation tag="Switch to v%s" ru="Перейти на v%s"/>
   <translation tag="Switch to {}?" ru="Переключиться на {}?"/>
   <translation tag="Switched to {}" ru="Переключено на {}"/>
@@ -3649,7 +3634,6 @@
   <translation tag="This cannot be undone." ru="Это действие нельзя отменить."/>
   <translation tag="This channel offers v{}, older than the installed v{}. Anything added since then will be removed." ru="Этот канал предлагает v{}, старее установленной v{}. Всё добавленное с тех пор будет удалено."/>
   <translation tag="This check runs Klipper&apos;s resonance test along each belt path and compares the two responses. Balanced belts give curves of the same shape, with peaks at the same frequencies.&#10;&#10;Each sweep takes a few minutes and moves the toolhead; keep clear of the printer while it runs." ru="Эта проверка запускает резонансный тест Klipper по каждому пути ремня и сравнивает два отклика. Сбалансированные ремни дают кривые одинаковой формы с пиками на одних и тех же частотах.&#10;&#10;Каждый свип занимает несколько минут и перемещает печатающую головку; держитесь подальше от принтера во время работы."/>
-  <translation tag="This clears every Endless Spool backup. The print will stop on runout until you set up Endless Spool again." ru="Это очистит все резервы бесконечной катушки. Печать будет останавливаться при окончании филамента, пока вы снова не настроите бесконечную катушку."/>
   <translation tag="This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen." ru="У этого устройства нет проводного подключения к сети. Если выключить WiFi, включить его обратно можно будет только с этого экрана."/>
   <translation tag="This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a &quot;Timer Too Close&quot; error or restart mid-test. Continue anyway?" ru="На этом устройстве всего {} МБ ОЗУ. Калибровка резонансов требует много памяти и может привести к тому, что прошивка принтера сообщит об ошибке &quot;Timer Too Close&quot; или перезапустится во время теста. Всё равно продолжить?"/>
   <translation tag="This device has very little RAM. Resonance calibration is memory-intensive and may cause a &quot;Timer Too Close&quot; error. Continue anyway?" ru="На этом устройстве очень мало ОЗУ. Калибровка резонансов требует много памяти и может вызвать ошибку &quot;Timer Too Close&quot;. Всё равно продолжить?"/>
@@ -3768,7 +3752,6 @@
   <translation tag="Tool offsets (mm)" ru="Смещения инструментов (мм)"/>
   <translation tag="Tool offsets saved" ru="Смещения инструментов сохранены"/>
   <translation tag="Tool swap" ru="Смена инструмента"/>
-  <translation tag="Toolchange purge" ru="Продувка при смене инструмента"/>
   <translation tag="Toolhead" ru="Печатающая головка"/>
   <translation tag="Toolhead Calibration Running" ru="Идёт калибровка головок"/>
   <translation tag="Toolhead LED" ru="LED печатающей головки"/>
@@ -4241,13 +4224,10 @@
   <translation tag="{} critical hardware issues_many" ru="{} критических проблем с оборудованием"/>
   <translation tag="{} critical hardware issues_one" ru="{} критическая проблема с оборудованием"/>
   <translation tag="{} didn&apos;t load. Check that its hotend is seated and do a test extrude before resuming." ru="{}: филамент не загрузился. Перед продолжением проверьте, что хотэнд установлен правильно, и выполните пробную экструзию."/>
-  <translation tag="{} disabled" ru="{} выключено"/>
-  <translation tag="{} enabled" ru="{} включено"/>
   <translation tag="{} failed: {}" ru="Ошибка {}: {}"/>
   <translation tag="{} filament" ru="{} филамента"/>
   <translation tag="{} filament sensors available" ru="Доступно датчиков филамента: {}"/>
   <translation tag="{} filament • {}" ru="{} филамента • {}"/>
-  <translation tag="{} firmware" ru="Прошивка {}"/>
   <translation tag="{} h" ru="{} ч"/>
   <translation tag="{} h of {} h" ru="{} ч из {} ч"/>
   <translation tag="{} has no hotend" ru="У {} нет хотэнда"/>
@@ -4294,15 +4274,12 @@
   <translation tag="{} prints_many" ru="{} печатей"/>
   <translation tag="{} prints_one" ru="{} печать"/>
   <translation tag="{} queued" ru="В очереди: {}"/>
-  <translation tag="{} serial" ru="Серийный номер {}"/>
-  <translation tag="{} set to {}" ru="{} установлено на {}"/>
   <translation tag="{} set to {} {}" ru="{} установлено на {} {}"/>
   <translation tag="{} slots" ru="{} слота"/>
   <translation tag="{} slots_few" ru="{} слота"/>
   <translation tag="{} slots_many" ru="{} слотов"/>
   <translation tag="{} slots_one" ru="{} слот"/>
   <translation tag="{} spool cleared" ru="{}: катушка удалена"/>
-  <translation tag="{} started" ru="{} запущено"/>
   <translation tag="{} target set to {}°C" ru="Целевая температура {} — {}°C"/>
   <translation tag="{} tighter than {}" ru="{} туже, чем {}"/>
   <translation tag="{} turn" ru="{} об."/>

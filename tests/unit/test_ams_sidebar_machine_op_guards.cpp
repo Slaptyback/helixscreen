@@ -297,31 +297,14 @@ TEST_CASE_METHOD(SidebarDirectionGateFixture,
     }
 }
 
-namespace {
-/// A filament system that declares no device sections of its own.
-class NoSectionsBackend : public helix::AmsBackendMock {
-  public:
-    NoSectionsBackend() : helix::AmsBackendMock(4) {}
-    [[nodiscard]] std::vector<helix::printer::DeviceSection> get_device_sections() const override {
-        return {};
-    }
-};
-} // namespace
-
 TEST_CASE_METHOD(SidebarDirectionGateFixture,
-                 "AMS sidebar Settings shows for a backend with no device sections",
+                 "AMS sidebar has no Settings button: the device operations page is gone",
                  "[ams][sidebar][device-ops]") {
-    // The device operations still carry Quick Actions and the generic rows, so
-    // the button follows the same gate as Settings > Printing.
-    auto backend = std::make_unique<NoSectionsBackend>();
+    auto backend = std::make_unique<helix::AmsBackendMock>(4);
     REQUIRE(backend->start().success());
     build(std::move(backend));
-    CHECK(gate_value("ams_has_device_ops") == 1);
-    CHECK_FALSE(lv_obj_has_flag(button("btn_settings"), LV_OBJ_FLAG_HIDDEN));
-
-    helix::AmsState::instance().set_backend(nullptr);
-    CHECK(gate_value("ams_has_device_ops") == 0);
-    CHECK(lv_obj_has_flag(button("btn_settings"), LV_OBJ_FLAG_HIDDEN));
+    CHECK(lv_obj_find_by_name(root_, "btn_settings") == nullptr);
+    CHECK(lv_xml_get_subject(nullptr, "ams_has_device_ops") == nullptr);
 }
 
 TEST_CASE_METHOD(SidebarDirectionGateFixture,

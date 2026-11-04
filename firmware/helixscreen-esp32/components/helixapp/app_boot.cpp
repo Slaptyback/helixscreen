@@ -58,6 +58,7 @@
 #include "app_globals.h"
 #include "asset_manager.h"
 #include "async_lifetime_guard.h"
+#include "bed_mesh_state.h"
 #include "boot_connect_handoff.h"
 #include "boot_crash_guard.h"
 #include "config.h"
@@ -987,6 +988,10 @@ extern "C" void app_boot_ui(void) {
     // Phase 10: panel subjects, now that the API pointer exists.
     subjects.init_panels(manager.api(), rc);
     subjects.init_post(rc);
+
+    // Follow the active bed mesh from here on, so the home tile reads current values.
+    // Mirrors desktop PrinterSession::init_subjects (printer_session.cpp).
+    helix::BedMeshState::instance().attach(manager.api());
 
     // Job queue state — owns `job_queue_count` (plus the two queue text
     // subjects). The home panel's queue widget, the print-status widget's queue

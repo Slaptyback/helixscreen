@@ -3515,6 +3515,16 @@ CPP
     done
 }
 
+# BedMeshState publishes the active mesh only once attached; the home tile reads "No mesh
+# loaded" on any boot path that never attaches it.
+@test "every boot path attaches BedMeshState" {
+    local f
+    for f in src/application/printer_session.cpp firmware/helixscreen-esp32/components/helixapp/app_boot.cpp; do
+        run grep -cF 'BedMeshState::instance().attach(' "$f"
+        [ "$output" = "1" ] || fail "$f does not attach BedMeshState"
+    done
+}
+
 # A tap binds clicked; a hold handler that acts ends its press with
 # helix::ui::end_press() (docs/devel/LVGL9_XML_GUIDE.md § "Tap and hold").
 # short_clicked is never a tap's trigger: LVGL skips it after any press that ran

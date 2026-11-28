@@ -1935,10 +1935,18 @@ that decision for the three surfaces above that don't own a per-surface executio
 sidebar's Load and Unload open, described in
 [§ Backend-neutral filament operations](#backend-neutral-filament-operations). It decides
 nothing: it hands the chosen heads back to the sidebar. One head takes the per-slot path
-above; several (a backend whose `max_heads_per_filament_op()` is above one, the Snapmaker
-U1 today) run through `load_filament_batch()` / `unload_filament_batch()`, which route
-through the same `run_filament_op()` executor as a single-slot op. The per-backend script
-shapes live in each backend's doc ([Snapmaker U1](FILAMENT_BACKEND_SNAPMAKER_U1.md)).
+above; several (a backend whose `max_heads_per_filament_op()` is above one: the Snapmaker
+U1, and AFC with more than one extruder) run through `load_filament_batch()` /
+`unload_filament_batch()`, which route through the same `run_filament_op()` executor as a
+single-slot op. The per-backend shapes live in each backend's doc
+([Snapmaker U1](FILAMENT_BACKEND_SNAPMAKER_U1.md), [AFC](FILAMENT_BACKEND_AFC.md)).
+
+Where a head can be loaded from several slots (`load_names_head_source()`), the picker's
+Load lists every slot of every head instead of one row per head. A head's rows are
+alternatives: `UiMultiselect` groups them by head, so ticking one dims the rest of that
+head until it is unticked, and rows of different heads tick together. A slot already in
+its head, or known empty, is listed disabled with the reason. The Unload direction there
+offers only the heads that hold filament, each naming the slot that is in it.
 
 ### Backend-neutral filament operations
 
@@ -1960,6 +1968,7 @@ read the current tool or slot:
 | `head_filament_ops(head)` | `FilamentOpSupport` per direction (Automatic, Manual, Unavailable) with a translated reason for anything but Automatic |
 | `head_has_filament(head)` | Filament an Unload would act on; nullopt where nothing senses it |
 | `max_heads_per_filament_op()` | How many heads one op may name; above one means a batch |
+| `load_names_head_source()` | A Load names one of several slots feeding a head, so the picker lists slots grouped by head |
 | `supports_reset()` | Whether the sidebar's Reset means anything (a trait) |
 
 `include/filament_action_set.h` turns those answers into what a surface offers, as plain

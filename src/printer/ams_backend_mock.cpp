@@ -4165,8 +4165,21 @@ HeadFilamentOps AmsBackendMock::head_filament_ops(int head) const {
     return AmsBackend::head_filament_ops(head);
 }
 
+void AmsBackendMock::set_shared_heads(int heads) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    shared_heads_ = std::max(heads, 0);
+}
+
+bool AmsBackendMock::load_names_head_source() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return shared_heads_ > 1;
+}
+
 int AmsBackendMock::filament_head_count() const {
     std::lock_guard<std::mutex> lock(mutex_);
+    if (shared_heads_ > 1) {
+        return shared_heads_;
+    }
     return is_tool_changer(system_info_.type) ? system_info_.total_slots : 1;
 }
 
@@ -4174,6 +4187,9 @@ std::optional<int> AmsBackendMock::head_for_slot(int slot) const {
     std::lock_guard<std::mutex> lock(mutex_);
     if (slot < 0 || slot >= system_info_.total_slots) {
         return std::nullopt;
+    }
+    if (shared_heads_ > 1) {
+        return slot * shared_heads_ / system_info_.total_slots;
     }
     return is_tool_changer(system_info_.type) ? slot : 0;
 }
@@ -4208,6 +4224,9 @@ std::optional<bool> AmsBackendMock::head_has_filament(int head) const {
 
 int AmsBackendMock::max_heads_per_filament_op() const {
     std::lock_guard<std::mutex> lock(mutex_);
+    if (shared_heads_ > 1) {
+        return shared_heads_;
+    }
     return snapmaker_mode_ ? system_info_.total_slots : 1;
 }
 

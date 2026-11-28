@@ -398,3 +398,102 @@ TEST_CASE("head picker: seat by hand offers every tool, none chosen", "[filament
     CHECK(single_select(HeadPickOp::Mount));
     CHECK_FALSE(single_select(HeadPickOp::Load));
 }
+
+namespace {
+
+/// Two heads whose loads name a lane: head 0 fed by slots 0-2 (slot 1 in the
+/// nozzle), head 1 fed by slot 3 alone, nothing loaded.
+FilamentHeadView lane_choice_view() {
+    HeadState shared;
+    shared.lanes = {{0, true, false}, {1, true, true}, {2, false, false}};
+    shared.unload_slot = 1;
+    shared.has_filament = true;
+    HeadState single;
+    single.lanes = {{3, std::nullopt, false}};
+    single.has_filament = false;
+    FilamentHeadView view = view_of({shared, single});
+    view.load_names_source = true;
+    view.max_heads_per_op = 2;
+    return view;
+}
+
+} // namespace
+
+TEST_CASE("head picker: a load that names its lane lists every lane of a head",
+          "[filament][actions][lane_choice]") {
+    const FilamentHeadView view = lane_choice_view();
+    const auto rows = decide_head_picker_rows(view, HeadPickOp::Load);
+    REQUIRE(rows.size() == 4);
+
+    CHECK(rows[0].head == 0);
+    CHECK(rows[0].slot == 0);
+    CHECK(rows[0].enabled);
+
+    // The lane already in the nozzle and a lane known empty are shown, dimmed.
+    CHECK(rows[1].head == 0);
+    CHECK(rows[1].slot == 1);
+    CHECK_FALSE(rows[1].enabled);
+    CHECK(rows[1].reason == lv_tr("already loaded"));
+    CHECK(rows[2].slot == 2);
+    CHECK_FALSE(rows[2].enabled);
+    CHECK(rows[2].reason == lv_tr("Empty"));
+
+    // Presence nobody can answer does not disable a lane.
+    CHECK(rows[3].head == 1);
+    CHECK(rows[3].slot == 3);
+    CHECK(rows[3].enabled);
+
+    for (const auto& row : rows) {
+        CHECK_FALSE(row.preselected);
+    }
+}
+
+TEST_CASE("head picker: lane rows of a head that loads by hand carry its reason",
+          "[filament][actions][lane_choice]") {
+    FilamentHeadView view = lane_choice_view();
+    view.heads[1].ops.load = FilamentOpSupport::Manual;
+    view.heads[1].ops.load_reason = "by hand";
+    const auto rows = decide_head_picker_rows(view, HeadPickOp::Load);
+    REQUIRE(rows.size() == 4);
+    CHECK_FALSE(rows[3].enabled);
+    CHECK(rows[3].reason == "by hand");
+}
+
+TEST_CASE("head picker: an unload offers only the heads holding filament",
+          "[filament][actions][lane_choice]") {
+    FilamentHeadView view = lane_choice_view();
+    auto rows = decide_head_picker_rows(view, HeadPickOp::Unload);
+    REQUIRE(rows.size() == 1);
+    CHECK(rows[0].head == 0);
+    CHECK(rows[0].slot == 1); // the lane in the nozzle, not the first lane
+    CHECK(rows[0].enabled);
+
+    // Without the lane-naming answer every head keeps its row.
+    view.load_names_source = false;
+    rows = decide_head_picker_rows(view, HeadPickOp::Unload);
+    CHECK(rows.size() == 2);
+}
+
+TEST_CASE("actions: a head with lanes to choose from loads when one of them can",
+          "[filament][actions][lane_choice]") {
+    FilamentHeadView view = lane_choice_view();
+    CHECK(head_can_load(view.heads[0]));
+    CHECK(head_can_load(view.heads[1]));
+
+    // Every lane either in the nozzle or empty: nothing to load.
+    view.heads[0].lanes = {{0, false, false}, {1, true, true}};
+    CHECK_FALSE(head_can_load(view.heads[0]));
+
+    // No source_slot is assigned anywhere, yet Load is offered: the lanes are
+    // the sources.
+    const FilamentActionSet actions = decide_filament_actions(view);
+    CHECK(actions.load.enabled);
+    CHECK(actions.load.reason.empty());
+    CHECK(actions.unload.enabled);
+    CHECK(actions.unload_opens_picker);
+
+    view.heads[1].lanes = {{3, false, false}};
+    const FilamentActionSet none = decide_filament_actions(view);
+    CHECK_FALSE(none.load.enabled);
+    CHECK(none.load.reason.empty()); // sources exist; they are just not loadable now
+}

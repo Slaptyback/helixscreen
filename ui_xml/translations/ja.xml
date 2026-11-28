@@ -356,7 +356,9 @@
   <translation tag="Base" ja="基準"/>
   <translation tag="Based on the newest {} prints" ja="最新の{}件の印刷に基づく"/>
   <translation tag="Basic" ja="標準"/>
+  <translation tag="Batch load complete" ja="一括装填が完了しました"/>
   <translation tag="Batch load failed" ja="一括装填に失敗しました"/>
+  <translation tag="Batch unload complete" ja="一括排出が完了しました"/>
   <translation tag="Batch unload failed" ja="一括排出に失敗しました"/>
   <translation tag="Beacon auto-calibrate sent" ja="Beacon自動キャリブレーション送信済み"/>
   <translation tag="Beacon calibrate sent" ja="Beaconキャリブレーション送信済み"/>
@@ -2279,6 +2281,7 @@
   <translation tag="Not in your spools? Set it up" ja="スプールにない？登録する"/>
   <translation tag="Not now" ja="後で"/>
   <translation tag="Not set" ja="未設定"/>
+  <translation tag="Not started" ja="未開始"/>
   <translation tag="Not turned" ja="未回転"/>
   <translation tag="Not yet available on this display" ja="このディスプレイではまだ利用できません"/>
   <translation tag="Not yet calibrated" ja="未キャリブレーション"/>
@@ -4127,11 +4130,13 @@
   <translation tag="remaining before clog detection triggers" ja="残りで詰まり検出が作動します"/>
   <translation tag="rendering" ja="レンダリング中"/>
   <translation tag="reset at {} h" ja="{} 時間時点でリセット"/>
+  <translation tag="response timed out" ja="応答がタイムアウトしました"/>
   <translation tag="set manually" ja="手動設定"/>
   <translation tag="sleep {} min" ja="{}分でスリープ"/>
   <translation tag="slots)" ja="スロット)"/>
   <translation tag="started" ja="開始"/>
   <translation tag="steppers" ja="ステッパー"/>
+  <translation tag="still loaded" ja="装填されたまま"/>
   <translation tag="sweeping" ja="測定中"/>
   <translation tag="tall" ja="高さ"/>
   <translation tag="target {}%" ja="目標 {}%"/>

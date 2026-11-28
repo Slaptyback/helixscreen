@@ -376,8 +376,22 @@ class AmsBackendAfc : public AmsSubscriptionBackend {
     AmsError do_unload_filament(int slot_index) override;
     AmsError do_select_slot(int slot_index) override;
     AmsError do_change_tool(int tool_number) override;
+    /// Several heads in one go: the chosen lanes run one after another, each
+    /// confirmed from AFC's own lane state before the next is sent. A lane
+    /// that did not end up loaded (or unloaded) stops the run and is reported
+    /// with the lanes that were never started.
+    AmsError do_filament_batch(const std::vector<int>& slots, bool load) override;
 
   public:
+    // Heads. One per extruder the lanes name; a single-extruder AFC keeps the
+    // one-head defaults.
+    [[nodiscard]] int filament_head_count() const override;
+    [[nodiscard]] std::optional<int> head_for_slot(int slot) const override;
+    [[nodiscard]] std::optional<bool> head_has_filament(int head) const override;
+    [[nodiscard]] int max_heads_per_filament_op() const override;
+    /// Several lanes can feed one extruder, so a load names the lane.
+    [[nodiscard]] bool load_names_head_source() const override;
+
     // Recovery
     AmsError recover() override;
     AmsError reset() override;
@@ -817,7 +831,56 @@ class AmsBackendAfc : public AmsSubscriptionBackend {
     /// Send a filament operation: set @p action optimistically, dispatch
     /// @p gcode through ensure_homed_then(), and resolve on the macro's ack.
     /// Caller must NOT hold mutex_ and must have passed check_preconditions().
-    AmsError dispatch_operation(std::string gcode, AmsAction action);
+    /// @p after_ack runs on the main thread once the gcode's ack has been
+    /// judged; @p on_error, when set, receives a send or gcode failure after
+    /// the optimistic action is undone.
+    AmsError dispatch_operation(std::string gcode, AmsAction action,
+                                std::function<void()> after_ack = nullptr,
+                                std::function<void(const MoonrakerError&)> on_error = nullptr);
+
+    // === Multi-head run =====================================================
+    //
+    // A batch is a queue of per-lane operations. AFC reports most failures as
+    // a message while the gcode itself acks cleanly, so a step counts as done
+    // only when the lane's own state says so: loaded for a load, no longer
+    // loaded for an unload. That state can trail the ack by a status tick, so
+    // the verdict may wait a few frames before it calls the step failed.
+
+    struct BatchRun {
+        uint64_t id = 0;
+        bool load = true;
+        std::vector<int> slots;
+        size_t index = 0;   ///< The step in flight
+        bool acked = false; ///< Its gcode finished; lane state decides the rest
+        std::chrono::steady_clock::time_point acked_at{};
+    };
+    enum class BatchVerdict { Wait, Advance, Fail };
+
+    std::optional<BatchRun> batch_;
+    uint64_t batch_id_{0};
+    /// How long lane state may trail a step's ack before the step has failed.
+    std::chrono::milliseconds batch_confirm_wait_{5000};
+
+    /// Tool-number distinct extruders the lanes name; 1 when fewer than two do.
+    /// Caller holds mutex_.
+    [[nodiscard]] int head_count_unlocked() const;
+    /// head_for_slot() for a caller holding mutex_.
+    [[nodiscard]] std::optional<int> head_for_slot_unlocked(int slot) const;
+
+    /// The gcode a load / unload of @p slot_index sends. Caller must NOT hold mutex_.
+    AmsError build_load_command(int slot_index, std::string& cmd);
+    AmsError build_unload_command(int slot_index, std::string& cmd);
+
+    /// Send the batch's current step. Caller must NOT hold mutex_.
+    AmsError dispatch_batch_step();
+    /// Whether the acked step is confirmed by lane state. Caller holds mutex_.
+    [[nodiscard]] BatchVerdict judge_batch_step_locked() const;
+    /// Move an acked batch on: next step, finish, or fail. Main thread; caller
+    /// must NOT hold mutex_.
+    void poll_batch();
+    /// End the batch @p id, naming the lane it stopped at, why, and the lanes
+    /// never started. Caller must NOT hold mutex_.
+    void fail_batch(uint64_t id, const std::string& reason);
 
     /**
      * @brief Query current AFC state from Moonraker

@@ -758,6 +758,17 @@ still on the bed; `HELIX_MOCK_NOZZLE_CAL_FAIL=<n>` fails head `n`'s probe.
 would leave it, so the connect-time "End it now?" prompt shows.
 `tests/unit/test_mock_nozzle_offset_calibration.cpp` pins it.
 
+### `HELIX_MOCK_AMS_HEADS`
+
+`HELIX_MOCK_AMS_HEADS=<n>` (2 or more) spreads the mock's slots over `n` heads in contiguous
+runs and makes each head loadable from any of its slots, the shape of an AFC with several
+extruders. The sidebar's Load then opens the head picker with one row per slot, grouped by
+head, one choice per head. Works with any `HELIX_MOCK_AMS` type.
+
+```bash
+HELIX_MOCK_AMS=afc HELIX_MOCK_AMS_HEADS=2 ./build/bin/helix-screen --test -vv
+```
+
 ### `HELIX_MOCK_AMS_STATE`
 
 Select the mock AMS visual scenario.

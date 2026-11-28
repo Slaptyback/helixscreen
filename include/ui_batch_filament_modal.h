@@ -20,7 +20,9 @@ namespace helix::ui {
  * @brief The head picker: which heads a Load, Unload, Mount or seat-by-hand acts on.
  *
  * One row per head (decide_head_picker_rows()), naming the slot the op will
- * use. A row the backend cannot serve is shown disabled with its reason. The
+ * use; where a head can be loaded from several slots, one row per slot, and
+ * ticking one dims the head's other rows until it is unticked. A row the
+ * backend cannot serve is shown disabled with its reason. The
  * selection is capped at the backend's max_heads_per_filament_op(), one for a
  * single_select() op. The picker decides nothing itself: its primary button hands the
  * chosen rows to the caller, which dispatches.
@@ -41,8 +43,14 @@ class BatchFilamentModal : public Modal {
         return "batch_filament_modal";
     }
 
-    // Pure: multiselect keys are head indices as decimal strings.
+    // Pure: multiselect keys are row indices as decimal strings.
     static std::vector<int> selected_slots(const std::vector<std::string>& keys);
+
+    /// Pure: the rows @p indices name, in order. Disabled rows, indices past
+    /// the table and a second row of a head already chosen are dropped: one
+    /// operation names a head once.
+    static std::vector<HeadPickRow> chosen_rows(const std::vector<HeadPickRow>& rows,
+                                                const std::vector<int>& indices);
 
     // Pure: row text. The lane name, plus what is in the lane and where it
     // stands: a lane carrying material says loaded (at the toolhead) or ready

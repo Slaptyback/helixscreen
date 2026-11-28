@@ -123,3 +123,33 @@ TEST_CASE("Head picker row label names the head, its slot and why it is disabled
         CHECK(BatchFilamentModal::head_row_label(text) == "Tool 2");
     }
 }
+
+TEST_CASE("BatchFilamentModal chosen rows: one per head, enabled, in range", "[ams][batch]") {
+    using helix::ui::HeadPickRow;
+    auto row = [](int head, int slot, bool enabled) {
+        HeadPickRow r;
+        r.head = head;
+        r.slot = slot;
+        r.enabled = enabled;
+        return r;
+    };
+    // Head 0 offers slots 0-2, head 1 slot 3, head 2 a disabled slot 4.
+    const std::vector<HeadPickRow> rows = {row(0, 0, true), row(0, 1, true), row(0, 2, true),
+                                           row(1, 3, true), row(2, 4, false)};
+
+    SECTION("rows of different heads go together, in the order picked") {
+        const auto chosen = BatchFilamentModal::chosen_rows(rows, {3, 1});
+        REQUIRE(chosen.size() == 2);
+        CHECK(chosen[0].slot == 3);
+        CHECK(chosen[1].slot == 1);
+    }
+    SECTION("a second lane of a head already chosen is dropped") {
+        const auto chosen = BatchFilamentModal::chosen_rows(rows, {1, 2, 3});
+        REQUIRE(chosen.size() == 2);
+        CHECK(chosen[0].slot == 1);
+        CHECK(chosen[1].slot == 3);
+    }
+    SECTION("disabled rows and indices outside the table are dropped") {
+        CHECK(BatchFilamentModal::chosen_rows(rows, {4, 5, -1}).empty());
+    }
+}

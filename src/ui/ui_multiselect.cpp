@@ -71,6 +71,7 @@ void UiMultiselect::set_items(const std::vector<MultiSelectItem>& items) {
             lv_obj_set_style_border_color(row_obj, theme_manager_get_color("border"), 0);
         }
     }
+    refresh_group_blocks();
 }
 
 lv_obj_t* UiMultiselect::create_row(const MultiSelectItem& item) {
@@ -79,7 +80,17 @@ lv_obj_t* UiMultiselect::create_row(const MultiSelectItem& item) {
     data->label = item.label;
     data->selected = item.selected && item.enabled;
     data->enabled = item.enabled;
+    data->group = item.group;
     data->owner = this;
+    // A group holds one selection: a second preselected row of it is dropped.
+    if (data->selected && !data->group.empty()) {
+        for (const auto& other : rows_) {
+            if (other->selected && other->group == data->group) {
+                data->selected = false;
+                break;
+            }
+        }
+    }
 
     // Row container: flex row, full width, content height
     lv_obj_t* row = lv_obj_create(container_);
@@ -126,6 +137,7 @@ lv_obj_t* UiMultiselect::create_row(const MultiSelectItem& item) {
     }
 
     data->row = row;
+    data->label_obj = label;
     data->checkbox = cb;
 
     // Store data pointer in row's user_data for the click callback
@@ -145,7 +157,7 @@ void UiMultiselect::on_row_clicked(lv_event_t* e) {
     if (!data || !data->owner)
         return;
 
-    if (!data->enabled)
+    if (!data->enabled || data->blocked)
         return;
     UiMultiselect* owner = data->owner;
     if (!data->selected && owner->max_selected_ > 0 &&
@@ -165,6 +177,7 @@ void UiMultiselect::on_row_clicked(lv_event_t* e) {
     // Toggle selection
     data->selected = !data->selected;
     data->owner->update_checkbox_visual(data);
+    data->owner->refresh_group_blocks();
 
     // Fire callback
     if (data->owner->on_change_) {
@@ -182,6 +195,48 @@ void UiMultiselect::update_checkbox_visual(RowData* data) {
     }
 }
 
+void UiMultiselect::refresh_group_blocks() {
+    for (auto& row : rows_) {
+        if (row->group.empty()) {
+            continue;
+        }
+        bool blocked = false;
+        for (const auto& other : rows_) {
+            if (other.get() != row.get() && other->selected && other->group == row->group) {
+                blocked = true;
+                break;
+            }
+        }
+        if (blocked == row->blocked) {
+            continue;
+        }
+        row->blocked = blocked;
+        if (!row->enabled) {
+            continue; // already dimmed for its own reason
+        }
+        if (row->label_obj) {
+            lv_obj_set_style_text_color(
+                row->label_obj, theme_manager_get_color(blocked ? "text_muted" : "text"), 0);
+        }
+        if (row->checkbox) {
+            if (blocked) {
+                lv_obj_add_state(row->checkbox, LV_STATE_DISABLED);
+            } else {
+                lv_obj_remove_state(row->checkbox, LV_STATE_DISABLED);
+            }
+        }
+    }
+}
+
+bool UiMultiselect::is_selectable(const std::string& key) const {
+    for (const auto& row : rows_) {
+        if (row->key == key) {
+            return row->enabled && !row->blocked;
+        }
+    }
+    return false;
+}
+
 void UiMultiselect::clear_rows() {
     // Clear the vector first (frees RowData), then clean LVGL children
     rows_.clear();
@@ -194,7 +249,7 @@ std::vector<MultiSelectItem> UiMultiselect::get_items() const {
     std::vector<MultiSelectItem> items;
     items.reserve(rows_.size());
     for (const auto& row : rows_) {
-        items.push_back({row->key, row->label, row->selected, row->enabled});
+        items.push_back({row->key, row->label, row->selected, row->enabled, row->group});
     }
     return items;
 }
@@ -220,9 +275,10 @@ size_t UiMultiselect::get_selected_count() const {
 
 void UiMultiselect::select_all() {
     for (auto& row : rows_) {
-        if (!row->selected && row->enabled) {
+        if (!row->selected && row->enabled && !row->blocked) {
             row->selected = true;
             update_checkbox_visual(row.get());
+            refresh_group_blocks(); // the first row of a group takes it
             if (on_change_)
                 on_change_(row->key, true);
         }
@@ -238,14 +294,19 @@ void UiMultiselect::deselect_all() {
                 on_change_(row->key, false);
         }
     }
+    refresh_group_blocks();
 }
 
 bool UiMultiselect::set_selected(const std::string& key, bool selected) {
     for (auto& row : rows_) {
         if (row->key == key) {
+            if (selected && row->blocked) {
+                return true; // its group's selection stands
+            }
             if (row->selected != selected) {
                 row->selected = selected;
                 update_checkbox_visual(row.get());
+                refresh_group_blocks();
                 if (on_change_)
                     on_change_(key, selected);
             }

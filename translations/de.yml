@@ -391,7 +391,9 @@ translations:
   Barcode Scanner: Barcode-Scanner
   Base: Referenz
   Based on the newest {} prints: 'Basierend auf den neuesten {} Drucken'
+  Batch load complete: Mehrfachladen abgeschlossen
   Batch load failed: Mehrfachladen fehlgeschlagen
+  Batch unload complete: Mehrfachentladen abgeschlossen
   Batch unload failed: Mehrfachentladen fehlgeschlagen
   Beacon auto-calibrate sent: Beacon Auto-Kalibrierung gesendet
   Beacon calibrate sent: Beacon Kalibrierung gesendet
@@ -2507,6 +2509,7 @@ translations:
   Not enough room for this widget. Rearrange or remove widgets to make space.: Nicht genug Platz für dieses Widget. Ordnen Sie Widgets neu an oder entfernen Sie welche, um Platz zu schaffen.
   Not in your spools? Set it up: Nicht in Ihren Spulen? Einrichten
   Not now: Nicht jetzt
+  Not started: Nicht gestartet
   Not turned: 'Ungedreht'
   Not set: Nicht festgelegt
   Not yet available on this display: 'Auf diesem Display noch nicht verfügbar'
@@ -4569,11 +4572,13 @@ translations:
     auslöst
   rendering: wird gerendert
   reset at {} h: 'zurückgesetzt bei {} Std'
+  response timed out: Zeitüberschreitung der Antwort
   set manually: 'manuell gesetzt'
   sleep {} min: Ruhezustand nach {} Min.
   slots): Slots)
   started: gestartet
   steppers: Schrittmotoren
+  still loaded: noch geladen
   sweeping: wird gemessen
   tall: hoch
   target {}%: 'Ziel {}%'

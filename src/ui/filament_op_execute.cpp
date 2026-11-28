@@ -127,6 +127,28 @@ FilamentHeadView read_filament_head_view(AmsBackend* backend, PrinterState& stat
         }
         view.heads.push_back(std::move(hs));
     }
+
+    view.load_names_source = backend->load_names_head_source();
+    if (view.load_names_source) {
+        for (int slot = 0; slot < sys.total_slots; ++slot) {
+            const SlotInfo* info = sys.get_slot_global(slot);
+            const std::optional<int> head = backend->head_for_slot(slot);
+            if (!info || !head || *head < 0 || *head >= count) {
+                continue;
+            }
+            view.heads[static_cast<size_t>(*head)].lanes.push_back(
+                {slot, slot_presence(*info), info->status == SlotStatus::LOADED});
+        }
+        // An Unload names the slot whose filament is in the head, which need
+        // not be the head's assigned slot.
+        for (HeadState& hs : view.heads) {
+            const auto loaded = std::find_if(hs.lanes.begin(), hs.lanes.end(),
+                                             [](const HeadLane& lane) { return lane.at_nozzle; });
+            hs.unload_slot =
+                loaded != hs.lanes.end() ? std::optional<int>(loaded->slot) : std::nullopt;
+            hs.has_filament = hs.unload_slot.has_value();
+        }
+    }
     return view;
 }
 

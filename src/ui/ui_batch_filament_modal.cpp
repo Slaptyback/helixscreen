@@ -159,6 +159,24 @@ std::string BatchFilamentModal::head_row_label(const HeadRowText& text) {
     return label + contents_suffix(text.info, text.present, text.at_toolhead);
 }
 
+std::vector<HeadPickRow> BatchFilamentModal::chosen_rows(const std::vector<HeadPickRow>& rows,
+                                                         const std::vector<int>& indices) {
+    std::vector<HeadPickRow> chosen;
+    for (int index : indices) {
+        if (index < 0 || static_cast<size_t>(index) >= rows.size()) {
+            continue;
+        }
+        const HeadPickRow& row = rows[static_cast<size_t>(index)];
+        const bool head_taken =
+            std::any_of(chosen.begin(), chosen.end(),
+                        [&row](const HeadPickRow& taken) { return taken.head == row.head; });
+        if (row.enabled && !head_taken) {
+            chosen.push_back(row);
+        }
+    }
+    return chosen;
+}
+
 BatchFilamentModal::EligibilitySift
 BatchFilamentModal::sift_eligible(const std::vector<int>& selected,
                                   const std::vector<AmsBackend::FilamentOpEligibility>& per_slot) {
@@ -204,18 +222,22 @@ void BatchFilamentModal::on_show() {
     text.slot_noun = backend->lane_noun();
     std::vector<MultiSelectItem> items;
     items.reserve(rows_.size());
-    for (const HeadPickRow& row : rows_) {
+    for (size_t index = 0; index < rows_.size(); ++index) {
+        const HeadPickRow& row = rows_[index];
         text.head = row.head;
         text.slot = row.slot;
         // A slot is worth naming where several can feed the head, or where
         // the machine has one head and the slot is the whole answer.
-        text.show_slot = !single_select(op_) && (view.heads.size() == 1 || row.slot != row.head);
+        text.show_slot = !single_select(op_) &&
+                         (view.load_names_source || view.heads.size() == 1 || row.slot != row.head);
         text.reason = row.enabled ? std::string() : row.reason;
         text.info = row.slot >= 0 ? backend->get_slot_info(row.slot) : SlotInfo{};
         text.present = row.slot >= 0 ? slot_presence(text.info) : std::nullopt;
         text.at_toolhead = row.slot >= 0 && backend->can_unload_from_toolhead(row.slot);
-        items.push_back(
-            {std::to_string(row.head), head_row_label(text), row.preselected, row.enabled});
+        // Keyed by row, grouped by head: a head's rows are alternatives, so
+        // ticking one shuts out the rest of that head until it is unticked.
+        items.push_back({std::to_string(index), head_row_label(text), row.preselected, row.enabled,
+                         std::to_string(row.head)});
     }
     multiselect_.attach(container);
     multiselect_.set_max_selected(
@@ -225,15 +247,8 @@ void BatchFilamentModal::on_show() {
 }
 
 void BatchFilamentModal::on_ok() {
-    const std::vector<int> heads = selected_slots(multiselect_.get_selected_keys());
-    std::vector<HeadPickRow> chosen;
-    for (int head : heads) {
-        for (const HeadPickRow& row : rows_) {
-            if (row.head == head && row.enabled) {
-                chosen.push_back(row);
-            }
-        }
-    }
+    const std::vector<HeadPickRow> chosen =
+        chosen_rows(rows_, selected_slots(multiselect_.get_selected_keys()));
     if (chosen.empty()) {
         NOTIFY_WARNING("{}", lv_tr("Select at least one"));
         return; // keep the picker open: nothing was chosen

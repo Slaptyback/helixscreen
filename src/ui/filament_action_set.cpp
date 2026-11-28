@@ -65,6 +65,12 @@ void set_mount_and_park(const FilamentHeadView& view, FilamentActionSet& out) {
 } // namespace
 
 bool head_can_load(const HeadState& head) {
+    if (!head.lanes.empty()) {
+        return automatic(head.ops.load) &&
+               std::any_of(head.lanes.begin(), head.lanes.end(), [](const HeadLane& lane) {
+                   return lane.present.value_or(true) && !lane.at_nozzle;
+               });
+    }
     return automatic(head.ops.load) && head.source_slot.has_value() &&
            head.source_present.value_or(true) && !head.at_nozzle.value_or(false);
 }
@@ -101,7 +107,8 @@ FilamentActionSet decide_filament_actions(const FilamentHeadView& view) {
         out.load.reason = capability_reason(view, /*load=*/true);
         const bool any_source =
             std::any_of(view.heads.begin(), view.heads.end(), [](const HeadState& head) {
-                return automatic(head.ops.load) && head.source_slot.has_value();
+                return automatic(head.ops.load) &&
+                       (head.source_slot.has_value() || !head.lanes.empty());
             });
         if (out.load.reason.empty() && !any_source) {
             out.load.reason = lv_tr("Assign a slot first");
@@ -154,12 +161,44 @@ FilamentActionSet decide_slot_actions(const FilamentHeadView& view, int head) {
     return out;
 }
 
+namespace {
+
+/// A head's Load rows where the load names its source: one per slot.
+void append_lane_load_rows(const HeadState& state, int head, std::vector<HeadPickRow>& rows) {
+    for (const HeadLane& lane : state.lanes) {
+        HeadPickRow row;
+        row.head = head;
+        row.slot = lane.slot;
+        if (!automatic(state.ops.load)) {
+            row.reason = state.ops.load_reason;
+        } else if (lane.at_nozzle) {
+            row.reason = lv_tr("already loaded");
+        } else if (lane.present && !*lane.present) {
+            row.reason = lv_tr("Empty");
+        } else {
+            row.enabled = true;
+        }
+        rows.push_back(std::move(row));
+    }
+}
+
+} // namespace
+
 std::vector<HeadPickRow> decide_head_picker_rows(const FilamentHeadView& view, HeadPickOp op) {
     std::vector<HeadPickRow> rows;
     rows.reserve(view.heads.size());
     const int preferred = default_head(view);
     for (int head = 0; head < static_cast<int>(view.heads.size()); ++head) {
         const HeadState& state = view.heads[static_cast<size_t>(head)];
+        if (view.load_names_source && op == HeadPickOp::Load) {
+            append_lane_load_rows(state, head, rows);
+            continue;
+        }
+        // Only a head holding filament is offered for an unload there.
+        if (view.load_names_source && op == HeadPickOp::Unload &&
+            !(state.unload_slot.has_value() && state.has_filament.value_or(false))) {
+            continue;
+        }
         HeadPickRow row;
         row.head = head;
         switch (op) {

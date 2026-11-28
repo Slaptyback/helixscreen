@@ -37,6 +37,10 @@ struct MultiSelectItem {
     std::string label;     ///< Display text
     bool selected = false; ///< Initial selection state
     bool enabled = true;   ///< A disabled row shows dimmed and ignores taps
+    /// Rows sharing a non-empty group are alternatives: at most one of them is
+    /// selected, and while one is, the rest of the group shows dimmed and
+    /// ignores taps. Deselecting it frees them again.
+    std::string group;
 };
 
 /**
@@ -135,13 +139,20 @@ class UiMultiselect {
         return rows_.size();
     }
 
+    /// Whether @p key's row takes a tap right now: enabled, and not shut out
+    /// by a selected row of its group. False for an unknown key.
+    bool is_selectable(const std::string& key) const;
+
   private:
     struct RowData {
         std::string key;
         std::string label;
         bool selected = false;
         bool enabled = true;
+        std::string group;
+        bool blocked = false; ///< Another row of the same group is selected
         lv_obj_t* row = nullptr;
+        lv_obj_t* label_obj = nullptr;
         lv_obj_t* checkbox = nullptr;
         UiMultiselect* owner = nullptr; // Back-pointer for static callback
     };
@@ -154,6 +165,9 @@ class UiMultiselect {
     lv_obj_t* create_row(const MultiSelectItem& item);
     void clear_rows();
     void update_checkbox_visual(RowData* data);
+    /// Re-derive every grouped row's blocked state from the current selection
+    /// and repaint the rows it changed.
+    void refresh_group_blocks();
 
     static void on_row_clicked(lv_event_t* e);
 };

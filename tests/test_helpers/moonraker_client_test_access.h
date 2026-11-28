@@ -55,6 +55,22 @@ class MoonrakerClientTestAccess {
         c.on_health_tick();
     }
 
+    // Put the client where a dropped session's reconnect has been running for
+    // @p ms: RECONNECTING, with the stall anchor that far in the past.
+    static void age_reconnect(MoonrakerClient& c, std::chrono::milliseconds ms) {
+        c.connection_state_.store(ConnectionState::RECONNECTING);
+        c.reconnect_started_at_.store(
+            MoonrakerClient::steady_ticks_now() -
+            std::chrono::duration_cast<std::chrono::steady_clock::duration>(ms).count());
+    }
+
+    // Move the stall anchor @p ms into the past without touching the state.
+    static void age_reconnect_anchor(MoonrakerClient& c, std::chrono::milliseconds ms) {
+        c.reconnect_started_at_.store(
+            MoonrakerClient::steady_ticks_now() -
+            std::chrono::duration_cast<std::chrono::steady_clock::duration>(ms).count());
+    }
+
     static bool klippy_state_polling(const MoonrakerClient& c) {
         return c.klippy_state_poll_->started_at.load() != 0;
     }

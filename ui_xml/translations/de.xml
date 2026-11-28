@@ -356,7 +356,9 @@
   <translation tag="Base" de="Referenz"/>
   <translation tag="Based on the newest {} prints" de="Basierend auf den neuesten {} Drucken"/>
   <translation tag="Basic" de="Standard"/>
+  <translation tag="Batch load complete" de="Mehrfachladen abgeschlossen"/>
   <translation tag="Batch load failed" de="Mehrfachladen fehlgeschlagen"/>
+  <translation tag="Batch unload complete" de="Mehrfachentladen abgeschlossen"/>
   <translation tag="Batch unload failed" de="Mehrfachentladen fehlgeschlagen"/>
   <translation tag="Beacon auto-calibrate sent" de="Beacon Auto-Kalibrierung gesendet"/>
   <translation tag="Beacon calibrate sent" de="Beacon Kalibrierung gesendet"/>
@@ -2279,6 +2281,7 @@
   <translation tag="Not in your spools? Set it up" de="Nicht in Ihren Spulen? Einrichten"/>
   <translation tag="Not now" de="Nicht jetzt"/>
   <translation tag="Not set" de="Nicht festgelegt"/>
+  <translation tag="Not started" de="Nicht gestartet"/>
   <translation tag="Not turned" de="Ungedreht"/>
   <translation tag="Not yet available on this display" de="Auf diesem Display noch nicht verfügbar"/>
   <translation tag="Not yet calibrated" de="Noch nicht kalibriert"/>
@@ -4127,11 +4130,13 @@
   <translation tag="remaining before clog detection triggers" de="verbleibend bis Verstopfungserkennung auslöst"/>
   <translation tag="rendering" de="wird gerendert"/>
   <translation tag="reset at {} h" de="zurückgesetzt bei {} Std"/>
+  <translation tag="response timed out" de="Zeitüberschreitung der Antwort"/>
   <translation tag="set manually" de="manuell gesetzt"/>
   <translation tag="sleep {} min" de="Ruhezustand nach {} Min."/>
   <translation tag="slots)" de="Slots)"/>
   <translation tag="started" de="gestartet"/>
   <translation tag="steppers" de="Schrittmotoren"/>
+  <translation tag="still loaded" de="noch geladen"/>
   <translation tag="sweeping" de="wird gemessen"/>
   <translation tag="tall" de="hoch"/>
   <translation tag="target {}%" de="Ziel {}%"/>

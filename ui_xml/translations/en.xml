@@ -356,7 +356,9 @@
   <translation tag="Base" en="Base"/>
   <translation tag="Based on the newest {} prints" en="Based on the newest {} prints"/>
   <translation tag="Basic" en="Basic"/>
+  <translation tag="Batch load complete" en="Batch load complete"/>
   <translation tag="Batch load failed" en="Batch load failed"/>
+  <translation tag="Batch unload complete" en="Batch unload complete"/>
   <translation tag="Batch unload failed" en="Batch unload failed"/>
   <translation tag="Beacon auto-calibrate sent" en="Beacon auto-calibrate sent"/>
   <translation tag="Beacon calibrate sent" en="Beacon calibrate sent"/>
@@ -2279,6 +2281,7 @@
   <translation tag="Not in your spools? Set it up" en="Not in your spools? Set it up"/>
   <translation tag="Not now" en="Not now"/>
   <translation tag="Not set" en="Not set"/>
+  <translation tag="Not started" en="Not started"/>
   <translation tag="Not turned" en="Not turned"/>
   <translation tag="Not yet available on this display" en="Not yet available on this display"/>
   <translation tag="Not yet calibrated" en="Not yet calibrated"/>
@@ -4127,11 +4130,13 @@
   <translation tag="remaining before clog detection triggers" en="remaining before clog detection triggers"/>
   <translation tag="rendering" en="rendering"/>
   <translation tag="reset at {} h" en="reset at {} h"/>
+  <translation tag="response timed out" en="response timed out"/>
   <translation tag="set manually" en="set manually"/>
   <translation tag="sleep {} min" en="sleep {} min"/>
   <translation tag="slots)" en="slots)"/>
   <translation tag="started" en="started"/>
   <translation tag="steppers" en="steppers"/>
+  <translation tag="still loaded" en="still loaded"/>
   <translation tag="sweeping" en="sweeping"/>
   <translation tag="tall" en="tall"/>
   <translation tag="target {}%" en="target {}%"/>

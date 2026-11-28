@@ -13,6 +13,8 @@
 #include "theme_manager.h"
 
 #include <algorithm>
+#include <string>
+#include <vector>
 
 #include "../catch_amalgamated.hpp"
 
@@ -285,4 +287,85 @@ TEST_CASE_METHOD(MultiSelectTestFixture,
     const auto keys = ms.get_selected_keys();
     REQUIRE(std::find(keys.begin(), keys.end(), "lane_a") != keys.end());
     REQUIRE(ms.get_selected_count() == 1);
+}
+
+TEST_CASE_METHOD(MultiSelectTestFixture, "UiMultiselect: rows of one group are alternatives",
+                 "[multiselect][group]") {
+    UiMultiselect ms;
+    lv_obj_t* container = lv_obj_create(test_screen());
+    ms.attach(container);
+    ms.set_items({{"a1", "A one", false, true, "a"},
+                  {"a2", "A two", false, true, "a"},
+                  {"a3", "A off", false, false, "a"},
+                  {"b1", "B one", false, true, "b"},
+                  {"free", "No group"}});
+
+    lv_obj_t* row_a1 = lv_obj_find_by_name(container, "item_a1");
+    lv_obj_t* row_a2 = lv_obj_find_by_name(container, "item_a2");
+    lv_obj_t* row_b1 = lv_obj_find_by_name(container, "item_b1");
+    lv_obj_t* row_free = lv_obj_find_by_name(container, "item_free");
+    REQUIRE(row_a1 != nullptr);
+    REQUIRE(row_a2 != nullptr);
+    REQUIRE(row_b1 != nullptr);
+    REQUIRE(row_free != nullptr);
+    lv_obj_t* check_a2 = lv_obj_find_by_name(row_a2, "check");
+    REQUIRE(check_a2 != nullptr);
+
+    REQUIRE(ms.is_selectable("a2"));
+    REQUIRE_FALSE(lv_obj_has_state(check_a2, LV_STATE_DISABLED));
+
+    SECTION("choosing one shuts out the rest of its group only") {
+        lv_obj_send_event(row_a1, LV_EVENT_CLICKED, nullptr);
+        CHECK(ms.get_selected_keys() == std::vector<std::string>{"a1"});
+        CHECK_FALSE(ms.is_selectable("a2"));
+        CHECK(lv_obj_has_state(check_a2, LV_STATE_DISABLED));
+        CHECK(ms.is_selectable("a1")); // it can still be unticked
+        CHECK(ms.is_selectable("b1"));
+        CHECK(ms.is_selectable("free"));
+
+        // A tap on the shut-out row changes nothing.
+        lv_obj_send_event(row_a2, LV_EVENT_CLICKED, nullptr);
+        CHECK(ms.get_selected_keys() == std::vector<std::string>{"a1"});
+
+        // Other groups and ungrouped rows still tick alongside it.
+        lv_obj_send_event(row_b1, LV_EVENT_CLICKED, nullptr);
+        lv_obj_send_event(row_free, LV_EVENT_CLICKED, nullptr);
+        CHECK(ms.get_selected_keys() == std::vector<std::string>{"a1", "b1", "free"});
+    }
+
+    SECTION("unticking it frees the group again") {
+        lv_obj_send_event(row_a1, LV_EVENT_CLICKED, nullptr);
+        REQUIRE_FALSE(ms.is_selectable("a2"));
+        lv_obj_send_event(row_a1, LV_EVENT_CLICKED, nullptr);
+        CHECK(ms.get_selected_count() == 0);
+        CHECK(ms.is_selectable("a2"));
+        CHECK_FALSE(lv_obj_has_state(check_a2, LV_STATE_DISABLED));
+        // A row disabled in its own right stays disabled.
+        CHECK_FALSE(ms.is_selectable("a3"));
+
+        lv_obj_send_event(row_a2, LV_EVENT_CLICKED, nullptr);
+        CHECK(ms.get_selected_keys() == std::vector<std::string>{"a2"});
+        CHECK_FALSE(ms.is_selectable("a1"));
+    }
+
+    SECTION("programmatic selection keeps one per group") {
+        ms.select_all();
+        CHECK(ms.get_selected_keys() == std::vector<std::string>{"a1", "b1", "free"});
+        ms.deselect_all();
+        CHECK(ms.is_selectable("a2"));
+        REQUIRE(ms.set_selected("a2", true));
+        REQUIRE(ms.set_selected("a1", true)); // found, but its group is taken
+        CHECK(ms.get_selected_keys() == std::vector<std::string>{"a2"});
+    }
+}
+
+TEST_CASE_METHOD(MultiSelectTestFixture,
+                 "UiMultiselect: a group keeps only its first preselected row",
+                 "[multiselect][group]") {
+    UiMultiselect ms;
+    lv_obj_t* container = lv_obj_create(test_screen());
+    ms.attach(container);
+    ms.set_items({{"a1", "A one", true, true, "a"}, {"a2", "A two", true, true, "a"}});
+    CHECK(ms.get_selected_keys() == std::vector<std::string>{"a1"});
+    CHECK_FALSE(ms.is_selectable("a2"));
 }

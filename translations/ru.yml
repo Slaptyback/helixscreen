@@ -432,7 +432,9 @@ translations:
   Barcode Scanner: Сканер штрих-кодов
   Base: Опорный
   Based on the newest {} prints: 'По последним печатям ({})'
+  Batch load complete: Пакетная загрузка завершена
   Batch load failed: Ошибка пакетной загрузки
+  Batch unload complete: Пакетная выгрузка завершена
   Batch unload failed: Ошибка пакетной выгрузки
   Beacon auto-calibrate sent: Beacon автокалибровка отправлена
   Beacon calibrate sent: Beacon калибровка отправлена
@@ -2538,6 +2540,7 @@ translations:
   Not enough room for this widget. Rearrange or remove widgets to make space.: Недостаточно места для этого виджета. Измените раскладку или удалите виджеты, чтобы освободить место.
   Not in your spools? Set it up: Нет в ваших катушках? Настроить
   Not now: Не сейчас
+  Not started: Не запущено
   Not turned: 'Не повёрнут'
   Not set: Не задана
   Not yet available on this display: 'Пока недоступно на этом дисплее'
@@ -4601,11 +4604,13 @@ translations:
   remaining before clog detection triggers: осталось до срабатывания обнаружения засора
   rendering: рендеринг
   reset at {} h: 'сброс на {} ч'
+  response timed out: истекло время ожидания ответа
   set manually: 'вручную'
   sleep {} min: сон через {} мин
   slots): слотов)
   started: запущено
   steppers: шаговые двигатели
+  still loaded: всё ещё загружен
   sweeping: идёт измерение
   tall: высотой
   target {}%: 'цель {}%'

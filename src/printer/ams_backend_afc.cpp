@@ -1494,6 +1494,10 @@ void AmsBackendAfc::handle_status(const nlohmann::json& params) {
     if (state_changed) {
         emit_event(EVENT_STATE_CHANGED);
     }
+
+    // A batch step whose ack is in waits for the lane state this frame may
+    // have carried.
+    poll_batch();
 }
 
 void AmsBackendAfc::apply_state_string(const std::string& raw, const char* source) {
@@ -1782,7 +1786,9 @@ void AmsBackendAfc::finalize_dispatch_after_macro(uint64_t generation) {
     }
 }
 
-AmsError AmsBackendAfc::dispatch_operation(std::string gcode, AmsAction action) {
+AmsError AmsBackendAfc::dispatch_operation(std::string gcode, AmsAction action,
+                                           std::function<void()> after_ack,
+                                           std::function<void(const MoonrakerError&)> on_error) {
     uint64_t generation;
     {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -1793,8 +1799,27 @@ AmsError AmsBackendAfc::dispatch_operation(std::string gcode, AmsAction action) 
     // ever see one end.
     emit_event(EVENT_STATE_CHANGED);
 
-    AmsError result = ensure_homed_then(
-        std::move(gcode), [this, generation]() { finalize_dispatch_after_macro(generation); });
+    auto on_ack = [this, generation, after_ack = std::move(after_ack)]() {
+        finalize_dispatch_after_macro(generation);
+        if (after_ack) {
+            after_ack();
+        }
+    };
+    AmsError result;
+    if (on_error) {
+        // caller_surfaces_errors=false keeps Klipper's own `!!` report free to
+        // reach the user; the callback here only ends the caller's run.
+        result = ensure_homed_then(
+            std::move(gcode), std::move(on_ack),
+            [this, generation, on_error = std::move(on_error)](const MoonrakerError& err) {
+                abandon_dispatch(generation);
+                on_error(err);
+            },
+            IMoonrakerAPI::kAmsOperationTimeoutMs, /*skip_homing=*/false, /*silent=*/true,
+            /*caller_surfaces_errors=*/false);
+    } else {
+        result = ensure_homed_then(std::move(gcode), std::move(on_ack));
+    }
 
     if (!result) {
         // The gcode never left: no IMoonrakerAPI, or the send was refused. No ack
@@ -5198,6 +5223,14 @@ AmsError AmsBackendAfc::execute_gcode_notify(const std::string& gcode,
 }
 
 AmsError AmsBackendAfc::do_load_filament(int slot_index) {
+    std::string cmd;
+    if (AmsError built = build_load_command(slot_index, cmd); !built) {
+        return built;
+    }
+    return dispatch_operation(std::move(cmd), AmsAction::LOADING);
+}
+
+AmsError AmsBackendAfc::build_load_command(int slot_index, std::string& cmd) {
     std::string lane_name;
     {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -5224,13 +5257,21 @@ AmsError AmsBackendAfc::do_load_filament(int slot_index) {
     // extruder and, on a toolchanger, swaps to that head before loading. A T
     // number cannot stand in for the lane: T numbers belong to lanes, SET_MAP
     // moves them, and several lanes can feed one head.
-    std::string cmd = "CHANGE_TOOL LANE=" + lane_name;
+    cmd = "CHANGE_TOOL LANE=" + lane_name;
 
     spdlog::info("[AMS AFC] Loading from lane {} (slot {})", lane_name, slot_index);
-    return dispatch_operation(cmd, AmsAction::LOADING);
+    return AmsErrorHelper::success();
 }
 
 AmsError AmsBackendAfc::do_unload_filament(int slot_index) {
+    std::string cmd;
+    if (AmsError built = build_unload_command(slot_index, cmd); !built) {
+        return built;
+    }
+    return dispatch_operation(std::move(cmd), AmsAction::UNLOADING);
+}
+
+AmsError AmsBackendAfc::build_unload_command(int slot_index, std::string& cmd) {
     std::string lane_name;
     {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -5252,13 +5293,272 @@ AmsError AmsBackendAfc::do_unload_filament(int slot_index) {
     // The lane parameter subsumes the toolchanger case, so we no longer branch
     // to AFC_UNSELECT_TOOL (which parked the active tool while ignoring the
     // requested lane).
-    std::string cmd = "TOOL_UNLOAD";
+    cmd = "TOOL_UNLOAD";
     if (!lane_name.empty()) {
         cmd += " LANE=" + lane_name;
     }
 
     spdlog::info("[AMS AFC] Unloading: {}", cmd);
-    return dispatch_operation(std::move(cmd), AmsAction::UNLOADING);
+    return AmsErrorHelper::success();
+}
+
+// ============================================================================
+// Heads and the multi-head run
+// ============================================================================
+
+int AmsBackendAfc::head_count_unlocked() const {
+    std::set<int> tools;
+    for (int slot = 0; slot < slots_.slot_count(); ++slot) {
+        const auto* entry = slots_.get(slot);
+        if (!entry) {
+            continue;
+        }
+        if (const auto tool = helix::tool_number_for_extruder(entry->info.extruder_name)) {
+            tools.insert(*tool);
+        }
+    }
+    return tools.size() > 1 ? *tools.rbegin() + 1 : 1;
+}
+
+std::optional<int> AmsBackendAfc::head_for_slot_unlocked(int slot) const {
+    const auto* entry = slots_.get(slot);
+    if (slot < 0 || !entry) {
+        return std::nullopt;
+    }
+    if (head_count_unlocked() == 1) {
+        return 0;
+    }
+    // A lane whose extruder has no tool number yet feeds no head we can name.
+    return helix::tool_number_for_extruder(entry->info.extruder_name);
+}
+
+int AmsBackendAfc::filament_head_count() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return head_count_unlocked();
+}
+
+std::optional<int> AmsBackendAfc::head_for_slot(int slot) const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return head_for_slot_unlocked(slot);
+}
+
+std::optional<bool> AmsBackendAfc::head_has_filament(int head) const {
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (head_count_unlocked() > 1) {
+            for (int slot = 0; slot < slots_.slot_count(); ++slot) {
+                const auto* entry = slots_.get(slot);
+                if (entry && entry->info.status == SlotStatus::LOADED &&
+                    head_for_slot_unlocked(slot) == head) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+    return AmsBackend::head_has_filament(head);
+}
+
+int AmsBackendAfc::max_heads_per_filament_op() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return head_count_unlocked();
+}
+
+bool AmsBackendAfc::load_names_head_source() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return head_count_unlocked() > 1;
+}
+
+AmsError AmsBackendAfc::do_filament_batch(const std::vector<int>& slots, bool load) {
+    if (slots.empty()) {
+        return AmsErrorHelper::invalid_parameter("batch filament op with no slots");
+    }
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        std::set<int> heads;
+        for (int slot : slots) {
+            AmsError slot_valid = validate_slot_index_locked(slot);
+            if (!slot_valid) {
+                return slot_valid;
+            }
+            const std::optional<int> head = head_for_slot_unlocked(slot);
+            if (!head || !heads.insert(*head).second) {
+                return AmsErrorHelper::invalid_parameter(
+                    "batch filament op names two lanes of one tool, or a lane feeding none");
+            }
+        }
+        BatchRun run;
+        run.id = ++batch_id_;
+        run.load = load;
+        run.slots = slots;
+        batch_ = std::move(run);
+    }
+    spdlog::info("[AMS AFC] Multi-tool {} of {} lane(s), one at a time", load ? "load" : "unload",
+                 slots.size());
+    AmsError sent = dispatch_batch_step();
+    if (!sent) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        batch_.reset();
+    }
+    return sent;
+}
+
+AmsError AmsBackendAfc::dispatch_batch_step() {
+    uint64_t id = 0;
+    int slot = -1;
+    bool load = true;
+    size_t step = 0;
+    size_t total = 0;
+    std::string lane_name;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!batch_ || batch_->index >= batch_->slots.size()) {
+            return AmsErrorHelper::success();
+        }
+        id = batch_->id;
+        slot = batch_->slots[batch_->index];
+        load = batch_->load;
+        step = batch_->index + 1;
+        total = batch_->slots.size();
+        batch_->acked = false;
+        lane_name = slots_.name_of(slot);
+    }
+
+    std::string cmd;
+    if (AmsError built = load ? build_load_command(slot, cmd) : build_unload_command(slot, cmd);
+        !built) {
+        return built;
+    }
+    if (total > 1) {
+        // One lv_tr() per literal: the extractor cannot see a key chosen inside
+        // a ternary.
+        const char* verb = lv_tr("Loading");
+        if (!load) {
+            verb = lv_tr("Unloading");
+        }
+        NOTIFY_INFO("{} {}/{}: {}", verb, step, total, lane_name);
+    }
+    return dispatch_operation(
+        std::move(cmd), load ? AmsAction::LOADING : AmsAction::UNLOADING,
+        [this, id]() {
+            {
+                std::lock_guard<std::mutex> lock(mutex_);
+                if (!batch_ || batch_->id != id) {
+                    return;
+                }
+                batch_->acked = true;
+                batch_->acked_at = std::chrono::steady_clock::now();
+            }
+            poll_batch();
+        },
+        [this, id](const MoonrakerError& err) {
+            fail_batch(id, err.type == MoonrakerErrorType::TIMEOUT
+                               ? std::string(lv_tr("response timed out"))
+                               : err.message);
+        });
+}
+
+AmsBackendAfc::BatchVerdict AmsBackendAfc::judge_batch_step_locked() const {
+    const auto* entry = slots_.get(batch_->slots[batch_->index]);
+    const bool loaded = entry && entry->info.status == SlotStatus::LOADED;
+    if (loaded == batch_->load) {
+        return BatchVerdict::Advance;
+    }
+    if (system_info_.action == AmsAction::ERROR ||
+        std::chrono::steady_clock::now() - batch_->acked_at >= batch_confirm_wait_) {
+        return BatchVerdict::Fail;
+    }
+    return BatchVerdict::Wait;
+}
+
+void AmsBackendAfc::poll_batch() {
+    uint64_t id = 0;
+    bool load = true;
+    bool finished = false;
+    size_t total = 0;
+    BatchVerdict verdict = BatchVerdict::Wait;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!batch_ || !batch_->acked || batch_->index >= batch_->slots.size()) {
+            return;
+        }
+        id = batch_->id;
+        load = batch_->load;
+        total = batch_->slots.size();
+        verdict = judge_batch_step_locked();
+        if (verdict == BatchVerdict::Advance) {
+            ++batch_->index;
+            batch_->acked = false;
+            finished = batch_->index >= batch_->slots.size();
+            if (finished) {
+                batch_.reset();
+            }
+        }
+    }
+    switch (verdict) {
+    case BatchVerdict::Wait:
+        return;
+    case BatchVerdict::Fail: {
+        const char* reason = lv_tr("not loaded");
+        if (!load) {
+            reason = lv_tr("still loaded");
+        }
+        fail_batch(id, reason);
+        return;
+    }
+    case BatchVerdict::Advance:
+        break;
+    }
+    if (finished) {
+        spdlog::info("[AMS AFC] Multi-tool {} finished: {} lane(s)", load ? "load" : "unload",
+                     total);
+        if (total > 1) {
+            if (load) {
+                NOTIFY_SUCCESS("{}", lv_tr("Batch load complete"));
+            } else {
+                NOTIFY_SUCCESS("{}", lv_tr("Batch unload complete"));
+            }
+        }
+        return;
+    }
+    if (AmsError sent = dispatch_batch_step(); !sent) {
+        fail_batch(id, sent.user_msg.empty() ? sent.technical_msg : sent.user_msg);
+    }
+}
+
+void AmsBackendAfc::fail_batch(uint64_t id, const std::string& reason) {
+    bool load = true;
+    std::string stopped_at;
+    std::string not_started;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!batch_ || batch_->id != id) {
+            return;
+        }
+        load = batch_->load;
+        if (batch_->index < batch_->slots.size()) {
+            stopped_at = slots_.name_of(batch_->slots[batch_->index]);
+        }
+        for (size_t i = batch_->index + 1; i < batch_->slots.size(); ++i) {
+            if (!not_started.empty()) {
+                not_started += ", ";
+            }
+            not_started += slots_.name_of(batch_->slots[i]);
+        }
+        batch_.reset();
+    }
+    spdlog::warn("[AMS AFC] Multi-tool {} stopped at {} ({}); not started: {}",
+                 load ? "load" : "unload", stopped_at, reason,
+                 not_started.empty() ? "-" : not_started);
+    const char* title = lv_tr("Batch load failed");
+    if (!load) {
+        title = lv_tr("Batch unload failed");
+    }
+    std::string detail = stopped_at + ": " + reason;
+    if (!not_started.empty()) {
+        detail += std::string(". ") + lv_tr("Not started") + ": " + not_started;
+    }
+    NOTIFY_ERROR("{}: {}", title, detail);
 }
 
 AmsError AmsBackendAfc::do_select_slot(int slot_index) {

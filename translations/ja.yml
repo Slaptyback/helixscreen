@@ -361,7 +361,9 @@ translations:
   Barcode Scanner: バーコードスキャナー
   Base: 基準
   Based on the newest {} prints: '最新の{}件の印刷に基づく'
+  Batch load complete: 一括装填が完了しました
   Batch load failed: 一括装填に失敗しました
+  Batch unload complete: 一括排出が完了しました
   Batch unload failed: 一括排出に失敗しました
   Beacon auto-calibrate sent: Beacon自動キャリブレーション送信済み
   Beacon calibrate sent: Beaconキャリブレーション送信済み
@@ -2365,6 +2367,7 @@ translations:
   Not enough room for this widget. Rearrange or remove widgets to make space.: このウィジェットを配置するスペースが足りません。スペースを確保するためにウィジェットを整理または削除してください。
   Not in your spools? Set it up: スプールにない？登録する
   Not now: 後で
+  Not started: 未開始
   Not turned: '未回転'
   Not set: 未設定
   Not yet available on this display: 'このディスプレイではまだ利用できません'
@@ -4305,11 +4308,13 @@ translations:
   remaining before clog detection triggers: 残りで詰まり検出が作動します
   rendering: レンダリング中
   reset at {} h: '{} 時間時点でリセット'
+  response timed out: 応答がタイムアウトしました
   set manually: '手動設定'
   sleep {} min: '{}分でスリープ'
   slots): スロット)
   started: 開始
   steppers: ステッパー
+  still loaded: 装填されたまま
   sweeping: 測定中
   tall: 高さ
   target {}%: '目標 {}%'

@@ -360,7 +360,9 @@ translations:
   Barcode Scanner: 条码扫描器
   Base: 基准
   Based on the newest {} prints: '基于最近 {} 次打印'
+  Batch load complete: 批量加载完成
   Batch load failed: 批量加载失败
+  Batch unload complete: 批量卸载完成
   Batch unload failed: 批量卸载失败
   Beacon auto-calibrate sent: Beacon自动校准已发送
   Beacon calibrate sent: Beacon校准已发送
@@ -2358,6 +2360,7 @@ translations:
   Not enough room for this widget. Rearrange or remove widgets to make space.: 没有足够的空间放置此小组件。请重新排列或移除小组件以腾出空间。
   'Not in your spools? Set it up': 不在您的料盘中？立即设置
   Not now: 暂不
+  Not started: 未开始
   Not turned: '未转动'
   Not set: 未设置
   Not yet available on this display: '此屏幕暂不支持'
@@ -4295,11 +4298,13 @@ translations:
   remaining before clog detection triggers: 剩余即触发堵料检测
   rendering: 渲染中
   reset at {} h: '于 {} 小时时重置'
+  response timed out: 响应超时
   set manually: '手动设置'
   sleep {} min: '{} 分钟后休眠'
   slots): 个槽位)
   started: 已启动
   steppers: 步进电机
+  still loaded: 仍已加载
   sweeping: 测量中
   tall: 高
   target {}%: '目标 {}%'

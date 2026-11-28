@@ -836,6 +836,23 @@ gets the dialog with manual **Load** kept prominent, because Resume alone does n
 `supports_per_tool_spool_assignment()` is not overridden either; it falls through to
 `is_tool_changer(get_type())`, which is false for AFC.
 
+**Heads and multi-tool runs.** With lanes on more than one extruder, `AmsBackendAfc`
+reports one head per extruder (`filament_head_count()`, `head_for_slot()`), numbered by
+the extruder's Klipper name (`extruder` is 0, `extruder<N>` is N). A section named
+otherwise (`[AFC_extruder e0]`) has no number until `configfile.settings` supplies its
+`extruder_name`; until then the backend keeps the one-head answers. Several lanes can feed
+one extruder, so `load_names_head_source()` is true and the head picker lists lanes grouped
+by extruder, one choice per extruder.
+
+A pick of several heads reaches `do_filament_batch()`, which is a queue, not one script:
+each lane is sent as its own `CHANGE_TOOL LANE=` (load) or `TOOL_UNLOAD LANE=` (unload),
+and the next goes out only after the previous one's gcode has acked **and** the lane's own
+`tool_loaded` agrees (true after a load, false after an unload). AFC reports most failures
+as a message while the gcode acks cleanly, so the ack alone proves nothing; lane state can
+trail the ack by a status tick, so the verdict waits up to `batch_confirm_wait_` for it. A
+lane that is not confirmed, an AFC error state, or a gcode failure ends the run with a
+toast naming the lane it stopped at and the lanes never started.
+
 **Homing delegation.** With `[AFC] auto_home: True` in AFC.cfg, AFC's
 macros home-if-needed themselves. `AmsBackendAfc` surfaces this via
 `AmsBackend::delegates_homing_to_printer()` (false until AFC.cfg has

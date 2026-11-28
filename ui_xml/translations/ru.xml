@@ -395,7 +395,9 @@
   <translation tag="Base" ru="Опорный"/>
   <translation tag="Based on the newest {} prints" ru="По последним печатям ({})"/>
   <translation tag="Basic" ru="Базовый"/>
+  <translation tag="Batch load complete" ru="Пакетная загрузка завершена"/>
   <translation tag="Batch load failed" ru="Ошибка пакетной загрузки"/>
+  <translation tag="Batch unload complete" ru="Пакетная выгрузка завершена"/>
   <translation tag="Batch unload failed" ru="Ошибка пакетной выгрузки"/>
   <translation tag="Beacon auto-calibrate sent" ru="Beacon автокалибровка отправлена"/>
   <translation tag="Beacon calibrate sent" ru="Beacon калибровка отправлена"/>
@@ -2324,6 +2326,7 @@
   <translation tag="Not in your spools? Set it up" ru="Нет в ваших катушках? Настроить"/>
   <translation tag="Not now" ru="Не сейчас"/>
   <translation tag="Not set" ru="Не задана"/>
+  <translation tag="Not started" ru="Не запущено"/>
   <translation tag="Not turned" ru="Не повёрнут"/>
   <translation tag="Not yet available on this display" ru="Пока недоступно на этом дисплее"/>
   <translation tag="Not yet calibrated" ru="Ещё не откалибровано"/>
@@ -4190,11 +4193,13 @@
   <translation tag="remaining before clog detection triggers" ru="осталось до срабатывания обнаружения засора"/>
   <translation tag="rendering" ru="рендеринг"/>
   <translation tag="reset at {} h" ru="сброс на {} ч"/>
+  <translation tag="response timed out" ru="истекло время ожидания ответа"/>
   <translation tag="set manually" ru="вручную"/>
   <translation tag="sleep {} min" ru="сон через {} мин"/>
   <translation tag="slots)" ru="слотов)"/>
   <translation tag="started" ru="запущено"/>
   <translation tag="steppers" ru="шаговые двигатели"/>
+  <translation tag="still loaded" ru="всё ещё загружен"/>
   <translation tag="sweeping" ru="идёт измерение"/>
   <translation tag="tall" ru="высотой"/>
   <translation tag="target {}%" ru="цель {}%"/>

@@ -44,6 +44,13 @@ class AfcTestAccess {
     template <class B> static auto& slots(B& b) {
         return b.slots_;
     }
+    /// Whether a multi-head run is in progress.
+    template <class B> static bool batch_active(const B& b) {
+        return b.batch_.has_value();
+    }
+    template <class B> static auto& batch_confirm_wait(B& b) {
+        return b.batch_confirm_wait_;
+    }
     template <class B> static auto& hub_sensors(B& b) {
         return b.hub_sensors_;
     }

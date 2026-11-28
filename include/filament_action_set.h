@@ -25,6 +25,13 @@
 
 namespace helix::ui {
 
+/// One slot a head can be fed from, on a machine whose Load names which.
+struct HeadLane {
+    int slot = -1;
+    std::optional<bool> present; ///< slot_presence(); nullopt = cannot tell
+    bool at_nozzle = false;      ///< This slot's filament is in the head now
+};
+
 /// One head, as the decision needs it.
 struct HeadState {
     HeadFilamentOps ops;
@@ -33,6 +40,9 @@ struct HeadState {
     std::optional<bool> source_present; ///< slot_presence() of the source; nullopt = cannot tell
     std::optional<bool> at_nozzle;      ///< The source is fed to the nozzle already
     std::optional<bool> has_filament;   ///< AmsBackend::head_has_filament(); nullopt = cannot tell
+    /// Every slot feeding this head, where FilamentHeadView::load_names_source;
+    /// empty elsewhere.
+    std::vector<HeadLane> lanes;
 };
 
 struct FilamentHeadView {
@@ -45,6 +55,10 @@ struct FilamentHeadView {
     int mounted_head = -1;      ///< The head on the carriage; -1 for none or not a docking machine
     bool system_busy = false;   ///< AmsSystemInfo::is_busy()
     bool print_blocks_op = false; ///< print_blocks_filament_op()
+    /// AmsBackend::load_names_head_source(): the picker offers each head's
+    /// slots as alternatives, one per head, and an Unload only the heads that
+    /// hold filament.
+    bool load_names_source = false;
 };
 
 struct ActionState {
@@ -94,7 +108,9 @@ struct HeadPickRow {
 /// AmsBackend::head_for_slot(slot), -1 for a slot that feeds no head.
 [[nodiscard]] FilamentActionSet decide_slot_actions(const FilamentHeadView& view, int head);
 
-/// The head picker's rows for @p op, one per head.
+/// The head picker's rows for @p op: one per head, or where the view's Load
+/// names its source, one per slot a head can be loaded from (rows of one head
+/// are alternatives) and one per head an Unload can empty.
 [[nodiscard]] std::vector<HeadPickRow> decide_head_picker_rows(const FilamentHeadView& view,
                                                                HeadPickOp op);
 

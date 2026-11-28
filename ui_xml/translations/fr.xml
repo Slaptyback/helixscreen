@@ -356,7 +356,9 @@
   <translation tag="Base" fr="Référence"/>
   <translation tag="Based on the newest {} prints" fr="Basé sur les {} impressions les plus récentes"/>
   <translation tag="Basic" fr="Basique"/>
+  <translation tag="Batch load complete" fr="Chargement groupé terminé"/>
   <translation tag="Batch load failed" fr="Échec du chargement groupé"/>
+  <translation tag="Batch unload complete" fr="Déchargement groupé terminé"/>
   <translation tag="Batch unload failed" fr="Échec du déchargement groupé"/>
   <translation tag="Beacon auto-calibrate sent" fr="Beacon auto-calibrage envoyé"/>
   <translation tag="Beacon calibrate sent" fr="Beacon calibrage envoyé"/>
@@ -2279,6 +2281,7 @@
   <translation tag="Not in your spools? Set it up" fr="Pas dans vos bobines ? Configurez-la"/>
   <translation tag="Not now" fr="Pas maintenant"/>
   <translation tag="Not set" fr="Non défini"/>
+  <translation tag="Not started" fr="Non démarré"/>
   <translation tag="Not turned" fr="Pas tourné"/>
   <translation tag="Not yet available on this display" fr="Pas encore disponible sur cet écran"/>
   <translation tag="Not yet calibrated" fr="Pas encore calibré"/>
@@ -4127,11 +4130,13 @@
   <translation tag="remaining before clog detection triggers" fr="restant avant le déclenchement de la détection de bouchon"/>
   <translation tag="rendering" fr="rendu en cours"/>
   <translation tag="reset at {} h" fr="réinitialisé à {} h"/>
+  <translation tag="response timed out" fr="délai de réponse dépassé"/>
   <translation tag="set manually" fr="manuel"/>
   <translation tag="sleep {} min" fr="veille dans {} min"/>
   <translation tag="slots)" fr="emplacements)"/>
   <translation tag="started" fr="lancé"/>
   <translation tag="steppers" fr="moteurs pas à pas"/>
+  <translation tag="still loaded" fr="encore chargé"/>
   <translation tag="sweeping" fr="en cours de mesure"/>
   <translation tag="tall" fr="de haut"/>
   <translation tag="target {}%" fr="cible {}%"/>

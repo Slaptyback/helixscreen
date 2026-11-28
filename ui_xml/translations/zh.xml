@@ -356,7 +356,9 @@
   <translation tag="Base" zh="基准"/>
   <translation tag="Based on the newest {} prints" zh="基于最近 {} 次打印"/>
   <translation tag="Basic" zh="标准"/>
+  <translation tag="Batch load complete" zh="批量加载完成"/>
   <translation tag="Batch load failed" zh="批量加载失败"/>
+  <translation tag="Batch unload complete" zh="批量卸载完成"/>
   <translation tag="Batch unload failed" zh="批量卸载失败"/>
   <translation tag="Beacon auto-calibrate sent" zh="Beacon自动校准已发送"/>
   <translation tag="Beacon calibrate sent" zh="Beacon校准已发送"/>
@@ -2279,6 +2281,7 @@
   <translation tag="Not in your spools? Set it up" zh="不在您的料盘中？立即设置"/>
   <translation tag="Not now" zh="暂不"/>
   <translation tag="Not set" zh="未设置"/>
+  <translation tag="Not started" zh="未开始"/>
   <translation tag="Not turned" zh="未转动"/>
   <translation tag="Not yet available on this display" zh="此屏幕暂不支持"/>
   <translation tag="Not yet calibrated" zh="尚未校准"/>
@@ -4127,11 +4130,13 @@
   <translation tag="remaining before clog detection triggers" zh="剩余即触发堵料检测"/>
   <translation tag="rendering" zh="渲染中"/>
   <translation tag="reset at {} h" zh="于 {} 小时时重置"/>
+  <translation tag="response timed out" zh="响应超时"/>
   <translation tag="set manually" zh="手动设置"/>
   <translation tag="sleep {} min" zh="{} 分钟后休眠"/>
   <translation tag="slots)" zh="个槽位)"/>
   <translation tag="started" zh="已启动"/>
   <translation tag="steppers" zh="步进电机"/>
+  <translation tag="still loaded" zh="仍已加载"/>
   <translation tag="sweeping" zh="测量中"/>
   <translation tag="tall" zh="高"/>
   <translation tag="target {}%" zh="目标 {}%"/>

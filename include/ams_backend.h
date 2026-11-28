@@ -1352,6 +1352,15 @@ class AmsBackend {
         return 1;
     }
 
+    /// Whether a Load names one of several slots that feed a head, so the head
+    /// picker lists each head's slots as alternatives instead of the head's one
+    /// Assigned Tool slot. A backend answering true reports SlotStatus::LOADED
+    /// for exactly the slot whose filament is in its head, and runs a batch
+    /// naming one slot per head.
+    [[nodiscard]] virtual bool load_names_head_source() const {
+        return false;
+    }
+
     /// The slot @p head is fed from: its Assigned Tool slot, the lane whose
     /// mapped tool is @p head and which feeds that head. nullopt when no slot
     /// is assigned to it. @p info is the caller's get_system_info() reading, so

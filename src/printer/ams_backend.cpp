@@ -690,6 +690,13 @@ create_mock_with_features(int gate_count, IMoonrakerClient* mock_client = nullpt
     // tool dropdown), and without this knob it is unreachable in a --test run,
     // which is how a backend could declare a route it cannot use and no mock run
     // would show it.
+    if (const char* heads_env = std::getenv("HELIX_MOCK_AMS_HEADS")) {
+        if (const auto heads = helix::text_io::parse_leading<int>(heads_env); heads && *heads > 1) {
+            mock->set_shared_heads(*heads);
+            spdlog::info("[AMS Backend] Mock slots shared across {} heads", *heads);
+        }
+    }
+
     if (const char* ready_env = std::getenv("HELIX_MOCK_REMAP_READY")) {
         if (std::string(ready_env) == "0") {
             mock->set_remap_ready(false);

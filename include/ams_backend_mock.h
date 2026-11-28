@@ -293,6 +293,7 @@ class AmsBackendMock : public AmsBackend {
                                                       const AmsSystemInfo& info) const override;
     [[nodiscard]] std::optional<bool> head_has_filament(int head) const override;
     [[nodiscard]] int max_heads_per_filament_op() const override;
+    [[nodiscard]] bool load_names_head_source() const override;
 
     /// Emulate a backend that declares a different route. The shape worth
     /// reaching for is RemapStrategy::None — ACE, or a single-extruder printer
@@ -720,6 +721,11 @@ class AmsBackendMock : public AmsBackend {
      */
     void set_snapmaker_mode(bool enabled);
 
+    /// Spread the slots over @p heads heads in contiguous runs, each head
+    /// loadable from any of its slots (an AFC with several extruders). Zero
+    /// restores the mode's own head answers.
+    void set_shared_heads(int heads);
+
     /// Hold @p slot_index's filament at its feeder: its entry sensor reads it,
     /// its toolhead has not taken it (HELIX_MOCK_AMS_STATE=feeder).
     void set_slot_at_feeder(int slot_index);
@@ -1111,6 +1117,7 @@ class AmsBackendMock : public AmsBackend {
     bool htlf_toolchanger_mode_ = false; ///< Simulate HTLF + Toolchanger mixed topology
     bool torture_mode_ = false;          ///< A table-driven AFC rig profile (torture, stealth)
     bool snapmaker_mode_ = false; ///< Simulate Snapmaker U1 (4 slots, PARALLEL, non-editable)
+    int shared_heads_ = 0;        ///< set_shared_heads(); 0 = off
     /// Declared remap route outside Snapmaker mode. Native by default: every
     /// non-Snapmaker mode stands in for a table-owning backend.
     RemapStrategy remap_strategy_ = RemapStrategy::Native;

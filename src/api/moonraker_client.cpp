@@ -132,15 +132,57 @@ void MoonrakerClient::on_health_tick() {
     poll_klippy_state();
 
     // Check for stalled reconnection
+    // FAILED is what the user is shown, not a stop: the printer coming back
+    // must still be found, so the redial repeats once per stall window.
     ConnectionState state = connection_state_.load();
-    if (state == ConnectionState::RECONNECTING) {
+    const bool stalled = state == ConnectionState::FAILED && reconnect_stalled_.load();
+    if (state == ConnectionState::RECONNECTING || stalled) {
         auto elapsed = steady_ms_since(reconnect_started_at_.load(std::memory_order_relaxed));
         if (elapsed > kMaxReconnectStallMs) {
-            spdlog::error("[Moonraker Client] Reconnection stalled for {}ms, giving up", elapsed);
-            set_connection_state(ConnectionState::FAILED);
-            emit_event(moonraker_event::reconnect_stalled());
+            if (!stalled) {
+                spdlog::error("[Moonraker Client] Reconnection stalled for {}ms — reporting the "
+                              "connection failed (retries continue)",
+                              elapsed);
+                set_connection_state(ConnectionState::FAILED);
+                reconnect_stalled_.store(true);
+                emit_event(moonraker_event::reconnect_stalled());
+            }
+            reconnect_started_at_.store(steady_ticks_now(), std::memory_order_relaxed);
+            redial_stalled_connection();
         }
     }
+}
+
+void MoonrakerClient::redial_stalled_connection() {
+    auto l = loop();
+    if (!l) {
+        return;
+    }
+    // Queued rather than run here: closing a channel runs the onclose trampoline,
+    // which takes callback_lifecycle_mutex_ shared, and the health timer already
+    // holds it on this thread.
+    l->queueInLoop([this, dg = std::weak_ptr<bool>(destruction_guard_)]() {
+        auto live = dg.lock();
+        if (!live)
+            return;
+        std::shared_ptr<hv::WebSocketChannel> stuck;
+        {
+            std::shared_lock<std::shared_mutex> lk(callback_lifecycle_mutex_, std::try_to_lock);
+            if (!lk.owns_lock() || is_destroying_.load(std::memory_order_acquire))
+                return;
+            if (connection_state_.load() == ConnectionState::CONNECTED)
+                return;
+            stuck = channel_ref();
+        }
+        // A closed channel already has libhv's retry timer behind it. Only a live
+        // one is stuck; closing it goes through TcpClient's onclose, which re-arms
+        // the retry with the reconnect settings untouched.
+        if (stuck && !stuck->isClosed()) {
+            spdlog::warn("[Moonraker Client] Closing the socket a stalled reconnect is waiting "
+                         "on, to dial again");
+            stuck->close();
+        }
+    });
 }
 
 void MoonrakerClient::stop_health_timer() {
@@ -313,6 +355,9 @@ void MoonrakerClient::set_connection_state(ConnectionState new_state) {
             if (old_state != ConnectionState::RECONNECTING) {
                 reconnect_started_at_.store(steady_ticks_now(), std::memory_order_relaxed);
             }
+        }
+        if (new_state != ConnectionState::FAILED) {
+            reconnect_stalled_.store(false);
         }
 
         // Copy callback under lock to prevent race with destructor clearing it

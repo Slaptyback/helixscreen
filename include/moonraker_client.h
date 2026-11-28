@@ -826,6 +826,11 @@ class MoonrakerClient : public hv::WebSocketClient, public IMoonrakerClient {
     /// One health-timer tick: request timeouts, the Klippy state poll, reconnect
     /// staleness. The timer calls it under callback_lifecycle_mutex_.
     void on_health_tick();
+    /// Close the socket a stalled reconnect is sitting on, so libhv dials again.
+    /// A peer that accepts TCP and never answers the WebSocket upgrade leaves a
+    /// channel nothing else closes: the connect timeout has passed and the ping
+    /// heartbeat only starts once a session opens. Posted to the event loop.
+    void redial_stalled_connection();
 
     // Builds the reconn_setting_t from reconnect_min_delay_ms_/reconnect_max_delay_ms_
     // and installs it via setReconnect(). Shared by connect() and
@@ -855,6 +860,9 @@ class MoonrakerClient : public hv::WebSocketClient, public IMoonrakerClient {
     // call — force_reconnect() drives it from the main thread.
     std::atomic<SteadyTicks> reconnect_started_at_{0};
     static constexpr int kMaxReconnectStallMs = 60000;
+    /// A session that dropped has stalled past kMaxReconnectStallMs and been
+    /// reported FAILED. The health timer keeps redialing it once per stall window.
+    std::atomic<bool> reconnect_stalled_{false};
 
     // Initial-connection staleness detection — the never-connected counterpart
     // of the above. The health timer cannot own this: it is started from
